@@ -1,6 +1,8 @@
 name: CARDIA v9 Stage-Synchronized Review
 
 on:
+  push:
+    branches: [main]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -26,6 +28,10 @@ jobs:
           python -m pip install 'playwright==1.56.0'
           python -m playwright install chromium
       - name: Verify native ECG and stage synchronization
+        run: python tests/test_cardia_v9_preview.py
+      - name: Verify actual modular production entrypoint
+        env:
+          CARDIA_TEST_PRODUCTION: '1'
         run: python tests/test_cardia_v9_preview.py
       - name: Upload click-through HTML
         if: always()

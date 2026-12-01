@@ -1,0 +1,195 @@
+/* PULSE SPACE V5: color/wayfinding/motion refinement atop original functional DOM.
+ * Colors have roles: blue=instrument, mint=live signal, coral=action, slate=reading.
+ * No physiology-dependent SVG/canvas animation is invented here. */
+:root{
+  --ps-bg:#f4f5f1;
+  --ps-ink:#1c303b;
+  --ps-secondary:#60727b;
+  --ps-coral:#ed725c;
+  --ps-dark:#0d1b2b;
+  --ps-mint:#7ee1c7;
+  --ps-space:#122438;
+  --ps-space-edge:#254057;
+  --ps-paper:#fcfdfb;
+  --ps-action:#f2785e;
+  --ps-motion-ease:cubic-bezier(.22,1,.36,1);
+}
+body{background:radial-gradient(ellipse 85% 34% at 52% -15%,#e4eee9 0%,transparent 76%),#f4f5f1}
+.app.ps-mode{max-width:1610px}
+/* Orientation: persistent destination and an indicator that travels to it. */
+.ps-mode .ps-topbar{border-color:#d7dfda;min-height:78px}
+.ps-mode .ps-logo{color:#182d38;font-size:18px}
+.ps-mode .ps-logo em{color:#82928d}
+.ps-mode .ps-logo small{color:#687b7c}
+.ps-mode .ps-mainnav .v113-main-nav-buttons{position:relative;isolation:isolate;padding:5px;background:#e6ece8;border:1px solid #d8e1dc;box-shadow:inset 0 1px 3px #1636450b;border-radius:16px;gap:4px}
+.ps-mode .ps-mainnav .v113-main-tab{position:relative;z-index:1;background:transparent!important;color:#536973;border-radius:12px;font-size:12px;min-height:40px;padding:10px 17px;transition:color .23s ease,opacity .23s ease!important}
+.ps-mode .ps-mainnav .v113-main-tab.v113-active{color:#fff!important;background:transparent!important;box-shadow:none!important}
+.ps-mode .ps-mainnav .v113-main-tab:disabled{opacity:.48}
+.ps-nav-indicator{pointer-events:none;position:absolute;top:5px;left:0;height:calc(100% - 10px);width:100px;border-radius:12px;background:linear-gradient(120deg,#192d3a,#263f4b);box-shadow:0 3px 9px #142c361c,inset 0 1px #fff2;z-index:0;transform:translate3d(var(--ps-indicator-x,5px),0,0)}
+.ps-nav-indicator.ps-nav-ready{transition:transform .46s var(--ps-motion-ease),width .46s var(--ps-motion-ease)}
+.ps-mode .ps-help-button{background:#fffdfb;border-color:#dbe5df;box-shadow:0 2px 7px #17302c07;transition:background .24s ease,transform .25s var(--ps-motion-ease)}
+.ps-mode .ps-help-button:hover{background:#e8f1ed;transform:translateY(-1px)}
+.ps-mode .ps-pretitle{color:#9b6256;letter-spacing:.14em}
+.ps-mode .ps-pretitle .ps-index{color:#91a5a2;font-size:9px}
+.ps-mode .ps-intro h1{color:#182e39;letter-spacing:-.067em}
+.ps-mode .ps-intro h1 em{color:#e56d57}
+.ps-mode .ps-intro p{color:#657a80}
+.ps-mode .ps-session-tag{color:#3b7970;font-size:12px;font-weight:750}
+.ps-mode .ps-session-tag i{background:#36b08c;box-shadow:0 0 0 4px #36b08c1c}
+/* Theatre is one spatial instrument, not a pile of cards. */
+.ps-mode .ps-theatre{background:var(--ps-dark);border:1px solid #2d485d;border-radius:26px;box-shadow:0 26px 65px #112f431e,0 4px 11px #102b3a13;overflow:hidden}
+.ps-mode .ps-theatre-heading{background:#0c1826;border-color:#284058;color:#bfd1dc;height:48px}
+.ps-mode .ps-theatre-heading>span{font-weight:800;letter-spacing:.13em}
+.ps-mode .ps-theatre-heading small{color:#86a1b3}
+.ps-mode .ps-theatre-body{background:radial-gradient(ellipse 62% 74% at 37% 51%,#18334a 0%,#102237 62%,#101f31 100%);grid-template-columns:minmax(0,1.78fr) minmax(258px,.65fr)}
+.ps-mode .ps-heart-section{border-color:#2e4659}
+.ps-mode .ps-control-context{color:#dce7ec}
+.ps-mode .ps-control-context>span:first-child{font-weight:800}
+.ps-mode .ps-control-context small{color:#91adbd}
+.ps-mode .ps-view-switch .heart-mode-switch{background:#23394d;border:1px solid #3c5265;border-radius:13px;padding:4px}
+.ps-mode .ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){color:#d0dee7;transition:background-color .12s ease,color .12s ease!important}
+.ps-mode .ps-view-switch .heart-mode-switch button.mode-active{background:#f1f7f4;color:#16323d;box-shadow:0 2px 8px #061a2d45}
+.ps-mode .ps-view-switch .heart-mode-switch button:not(.mode-active):hover{background:#334d60;color:#fff}
+.ps-mode .ps-heart-well{isolation:isolate}
+.ps-mode .ps-visual-orbit{box-shadow:0 0 0 52px #5eacaa0c,0 0 0 104px #5eacaa06;border-color:#80c4c72a}
+.ps-mode .ps-heart-well:before{content:'';position:absolute;inset:12% 20%;border-radius:50%;background:radial-gradient(circle,#2e6e752b,transparent 68%);z-index:0;pointer-events:none}
+.ps-mode .ps-visual-caption{color:#98b3c0}
+.ps-mode .ps-insight{background:linear-gradient(160deg,#192d42,#122235);padding:22px 23px 18px}
+.ps-mode .ps-insight>.ps-control-context{margin-bottom:28px}
+.ps-mode .ps-status-label{color:#7ee1c7;letter-spacing:.08em}
+.ps-mode .ps-phase{font-size:clamp(24px,2.2vw,33px);line-height:1.2;margin-bottom:13px;color:#fff}
+.ps-mode .ps-physio #dashboardPhysiology{color:#c9dae3;line-height:1.75;font-size:13px}
+.ps-mode .ps-detail-pair,.ps-mode .ps-nursing{border-color:#344e62}
+.ps-mode .ps-detail-pair small{color:#a6bdc9}
+.ps-mode .ps-detail-pair strong{color:#eff7f7}
+.ps-mode .ps-nursing>summary{color:#9debd4;transition:color .17s ease}
+.ps-mode .ps-nursing>summary:hover{color:white}
+.ps-mode .ps-nursing summary span{transition:transform .25s var(--ps-motion-ease)}
+.ps-mode .ps-quick-start{background:linear-gradient(115deg,#f1795c,#e96b53);border-color:#fba08a;box-shadow:0 8px 17px #ef735b24;transition:transform .24s var(--ps-motion-ease),box-shadow .24s var(--ps-motion-ease),filter .24s ease}
+.ps-mode .ps-quick-start:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 13px 24px #f3735b37}
+.ps-mode .ps-quick-start:active{transform:scale(.985)}
+/* The bridge connects action to both visualizations. */
+.ps-mode .ps-operations.ps-control-bridge{margin:0;padding:12px clamp(15px,2vw,25px) 13px;background:#eaf1ee;border-top:1px solid #cfe1d9;border-bottom:1px solid #c5dad4;color:#213b44}
+.ps-mode .ps-control-bridge .ps-operation-cue{margin:0 0 7px;align-items:center}
+.ps-mode .ps-control-bridge .ps-operation-cue>span{font-size:11px;font-weight:900;color:#33555e;display:flex;align-items:center;gap:8px}
+.ps-mode .ps-control-bridge .ps-operation-cue>span:before{content:'';display:block;width:6px;height:6px;background:#f0775d;border-radius:50%;box-shadow:0 0 0 3px #ec73591a}
+.ps-mode .ps-control-bridge .ps-operation-cue p{font-size:11px;color:#57747a}
+.ps-mode .ps-control-bridge .ps-dock{background:transparent;box-shadow:none;border:0;border-radius:0;min-height:48px;padding:0 2px;z-index:5;gap:16px}
+.ps-mode .ps-control-bridge .ps-transport #playBtn{background:#ed725c;border-color:#e66b55;color:#fff;min-width:97px;box-shadow:0 4px 10px #c35a4130}
+.ps-mode .ps-control-bridge .ps-transport #playBtn:hover{background:#de614e;transform:translateY(-1px);box-shadow:0 7px 15px #bf5e3f42}
+.ps-mode .ps-control-bridge .ps-transport #pauseBtn{background:#fff;border-color:#dce7e2;color:#334a50}
+.ps-mode .ps-control-bridge .ps-transport #resetBtn{background:#eff6f3;border-color:#cfdcd7;color:#536e76}
+.ps-mode .ps-control-bridge .ps-time .control-title{color:#2c4d55}
+.ps-mode .ps-control-bridge .ps-time #timeSlider{accent-color:#dd725d}
+.ps-mode .ps-control-bridge .ps-time .timeline-labels{color:#68848a}
+.ps-mode .ps-control-bridge .ps-divider,.ps-mode .ps-control-bridge .ps-hr{border-color:#cddbd6}
+.ps-mode .ps-control-bridge .ps-divider{background:#cddbd6}
+.ps-mode .ps-control-bridge .ps-hr>summary{color:#304950}
+.ps-mode .ps-control-bridge .ps-hr>summary strong{color:#a44c3b}
+.ps-mode .ps-control-bridge .ps-hr>summary b{transition:transform .25s var(--ps-motion-ease)}
+.ps-mode .ps-control-bridge .ps-hr-dropdown{box-shadow:0 18px 44px #0a283638;border-color:#cdded9}
+.ps-mode .ps-control-bridge .ps-hr>summary:hover{background:#dfece7;border-radius:9px}
+/* ECG is visually downstream of the control bridge. */
+.ps-mode .ps-ecg-section{background:linear-gradient(180deg,#091b2a,#071622);border-top:1px solid #243d51;padding:14px clamp(15px,2vw,25px) 12px}
+.ps-mode .ps-ecg-header>span{color:#99f1d0}
+.ps-mode .ps-ecg-header>span i{background:#52daa9;box-shadow:0 0 0 4px #52daaa28,0 0 15px #52daaa35}
+.ps-mode .ps-ecg-header>small{color:#92adbe}
+.ps-mode .ps-wave-caption #heartRateDisplay{color:#d5e6ee}
+.ps-mode .ps-wave-caption #rhythmStatus{color:#95e8c6}
+.ps-mode .ps-next{padding:35px 0 25px}
+.ps-mode .ps-next small{color:#c36c58}
+.ps-mode .ps-next h2{color:#253d43}
+.ps-mode .ps-next p{color:#607983}
+.ps-mode .ps-next-actions button{min-height:46px;border-radius:12px;transition:background-color .18s ease,transform .24s var(--ps-motion-ease),box-shadow .24s ease}
+.ps-mode .ps-next-actions button:hover{transform:translateY(-2px);box-shadow:0 6px 15px #17354213}
+.ps-mode #psGoLearning{background:#1b3442;color:#fff}
+.ps-mode #psGoLearning:hover{background:#294c5b}
+.ps-mode #psOpenLibrary{background:#fffdfb;color:#344b51;border-color:#d2dfd9}
+.ps-mode .ps-library{border-color:#d9e3dc}
+.ps-mode .ps-library>summary{transition:color .2s ease}
+.ps-mode .ps-library>summary:hover{color:#b95443}
+.ps-mode .ps-library>summary>b{transition:transform .34s var(--ps-motion-ease);transform-origin:center}
+.ps-mode .ps-reference{box-shadow:0 9px 27px #253d3910;border-color:#dce6e0;background:#fffdfa}
+.ps-mode .ps-foot{color:#849690}
+/* Entering the lab gently: an affordance rather than independently moving physiology. */
+@keyframes ps-arrive{from{opacity:0;transform:translate3d(0,15px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+.ps-mode .ps-intro{animation:ps-arrive .55s var(--ps-motion-ease) both}
+.ps-mode .ps-theatre{animation:ps-arrive .68s .09s var(--ps-motion-ease) both}
+.ps-mode .ps-next{animation:ps-arrive .65s .16s var(--ps-motion-ease) both}
+/* Spatial continuity: two different destinations move across an existing frame. */
+.ps-mode #v113SimulatorScreen:not([hidden]),
+.ps-mode #v113LearningScreen:not([hidden]),
+.ps-mode #v113ClinicalScreen:not([hidden]){view-transition-name:ps-route}
+::view-transition-old(root),::view-transition-new(root){animation:none!important}
+::view-transition-group(ps-route){animation-duration:.44s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+@keyframes ps-slide-old-forward{to{opacity:0;transform:translate3d(-28px,0,0);filter:blur(1.2px)}}
+@keyframes ps-slide-new-forward{from{opacity:0;transform:translate3d(35px,0,0);filter:blur(1.2px)}to{opacity:1;transform:translate3d(0,0,0);filter:none}}
+@keyframes ps-slide-old-back{to{opacity:0;transform:translate3d(28px,0,0);filter:blur(1.2px)}}
+@keyframes ps-slide-new-back{from{opacity:0;transform:translate3d(-35px,0,0);filter:blur(1.2px)}to{opacity:1;transform:translate3d(0,0,0);filter:none}}
+html[data-ps-direction=forward]::view-transition-old(ps-route){animation:ps-slide-old-forward .24s ease-in both}
+html[data-ps-direction=forward]::view-transition-new(ps-route){animation:ps-slide-new-forward .44s var(--ps-motion-ease) both}
+html[data-ps-direction=back]::view-transition-old(ps-route){animation:ps-slide-old-back .24s ease-in both}
+html[data-ps-direction=back]::view-transition-new(ps-route){animation:ps-slide-new-back .44s var(--ps-motion-ease) both}
+@keyframes ps-route-fallback{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
+.ps-mode .ps-route-enter:not([hidden]){animation:ps-route-fallback .35s var(--ps-motion-ease) both}
+/* A single information surface, only details on demand. */
+@supports selector(::details-content){
+  .ps-mode .ps-library::details-content,.ps-mode .ps-nursing::details-content{
+    opacity:0;block-size:0;interpolate-size:allow-keywords;overflow:clip;transition:block-size .36s var(--ps-motion-ease),opacity .2s ease;transition-behavior:allow-discrete
+  }
+  .ps-mode .ps-library[open]::details-content,.ps-mode .ps-nursing[open]::details-content{opacity:1;block-size:auto}
+}
+@media(hover:hover){
+ .ps-mode .ps-mainnav .v113-main-tab:not(:disabled):not(.v113-active):hover{color:#203b45}
+}
+@media(max-width:1080px){
+ .ps-mode .ps-theatre-body{grid-template-columns:minmax(0,1.45fr) minmax(236px,.8fr)}
+ .ps-mode .ps-insight{padding:18px}
+ .ps-mode .ps-operations.ps-control-bridge{padding:11px 17px}
+ .ps-mode .ps-control-bridge .ps-dock{gap:10px}
+}
+@media(max-width:830px){
+ .ps-mode .ps-theatre-body{grid-template-columns:minmax(0,1fr)}
+ .ps-mode .ps-insight{display:grid;padding:18px 19px 13px}
+ .ps-mode .ps-operations.ps-control-bridge{padding:11px 18px}
+ .ps-mode .ps-control-bridge .ps-dock{flex-wrap:wrap}
+ .ps-mode .ps-control-bridge .ps-time{flex:1 1 185px}
+ .ps-mode .ps-mainnav .v113-main-tab{padding:11px 9px}
+}
+@media(max-width:620px){
+ .ps-mode .ps-topbar{min-height:0}
+ .ps-mode .ps-mainnav .v113-main-nav-buttons{border-radius:14px;padding:4px}
+ .ps-mode .ps-mainnav .v113-main-tab{min-height:42px;padding:9px 2px}
+ .ps-nav-indicator{top:4px;height:calc(100% - 8px);border-radius:11px}
+ .ps-mode .ps-theatre{border-radius:20px}
+ .ps-mode .ps-intro{padding-bottom:19px}
+ .ps-mode .ps-insight{display:block;padding:18px 16px 12px}
+ .ps-mode .ps-insight>.ps-control-context{margin-bottom:13px}
+ .ps-mode .ps-phase{font-size:25px}
+ .ps-mode .ps-operations.ps-control-bridge{padding:12px 13px}
+ .ps-mode .ps-control-bridge .ps-operation-cue{display:block}
+ .ps-mode .ps-control-bridge .ps-operation-cue p{margin-top:4px;line-height:1.5}
+ .ps-mode .ps-control-bridge .ps-dock{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px 12px;padding:4px 0 0}
+ .ps-mode .ps-control-bridge .ps-transport{grid-column:1/-1;grid-row:auto;width:100%;min-width:0}
+ .ps-mode .ps-control-bridge .ps-transport .controller-buttons{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:7px}
+ .ps-mode .ps-control-bridge .ps-transport .controller-buttons button{min-width:0!important;max-width:none!important;width:100%!important;min-height:44px;font-size:12px}
+ .ps-mode .ps-control-bridge .ps-divider{display:none}
+ .ps-mode .ps-control-bridge .ps-time{grid-column:1/-1;grid-row:auto;width:100%;min-width:0;flex:none;padding:4px 1px}
+ .ps-mode .ps-control-bridge .ps-hr{grid-column:1/-1;grid-row:auto;flex:none;align-self:auto;display:block;border:0;border-top:1px solid #ccdbd5;width:100%;min-width:0;padding:4px 0 0}
+ .ps-mode .ps-control-bridge .ps-hr>summary{min-height:42px;display:flex;flex-direction:row;justify-content:flex-start;align-items:center;position:static;flex-wrap:nowrap;gap:10px;padding:0 5px}
+ .ps-mode .ps-control-bridge .ps-hr>summary strong{margin-left:auto;margin-right:8px}
+ .ps-mode .ps-control-bridge .ps-hr>summary b{position:static}
+ .ps-mode .ps-control-bridge .ps-hr-dropdown{bottom:calc(100% + 4px)}
+ .ps-mode .ps-ecg-section{padding:14px 13px 14px}
+ .ps-mode .ps-intro h1{font-size:clamp(27px,7.4vw,34px)}
+ .ps-mode .ps-next{padding-top:26px}
+ .ps-mode .ps-next-actions button{min-height:48px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ps-nav-indicator.ps-nav-ready{transition:none!important}
+ .ps-mode .ps-library::details-content,.ps-mode .ps-nursing::details-content{transition:none!important}
+ .ps-mode .ps-intro,.ps-mode .ps-theatre,.ps-mode .ps-next,.ps-mode .ps-route-enter:not([hidden]){animation:none!important}
+ ::view-transition-old(root),::view-transition-new(root),
+ ::view-transition-old(ps-route),::view-transition-new(ps-route),::view-transition-group(ps-route){animation:none!important}
+ html{scroll-behavior:auto!important}
+}

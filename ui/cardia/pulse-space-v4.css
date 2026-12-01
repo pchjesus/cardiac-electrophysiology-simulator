@@ -1,0 +1,369 @@
+/* PULSE SPACE — standalone experience surface, independent of historical cards. */
+:root{--ps-ink:#15202a;--ps-secondary:#617080;--ps-coral:#f76c51;--ps-bg:#f5f4ef;--ps-line:#e5e5df;--ps-dark:#101b2a;--ps-mint:#74e3c0}
+html{scroll-behavior:smooth}body{background:var(--ps-bg);color:var(--ps-ink);font-family:Inter,Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;letter-spacing:-.025em}
+.app.ps-mode{width:100%;max-width:1620px;min-height:100vh;margin:0 auto;padding:0 clamp(16px,3vw,52px) 30px;overflow-x:clip}
+.ps-mode .ps-original-header,#dashboardV111[hidden]{display:none!important}
+.ps-mode .ps-topbar{min-height:80px;display:flex;align-items:center;gap:28px;border-bottom:1px solid #dbddd8;justify-content:space-between}
+.ps-mode .ps-logo{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:17px;font-weight:900;letter-spacing:-.065em}
+.ps-mode .ps-logo em{font-style:normal;font-weight:450;color:#8c928d;margin-left:1px}
+.ps-mode .ps-logo small{font-size:10px;letter-spacing:0;font-weight:600;color:#8d958f;margin-left:9px}
+.ps-logomark{display:flex;gap:3px;height:22px;align-items:center;margin-right:3px}
+.ps-logomark i{display:block;width:4px;border-radius:5px;background:#ee6e55;height:10px}
+.ps-logomark i:nth-child(2){height:21px}.ps-logomark i:nth-child(3){height:15px}
+.ps-mode .ps-mainnav .v113-main-nav{margin:0;padding:0;border:0;box-shadow:none;background:none}
+.ps-mode .ps-mainnav .v113-main-nav-buttons{display:flex;gap:5px;padding:5px;background:#e9e9e4;border-radius:999px;grid-template-columns:none}
+.ps-mode .ps-mainnav .v113-main-tab{min-width:97px;min-height:36px;padding:9px 16px;border:0;border-radius:999px;margin:0;background:transparent;color:#677178;font-size:12px;font-weight:750;white-space:nowrap;box-shadow:none;line-height:1.2;transition:background .16s ease}
+.ps-mode .ps-mainnav .v113-main-tab.v113-active{background:#151f2a;color:white;box-shadow:0 2px 8px #15202a16}
+.ps-mode .ps-mainnav .v113-main-tab:disabled{opacity:.5;cursor:not-allowed}
+.ps-mode .ps-mainnav .v113-main-tab small{font-size:9px;display:block;white-space:nowrap}
+.ps-mode .ps-help-button{border:1px solid #dbded8;border-radius:100px;background:#fff;color:#37444b;font-size:12px;font-weight:750;padding:11px 15px;min-height:38px;margin:0;white-space:nowrap}
+.ps-mode .ps-help-button span{color:#c45b48;margin-left:8px}
+.ps-mode .main-container{display:block;max-width:100%;min-width:0}
+.ps-mode .ps-studio{padding:28px 0 0;min-width:0}
+.ps-pretitle{display:flex;align-items:center;gap:10px;color:#b06150;font-size:10px;font-weight:850;letter-spacing:.12em}
+.ps-pretitle>span:first-child{display:block;width:23px;height:2px;background:#e46a52}
+.ps-pretitle .ps-index{color:#a3a7a3;margin-left:auto;letter-spacing:.09em}
+.ps-intro{display:flex;align-items:end;justify-content:space-between;gap:18px;padding:12px 0 24px}
+.ps-intro h1{font-size:clamp(28px,3.3vw,47px);letter-spacing:-.067em;font-weight:900;line-height:1.14;margin:0 0 9px;color:#1c2b31}
+.ps-intro h1 em{font-style:normal;color:#e76651}
+.ps-intro p{color:#76837f;font-size:14px;line-height:1.6;margin:0}
+.ps-session-tag{font-size:11px;font-weight:700;color:#547164;display:flex;gap:7px;align-items:center;white-space:nowrap;padding-bottom:6px}
+.ps-session-tag i{width:7px;height:7px;background:#54a785;border-radius:50%}
+.ps-mode .ps-theatre{background:var(--ps-dark);color:#e9f0f6;border-radius:24px;overflow:hidden;box-shadow:0 23px 50px #15262c1b;border:1px solid #263443}
+.ps-theatre-heading{height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 25px;border-bottom:1px solid #2b3947;font-size:10px;letter-spacing:.095em;font-weight:800;color:#aebfcd}
+.ps-theatre-heading>span{display:flex;gap:10px;align-items:center}
+.ps-theatre-heading i{width:8px;height:8px;background:#69dcb5;border-radius:50%;box-shadow:0 0 0 4px #5bccac18}
+.ps-theatre-heading small{font-size:11px;letter-spacing:0;font-weight:500;color:#8497a8}
+.ps-theatre-body{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(260px,.62fr);min-height:352px}
+.ps-heart-section{min-width:0;position:relative;padding:16px 22px 11px;border-right:1px solid #2b3947;background:radial-gradient(ellipse at 56% 45%,#1a3449 0%,#13263a 30%,#101b2a 73%)}
+.ps-control-context{display:flex;gap:12px;align-items:center;justify-content:space-between;font-size:11px;font-weight:750;color:#d8e4ed;line-height:1.45}
+.ps-control-context small{font-size:10px;font-weight:450;color:#8595a4}
+.ps-view-switch{display:flex;justify-content:flex-start;margin:12px 0 0;min-width:0}
+.ps-view-switch .heart-mode-switch{display:flex;align-items:center;gap:2px;width:auto;max-width:100%;background:#283b4d;padding:4px;border-radius:12px;margin:0;box-shadow:none;flex-wrap:wrap}
+.ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){background:transparent;color:#a5b8c6;padding:9px 13px;min-height:37px;max-width:100%;margin:0;border:0;border-radius:9px;white-space:nowrap;font-size:12px;font-weight:700;flex:none}
+.ps-view-switch .heart-mode-switch button.mode-active{background:#f3f5f0;color:#172c36;box-shadow:0 2px 10px #0b101c33}
+.ps-view-switch .heart-mode-switch .v113-term-trigger{display:none}
+.ps-heart-well{min-height:270px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ps-visual-orbit{position:absolute;left:50%;top:54%;width:min(430px,68%);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #7db7cd15;border-radius:50%;pointer-events:none;box-shadow:0 0 0 52px #3a6f9010,0 0 0 104px #3a6f9008}
+.ps-heart-well>.ps-visual-caption{position:absolute;z-index:1;bottom:12px;left:2px;font-size:9px;letter-spacing:.12em;color:#7891a1;font-weight:700;pointer-events:none}
+.ps-heart-mount{width:100%;min-width:0;position:relative;z-index:1;min-height:0}
+.ps-heart-mount>.dashboard-stage{width:100%;display:flex;align-items:center;justify-content:center;margin:0;min-width:0}
+.ps-heart-mount .heart-panel{min-width:0;max-width:100%;width:100%;padding:0;background:transparent;box-shadow:none;border:0}
+.ps-heart-mount .heart-panel>h2{display:none}
+.ps-heart-mount #heartSVG{width:min(100%,310px);max-height:260px;display:block;filter:drop-shadow(0 10px 25px #0002)}
+.ps-heart-mount #heartShape,.ps-heart-mount #atriaRegion,.ps-heart-mount #ventricleRegion{stroke:#ec999e}
+.ps-heart-mount #heartSVG text{fill:#e2edf1;font-weight:700;font-size:17px}
+.ps-heart-mount #atriaLabel,.ps-heart-mount #ventricleLabel{fill:#f0e6df}
+.ps-heart-mount #heartSVG circle[id]{fill:#263646;stroke:#e6d9cd}
+.ps-heart-mount #heartSVG line{stroke:#c1d8dc}
+.ps-heart-mount #heartSVG .active-node{fill:#fcd36f!important;stroke:#ffc252!important}
+.ps-heart-mount #heartSVG .active-path{stroke:#f7785e!important}
+.ps-heart-mount .mechanical-view{width:100%;max-width:400px}
+.ps-heart-mount #mechanicalSVG{max-height:275px;width:min(100%,365px)}
+.ps-heart-mount .mechanical-readout{background:#1a2c3b;color:#e2eef6;border:1px solid #3b5362}
+.ps-heart-mount .mechanical-readout strong,.ps-heart-mount .mechanical-readout p,.ps-heart-mount .mechanical-stats{color:#dceaf2}
+.ps-heart-mount .mechanical-stats span{background:#263e50;color:#dbe9f3}
+.ps-heart-mount .mechanical-view .flow-target{fill:#cbdce6}
+.ps-heart-mount .mechanical-view .model-caption{fill:#aebdc8}
+.ps-heart-mount .mechanical-readout .mechanical-disclaimer{color:#a7b8c5}
+.ps-heart-mount #dashboardFocusBtn{position:absolute;top:6px;right:5px;z-index:3;color:#f3f5f6;background:#2b4759;border:1px solid #426374}
+.ps-heart-mount .dashboard-stage[data-view="wiggers"] .heart-panel{display:none!important}
+.ps-heart-mount .dashboard-stage:not([data-view="wiggers"]) .wiggers-shell{display:none!important}
+.ps-heart-mount .wiggers-shell{width:100%;max-width:100%;background:#fff;border-radius:12px;padding:8px;overflow:visible}
+.ps-heart-mount .wiggers-panel{padding:5px;box-shadow:none;border:0;background:#fff;max-width:100%}
+.ps-heart-mount #wiggersChart{min-width:720px}
+.ps-heart-mount .wiggers-status{background:#edf3f7}
+.ps-heart-mount .wiggers-chart-scroll{max-width:100%}
+.ps-insight{min-width:0;display:flex;flex-direction:column;gap:0;padding:20px 22px 17px;background:#162434}
+.ps-insight>.ps-control-context{margin-bottom:34px;color:#cdd6df}
+.ps-status-label{margin:0 0 9px;font-size:10px;font-weight:800;color:#79d4b7;letter-spacing:.065em}
+.ps-phase{font-size:clamp(20px,1.8vw,28px);line-height:1.33;color:#fff;font-weight:800;letter-spacing:-.045em;margin-bottom:15px;overflow-wrap:anywhere}
+.ps-phase #dashboardMechanical{font-size:inherit;color:inherit;display:block;font-weight:inherit;line-height:inherit}
+.ps-physio #dashboardPhysiology{font-size:13px;line-height:1.75;font-weight:450;color:#c3d1dd;max-width:37ch;margin:0 0 20px;overflow-wrap:anywhere}
+.ps-detail-pair{border-top:1px solid #354555;display:grid;grid-template-columns:minmax(0,1fr);gap:11px;padding:16px 0;min-width:0}
+.ps-detail-pair>div{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;min-width:0}
+.ps-detail-pair small{font-size:11px;color:#90a3b2;white-space:nowrap;flex-shrink:0}
+.ps-detail-pair strong{font-size:12px;font-weight:750;color:#e9f0f6;line-height:1.5;text-align:right;display:block;overflow-wrap:anywhere}
+.ps-nursing{border-top:1px solid #354555;margin-top:auto;padding:8px 0 0;min-width:0}
+.ps-nursing>summary{list-style:none;cursor:pointer;color:#9ec3d7;font-size:12px;font-weight:750;min-height:41px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ps-nursing>summary::-webkit-details-marker{display:none}
+.ps-nursing>summary span{font-size:21px;font-weight:350;color:#a4b5c2}
+.ps-nursing[open]>summary span{transform:rotate(45deg)}
+.ps-nursing #dashboardNursing{font-size:13px;line-height:1.7;margin:4px 0;color:#d4e1e6}
+.ps-nursing .dashboard-caution{font-size:11px;line-height:1.6;color:#8b9daa;margin:10px 0 0}
+.ps-ecg-section{border-top:1px solid #314152;background:#091522;padding:12px 25px 11px;min-width:0}
+.ps-ecg-header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.ps-ecg-header>span{font-size:12px;font-weight:900;letter-spacing:.1em;color:#abf2cd;display:flex;align-items:center;gap:7px}
+.ps-ecg-header>span i{width:7px;height:7px;border-radius:50%;background:#7af0ad;display:block;box-shadow:0 0 0 4px #4fcf9320}
+.ps-ecg-header small{font-weight:500;letter-spacing:0;color:#83a8a2;font-size:11px}
+.ps-ecg-header>small{color:#708a9c;font-size:11px}
+.ps-wave-mount{min-width:0}
+.ps-wave-mount .ecg-wrapper{border-radius:5px;overflow:hidden;background:#081422;width:100%;box-shadow:none}
+.ps-wave-mount #ecgCanvas{width:100%!important;height:clamp(104px,12vh,145px)!important;min-width:0;display:block;background:#081422;border-radius:5px;box-shadow:none}
+.ps-wave-caption{display:flex;justify-content:space-between;gap:10px;margin-top:8px;align-items:center;flex-wrap:wrap}
+.ps-wave-caption #heartRateDisplay{font-size:12px;color:#bed6e4;font-weight:700}
+.ps-wave-caption #rhythmStatus{font-size:11px;color:#71cfaa;font-weight:650;text-align:right}
+.ps-operations{margin-top:18px}
+.ps-operation-cue{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:9px}
+.ps-operation-cue>span{font-weight:800;font-size:12px;color:#313a42}
+.ps-operation-cue p{font-size:12px;color:#7b8a86;margin:0}
+.ps-dock{min-width:0;display:flex;align-items:center;gap:18px;padding:10px 15px;background:#fff;border:1px solid #e4e6e1;border-radius:16px;box-shadow:0 5px 20px #1d2e2710;position:relative;z-index:4}
+.ps-transport .controller-buttons{display:flex;gap:6px;align-items:center;justify-content:flex-start}
+.ps-transport .controller-buttons button{margin:0;font-family:inherit;font-size:12px;font-weight:800;padding:12px 13px;min-height:43px;min-width:0;white-space:nowrap;border-radius:10px;transition:transform .13s ease,background-color .13s ease}
+.ps-transport #playBtn{background:#ed735b;color:white;border:1px solid #ed735b;min-width:95px}
+.ps-transport #pauseBtn{background:#f0f2f1;color:#3b484f;border:1px solid #f0f2f1}
+.ps-transport #resetBtn{background:transparent;color:#6b7980;border:1px solid #e2e7e5}
+.ps-transport #playBtn:hover{background:#c95c48}
+.ps-transport .controller-buttons button:active{transform:scale(.97)}
+.ps-divider{width:1px;background:#e4e7e3;height:35px;flex:0 0 auto}
+.ps-time{flex:1;min-width:140px}
+.ps-time .timeline{margin:0;min-width:0}
+.ps-time .control-title{font-size:11px;color:#35454c;margin:0 0 5px;font-weight:800;text-align:left}
+.ps-time #timeSlider{width:100%;margin:0;height:7px;accent-color:#ee6e55;cursor:pointer}
+.ps-time .timeline-labels{display:flex;justify-content:space-between;width:100%;margin:3px 0 0;color:#9aa39e;font-size:10px}
+.ps-hr{flex:0 0 155px;border-left:1px solid #e4e7e3;padding-left:15px;position:relative;min-width:0}
+.ps-hr>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;min-height:47px;justify-content:space-between}
+.ps-hr>summary::-webkit-details-marker{display:none}
+.ps-hr>summary>span:first-child{font-size:11px;font-weight:800;color:#5b676c;white-space:nowrap}
+.ps-hr>summary strong{font-size:15px;font-weight:900;color:#243944;white-space:nowrap}
+.ps-hr>summary b{font-size:16px;color:#a1aaa4;line-height:1}
+.ps-hr[open]>summary b{transform:rotate(180deg)}
+.ps-hr-dropdown{position:absolute;right:0;bottom:calc(100% + 13px);width:310px;max-width:calc(100vw - 30px);background:white;border-radius:15px;border:1px solid #e5e9e5;box-shadow:0 16px 52px #17232624;padding:19px;z-index:10}
+.ps-hr-dropdown .heart-rate-control{margin:0;width:100%}
+.ps-hr-dropdown .heart-rate-control>.control-title{font-size:13px;color:#20323b;font-weight:800;margin:0 0 13px;text-align:left}
+.ps-hr-dropdown #heartRateSlider{accent-color:#e86b51}
+.ps-hr-dropdown #heartRateValue{display:none}
+.ps-hr-dropdown .normal-range-label{font-size:11px;line-height:1.5;color:#717e7d}
+.ps-presets-title{font-size:12px;font-weight:850;margin:16px 0 8px;border-top:1px solid #ecf0ec;padding-top:13px}
+.ps-hr-dropdown .learning-preset-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.ps-hr-dropdown .learning-preset-row button{min-height:40px;min-width:0;background:#eef3f0;color:#3e565c;border-radius:8px;padding:6px 5px;margin:0;white-space:normal;font-size:11px;font-weight:800;border:1px solid #dce9e4}
+.ps-hr-dropdown .learning-preset-row button:active{background:#e0ece7}
+.ps-next{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:36px 0 22px;border-bottom:1px solid #e1e5de}
+.ps-next small{display:block;font-size:9px;letter-spacing:.15em;font-weight:900;color:#c07060;margin-bottom:6px}
+.ps-next h2{font-size:23px;line-height:1.3;font-weight:850;margin:0 0 6px;letter-spacing:-.045em;color:#28383c}
+.ps-next p{font-size:13px;color:#75837e;margin:0}
+.ps-next-actions{display:flex;gap:9px;flex-wrap:wrap}
+.ps-next-actions button{font-size:12px;font-weight:750;border-radius:10px;min-height:44px;margin:0;padding:12px 17px;white-space:nowrap}
+.ps-next-actions button span{margin-left:12px}
+#psOpenLibrary{background:#fff;border:1px solid #d8e0dc;color:#394c53}
+#psGoLearning{background:#172932;border:1px solid #172932;color:#fff}
+.ps-library{margin:0 0 16px;border-bottom:1px solid #e1e5de;scroll-margin-top:20px;min-width:0}
+.ps-library>summary{cursor:pointer;list-style:none;min-height:70px;display:flex;align-items:center;gap:20px;color:#35454a}
+.ps-library>summary::-webkit-details-marker{display:none}
+.ps-library>summary>span{font-size:14px;font-weight:850}
+.ps-library>summary small{font-size:12px;font-weight:550;color:#8a9591}
+.ps-library>summary>b{font-size:22px;font-weight:350;margin-left:auto}
+.ps-library[open]>summary>b{transform:rotate(45deg)}
+.ps-library-content{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;padding:0 0 26px}
+.ps-reference{min-width:0;background:white;border:1px solid #e2e6e1;border-radius:16px;padding:18px}
+.ps-reference h3{font-size:15px;font-weight:850;color:#2a3e44;margin:0 0 7px}
+.ps-reference>p{font-size:12px;color:#84928b;line-height:1.6;margin:0 0 15px}
+.ps-reference .ecg-interpretation{display:flex;gap:5px;flex-wrap:wrap;margin:8px 0}
+.ps-reference .ecg-item{flex:1 1 65px;min-height:43px;min-width:60px;white-space:normal;background:#eff4f2;border:1px solid #dfe8e3;border-radius:8px;padding:6px 7px;margin:0;font-size:12px;color:#394d51}
+.ps-reference .ecg-item .ecg-label{color:#cc6754;font-size:13px}
+.ps-reference .dashboard-disclosure{border:1px solid #e5ebe7;border-radius:9px;margin-top:10px}
+.ps-reference .dashboard-disclosure>summary{color:#3e565c;font-size:12px;min-height:42px;padding:10px}
+.ps-reference .dashboard-disclosure .ecg-explanation{font-size:12px}
+.ps-reference .measurements-panel{padding:0!important;border:0!important;box-shadow:none!important;background:transparent!important;min-height:0!important}
+.ps-reference .measurements-panel>h2{display:none}
+.ps-reference .measurement-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ps-reference .measurement-item{min-width:0;background:#f4f7f5;border-radius:10px;padding:10px;border:0}
+.ps-reference .measurement-list small{display:block;font-size:10px;overflow-wrap:anywhere;white-space:normal}
+#psConceptHelp{display:flex;gap:6px;flex-wrap:wrap}
+#psConceptHelp .v113-term-trigger{border:1px solid #deebe5;color:#326c63;background:#eff8f5;margin:0;font-size:11px;min-height:38px;padding:8px 9px}
+#psSourcesButton{margin:14px 0}
+#psSourcesButton button{background:#152d38;color:white;border-radius:8px;min-height:40px;font-size:12px;padding:10px 12px;margin:0}
+#psSources .dashboard-resources{background:transparent;border:1px solid #e5ebe6;padding:9px;border-radius:10px;max-width:100%;box-shadow:none}
+#psSources .dashboard-resources>summary{color:#435960;font-size:12px;padding:7px;cursor:pointer}
+#psSources .dashboard-resources .dashboard-disclosure{min-width:0}
+.ps-guide-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ps-guide-tools button{color:#2b5f5c;background:#e7f4ee;border:1px solid #cfe5dc;border-radius:8px;min-height:38px;padding:8px 12px;font-size:11px;margin:0}
+.ps-foot{display:flex;justify-content:space-between;gap:20px;padding:15px 0;color:#a4aaa4;font-size:10px;letter-spacing:.025em}
+.ps-mode :is(button,summary,input,select,a):focus-visible{outline:3px solid #f0a187!important;outline-offset:3px!important}
+.ps-mode [hidden]{display:none!important}
+/* Tablet: focus on one visual at a time; original A/B state survives resize. */
+@media(max-width:1080px){
+ .ps-mode .ps-topbar{gap:12px}
+ .ps-mode .ps-logo small{display:none}
+ .ps-theatre-body{grid-template-columns:minmax(0,1.5fr) minmax(230px,.75fr)}
+ .ps-heart-section{padding:16px}
+ .ps-insight{padding:17px}
+ .ps-insight>.ps-control-context{margin-bottom:22px}
+ .ps-intro h1{font-size:36px}
+ .ps-library-content{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ps-transport .controller-buttons button{padding:12px 9px;min-width:0}
+ .ps-dock{gap:12px}
+}
+@media(max-width:830px){
+ .ps-mode .ps-topbar{flex-wrap:wrap;padding:13px 0;gap:10px;min-height:0}
+ .ps-mode .ps-logo{font-size:16px}
+ .ps-mode .ps-mainnav{order:3;width:100%}
+ .ps-mode .ps-mainnav .v113-main-nav-buttons{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ps-mode .ps-mainnav .v113-main-tab{min-width:0;width:100%;font-size:12px}
+ .ps-mode .ps-help-button{margin-left:auto;min-height:37px}
+ .ps-mode .ps-studio{padding-top:22px}
+ .ps-intro{padding-bottom:18px}
+ .ps-theatre-body{grid-template-columns:minmax(0,1fr)}
+ .ps-heart-section{border-right:0;border-bottom:1px solid #314152}
+ .ps-heart-well{min-height:260px}
+ .ps-insight{padding:16px 20px 12px;display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,.8fr);column-gap:24px}
+ .ps-insight>.ps-control-context{grid-column:1/-1;margin:0 0 9px}
+ .ps-status-label{grid-column:1;align-self:end}
+ .ps-phase{grid-column:1;grid-row:3;margin-bottom:8px}
+ .ps-physio{grid-column:1;grid-row:4}
+ .ps-detail-pair{grid-column:2;grid-row:2/5;border-top:0;border-left:1px solid #354555;margin-top:0;padding:12px 0 12px 19px}
+ .ps-nursing{grid-column:1/-1;margin-top:0}
+ .ps-ecg-section{padding:13px 18px}
+ .ps-wave-mount #ecgCanvas{height:132px!important}
+ .ps-dock{flex-wrap:wrap}
+ .ps-time{flex:1 1 200px}
+ .ps-hr{flex-basis:170px}
+ .ps-library-content{grid-template-columns:minmax(0,1fr)}
+ .ps-next{align-items:flex-start}
+ .ps-next-actions{flex:0 1 auto}
+}
+@media(max-width:620px){
+ .app.ps-mode{padding:0 12px 24px}
+ .ps-mode .ps-topbar{padding:11px 0}
+ .ps-mode .ps-help-button{font-size:11px;padding:9px 11px}
+ .ps-mode .ps-mainnav .v113-main-tab{font-size:11px;padding:9px 5px;min-height:38px}
+ .ps-mode .ps-studio{padding-top:16px}
+ .ps-pretitle{font-size:9px}
+ .ps-intro{align-items:start;padding:10px 0 17px}
+ .ps-intro h1{font-size:clamp(27px,7.5vw,36px)}
+ .ps-intro p{font-size:12px}
+ .ps-session-tag{display:none}
+ .ps-mode .ps-theatre{border-radius:18px}
+ .ps-theatre-heading{height:42px;padding:0 13px;font-size:9px}
+ .ps-theatre-heading small{display:none}
+ .ps-heart-section{padding:13px 12px 6px}
+ .ps-control-context{font-size:10px}
+ .ps-control-context small{font-size:9px}
+ .ps-view-switch{margin-top:11px}
+ .ps-view-switch .heart-mode-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;max-width:none;gap:3px;padding:4px}
+ .ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){min-width:0;font-size:11px;padding:9px 3px;white-space:normal;min-height:42px;line-height:1.35}
+ .ps-heart-well{min-height:245px}
+ .ps-heart-mount #heartSVG{width:min(100%,270px);max-height:245px}
+ .ps-heart-mount .mechanical-view{max-width:100%}
+ .ps-heart-mount #mechanicalSVG{max-height:260px}
+ .ps-heart-mount .dashboard-stage[data-view="mechanical"] .mechanical-view{max-width:100%}
+ .ps-heart-mount .dashboard-focus-button{font-size:11px}
+ .ps-heart-mount .wiggers-shell{padding:5px}
+ .ps-heart-mount .wiggers-help-button{right:10px;top:5px}
+ .ps-insight{display:block;padding:16px 15px 9px}
+ .ps-insight>.ps-control-context{margin-bottom:11px}
+ .ps-status-label{margin-bottom:7px}
+ .ps-phase{font-size:23px;margin-bottom:7px}
+ .ps-physio #dashboardPhysiology{font-size:12px;margin:0 0 8px;line-height:1.65;max-width:none}
+ .ps-detail-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border:0;border-top:1px solid #354555;padding:11px 0 5px}
+ .ps-detail-pair>div{flex-direction:column;align-items:flex-start;gap:5px}
+ .ps-detail-pair strong{text-align:left;font-size:11px}
+ .ps-detail-pair small{font-size:10px}
+ .ps-nursing{margin-top:0;padding-top:4px}
+ .ps-ecg-section{padding:12px 12px 13px}
+ .ps-ecg-header small{font-size:10px}
+ .ps-ecg-header>small{display:none}
+ .ps-wave-mount #ecgCanvas{height:120px!important}
+ .ps-wave-caption{gap:6px}
+ .ps-wave-caption #heartRateDisplay{font-size:11px}
+ .ps-wave-caption #rhythmStatus{font-size:10px}
+ .ps-operations{margin-top:12px}
+ .ps-operation-cue{flex-direction:column;align-items:flex-start;gap:4px;margin-bottom:8px}
+ .ps-operation-cue p{font-size:11px}
+ .ps-dock{position:sticky;bottom:10px;padding:9px 10px;z-index:50;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;backdrop-filter:blur(16px);background:#ffffffee;box-shadow:0 9px 22px #08172424}
+ .ps-transport{grid-column:1}
+ .ps-transport .controller-buttons{width:100%;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:4px}
+ .ps-transport .controller-buttons button{min-height:42px;padding:8px 2px;font-size:11px;white-space:normal}
+ .ps-transport #playBtn{min-width:0}
+ .ps-divider{display:none}
+ .ps-time{grid-column:1;grid-row:2;min-width:0}
+ .ps-time .control-title{font-size:10px}
+ .ps-time .timeline-labels{font-size:9px}
+ .ps-hr{grid-column:2;grid-row:1/3;border-left:1px solid #e4e7e3;min-width:95px;padding-left:10px;align-self:stretch;display:flex;align-items:center}
+ .ps-hr>summary{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;min-height:75px;position:relative;width:100%;padding-right:8px}
+ .ps-hr>summary strong{font-size:14px}
+ .ps-hr>summary b{position:absolute;top:5px;right:0}
+ .ps-hr-dropdown{bottom:calc(100% + 16px);right:-1px;width:min(310px,calc(100vw - 36px))}
+ .ps-next{display:block;padding:27px 0 18px}
+ .ps-next h2{font-size:20px}
+ .ps-next p{font-size:12px}
+ .ps-next-actions{margin-top:17px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .ps-next-actions button{font-size:11px;min-height:44px;padding:9px 10px;white-space:normal}
+ .ps-next-actions button span{display:none}
+ .ps-library>summary{min-height:59px;gap:9px}
+ .ps-library>summary small{font-size:10px}
+ .ps-reference{padding:14px}
+ .ps-reference .measurement-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ps-foot{flex-direction:column;gap:5px;font-size:9px}
+}
+@media(max-width:350px){.ps-control-context small{display:none}.ps-transport .controller-buttons button{font-size:10px}.ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){font-size:10px}.ps-ecg-header{font-size:10px}}
+/* Preserve the original course and its action/assessment engine, but give
+   the new environment a calm editorial learning surface. */
+.ps-mode .v113-learning,.ps-mode .v113-clinical{padding:30px 0!important;background:transparent!important;border:0!important;border-radius:0!important;color:#27383e!important}
+.ps-mode .v113-course-shell,.ps-mode .v113-clinical-shell{max-width:1270px}
+.ps-mode .v113-course-shell>h2,.ps-mode .v113-clinical-shell>h2{font-size:clamp(26px,3vw,38px)!important;letter-spacing:-.06em;color:#27383e!important;margin-bottom:10px}
+.ps-mode .v113-unit-reading,.ps-mode .v113-unit-picker,.ps-mode .v113-case-card,.ps-mode .v113-case-observations,.ps-mode .v113-review-card{border:1px solid #e4e8e1!important;border-radius:17px!important;box-shadow:none!important;background:#fff!important}
+.ps-mode .v113-unit-button[aria-pressed="true"],.ps-mode .v113-course-modes [aria-pressed="true"]{background:#203743!important;color:white!important;border-color:#203743!important}
+.ps-mode .v113-action.v113-primary{background:#ed735b!important;border-color:#ed735b!important;color:white!important}
+.ps-mode .v113-action{border-radius:10px}
+.ps-mode .v113-course-layout{gap:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.ps-mode *,.ps-mode *:before,.ps-mode *:after{transition:none!important;animation:none!important}}
+/* QA corrective pass — keep the native transport buttons in one *compact row*,
+   not the old narrow vertical button column. */
+@media(min-width:621px){
+ .ps-transport{flex:0 0 auto;width:auto;min-width:0}
+ .ps-transport .controller-buttons{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;gap:5px;width:auto;align-items:center}
+ .ps-transport .controller-buttons button{flex:0 0 auto;white-space:nowrap!important;min-height:44px;padding:10px 13px!important}
+ .ps-dock{min-height:65px}
+}
+/* A light label needs a dark outline both on the pale atrium and the dark backdrop. */
+.ps-heart-mount #heartSVG text{fill:#f8f8f4!important;stroke:#293641;stroke-width:2.5px;paint-order:stroke;stroke-linejoin:round;font-size:17px}
+.ps-heart-mount #atriaLabel,.ps-heart-mount #ventricleLabel{fill:#fcf8f3!important;stroke:#26333b;stroke-width:2.1px}
+@media(min-width:831px){
+ .ps-heart-mount #heartSVG{width:min(100%,405px)!important;max-height:345px!important}
+ .ps-heart-well{min-height:328px}
+}
+/* Make the real Wiggers view available even outside the legacy dashboard host. */
+.ps-heart-mount .dashboard-stage[data-view="wiggers"]+.dashboard-focus-button{display:block!important}
+.ps-heart-mount .dashboard-stage:not([data-view="wiggers"])+.dashboard-focus-button{display:none!important}
+.ps-heart-mount .dashboard-stage[data-view="wiggers"] .wiggers-shell{max-width:100%;width:100%}
+/* A distinct reading environment, not recycled dashboard-style tiles. */
+@media(min-width:901px){
+ .ps-mode .v113-course-layout{grid-template-columns:minmax(225px,255px) minmax(0,1fr);gap:25px}
+ .ps-mode .v113-unit-picker{background:#192b34!important;border:0!important;border-radius:19px!important;padding:16px!important;box-shadow:0 15px 35px #13272c14!important}
+ .ps-mode .v113-unit-button{background:transparent!important;color:#b9cad1!important;border:0!important;border-radius:11px!important;padding:16px 13px!important;font-size:13px!important;margin:0!important;line-height:1.4}
+ .ps-mode .v113-unit-button[aria-pressed="true"]{background:#f1f2ea!important;color:#1b303a!important;border:0!important;border-left:4px solid #ef7359!important}
+ .ps-mode .v113-unit-button:hover:not([aria-pressed="true"]){background:#31444c!important;color:white!important}
+ .ps-mode .v113-unit-reading{background:#fff!important;border-radius:19px!important;padding:clamp(28px,3vw,45px)!important;box-shadow:0 14px 35px #19332e0a!important}
+ .ps-mode .v113-reading-block:not(:first-of-type){border-top:1px solid #ecede6}
+ .ps-mode .v113-unit-title{font-size:clamp(24px,2.6vw,33px)!important;letter-spacing:-.055em}
+ .ps-mode .v113-course-content{max-width:none}
+}
+@media(min-width:621px){
+ .ps-transport .controller-buttons button{width:auto!important;max-width:none;flex-shrink:0}
+}
+.ps-quick-start{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:47px;background:#ee7258;border-radius:10px;border:1px solid #f08166;color:#fff;font-weight:850;font-size:13px;box-shadow:0 8px 15px #b9533d22;margin:0 0 16px;padding:11px 14px;width:100%;text-align:left}
+.ps-quick-start span{font-size:18px;font-weight:350}
+.ps-quick-start:hover{background:#d2614c}
+.ps-quick-start[hidden]{display:none!important}
+/* Preserve the original Wiggers Focus action, now projecting through the new
+   theatre instead of the old dashboard column grid. */
+.ps-mode:has(#dashboardV111[data-wiggers-focus="true"]):has(.ps-heart-mount .dashboard-stage[data-view="wiggers"]) .ps-theatre-body{grid-template-columns:minmax(0,1fr)}
+.ps-mode:has(#dashboardV111[data-wiggers-focus="true"]):has(.ps-heart-mount .dashboard-stage[data-view="wiggers"]) .ps-insight{display:none}
+.ps-mode:has(#dashboardV111[data-wiggers-focus="true"]):has(.ps-heart-mount .dashboard-stage[data-view="wiggers"]) .ps-heart-section{border-right:0}
+/* Wiggers is a visualization first; all source-backed original notes remain
+   one accessible native disclosure away, without a second chart or engine. */
+.ps-heart-mount .wiggers-body{padding-top:6px}
+.ps-heart-mount .wiggers-body>.wiggers-legend{margin:0 0 8px}
+.ps-heart-mount .wiggers-body>.wiggers-event-key{margin-top:7px}
+.ps-heart-mount .wiggers-body>.wiggers-status{margin:9px 0 4px}
+.ps-wiggers-more{margin-top:10px;border-top:1px solid #e7edf0;padding:7px 0 2px}
+.ps-wiggers-more>summary{min-height:40px;cursor:pointer;font-size:12px;font-weight:800;color:#35647d;padding:11px 6px}
+.ps-wiggers-more>.wiggers-disclaimer,.ps-wiggers-more>.v113-inline-learn,.ps-wiggers-more>.learning-scenario-panel,.ps-wiggers-more>.wiggers-learning,.ps-wiggers-more>.learning-deep-dive,.ps-wiggers-more>.wiggers-footnote{margin:9px 0;max-width:100%;overflow-wrap:anywhere}
+/* New visual language for the original conduction SVG: an instrument diagram
+   instead of the old pink illustrative card. Geometry and activity IDs intact. */
+.ps-heart-mount #heartShape{fill:#30485a;stroke:#f5aa9c;stroke-width:5}
+.ps-heart-mount #atriaRegion{fill:#284754;stroke:#67b6ac;stroke-width:3;opacity:.96}
+.ps-heart-mount #ventricleRegion{fill:#34405b;stroke:#e1908e;stroke-width:3;opacity:.93}
+.ps-heart-mount #heartSVG circle[id]{fill:#f5dfbe;stroke:#2e6973}
+.ps-heart-mount #heartSVG line{stroke:#67b7ac}
