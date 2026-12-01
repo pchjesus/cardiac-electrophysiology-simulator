@@ -14,8 +14,17 @@
   bench.querySelector('b').innerHTML='SIMULATION <span style="font-weight:550;color:#718594">/ 동기화 관찰</span>';
   sim.querySelector('.v7-view-toolbar')?.remove();
   story.querySelector('.v7-story-index').textContent='지금 일어나는 변화';
-  $('v7NowDetails').querySelector('summary').firstChild.textContent='심화 설명 보기 ';
-  $('v7NowDetails').open=false;
+  const nowDetails=$('v7NowDetails');
+  nowDetails.querySelector('summary').firstChild.textContent='심화 설명 보기 ';
+  nowDetails.open=false;
+  // v7 used a viewport-dependent disclosure default. v9 owns the explicit
+  // reading preference; viewport changes must not open or close it.
+  let detailOpen=false;
+  nowDetails.querySelector('summary').addEventListener('click',event=>{
+    event.preventDefault();
+    detailOpen=!detailOpen;
+    nowDetails.open=detailOpen;
+  });
   const allStages=Array.from(native.stages);
   const short={
     atrial_systole:'P파로 표시되는 심방 탈분극 이후, 심방 수축이 심실의 충만을 돕습니다.',
@@ -111,7 +120,10 @@
   $('playBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
   $('pauseBtn').addEventListener('click',repaintReader);
   $('resetBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
-  $('v7NowDetails').addEventListener('toggle',()=>{if(mode==='study'&&selected>=0)copyDeep(selected);});
+  nowDetails.addEventListener('toggle',()=>{
+    if(nowDetails.open!==detailOpen){nowDetails.open=detailOpen;return;}
+    if(mode==='study'&&selected>=0)copyDeep(selected);
+  });
   // Event-based live status update; no new timer/RAF or independent physiology state.
   const phase=$('v7EventTitle');
   new MutationObserver(()=>{if(mode==='live')repaintReader();}).observe(phase,{childList:true,characterData:true,subtree:true});
