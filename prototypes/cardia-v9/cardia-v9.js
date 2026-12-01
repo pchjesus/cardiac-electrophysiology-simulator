@@ -121,6 +121,16 @@
   const speedWrap=document.createElement('div');speedWrap.className='v9-speed-group';speedWrap.setAttribute('role','group');speedWrap.setAttribute('aria-label','재생 속도');
   speedWrap.innerHTML='<span class="v9-speed-label">속도</span>'+[[.5,'0.5×'],[1,'1×'],[1.5,'1.5×']].map(([n,t])=>`<button type="button" class="v9-speed-btn" data-speed="${n}" aria-pressed="${n===1}">${t}</button>`).join('');
   $('v7Transport').append(speedWrap);
+  // Keep native listeners; use equal-size vector icons, not platform emoji glyphs.
+  const transportIcons=[
+    ['playBtn','재생','<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'],
+    ['pauseBtn','일시정지','<path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
+    ['resetBtn','초기화','<path d="M3 6a5.5 5.5 0 1 1-.25 4M3 2v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>']
+  ];
+  for(const [id,label,icon] of transportIcons){
+    const button=$(id);
+    button.innerHTML='<svg class="v9-transport-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">'+icon+'</svg><span class="v9-transport-label">'+label+'</span>';
+  }
   function applySpeed(){animationSpeed=heartRateToSpeed(heartRate)*rate;}
   for(const b of speedWrap.querySelectorAll('button'))b.addEventListener('click',()=>{
     rate=Number(b.dataset.speed);

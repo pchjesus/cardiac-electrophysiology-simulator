@@ -31,6 +31,17 @@ with sync_playwright() as p:
     verify(page.evaluate("ecgCanvas.getBoundingClientRect().height>=220"), "ECG expanded height")
     verify(page.locator("#v9Previous").is_disabled(), "previous disabled in Ready")
     verify(page.locator(".v9-model-note").is_visible(), "educational boundary retained")
+    for width in [320,390,768,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        for id_ in ["playBtn","pauseBtn","resetBtn"]:
+            button=page.locator("#"+id_)
+            verify(button.evaluate("""b=>{const r=b.getBoundingClientRect(),i=b.querySelector('svg').getBoundingClientRect(),t=b.querySelector('.v9-transport-label').getBoundingClientRect();return Math.abs((i.left+t.right)/2-(r.left+r.right)/2)<2 && Math.abs((i.top+i.bottom)/2-(r.top+r.bottom)/2)<2 && Math.abs((t.top+t.bottom)/2-(r.top+r.bottom)/2)<2 && t.right<=r.right && i.left>=r.left && i.right<t.left}"""), f"{id_} centered and unwrapped at {width}px")
+        verify(page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"), f"transport no overflow at {width}px")
+    page.set_viewport_size({"width":1440,"height":900})
+    for rate in [0.5,1,1.5,1]:
+        page.locator(f"[data-speed='{rate:g}']").click()
+        verify(abs(page.evaluate("animationSpeed/heartRateToSpeed(heartRate)")-rate)<1e-8, f"native playback rate {rate}")
+    verify(page.get_by_role("button",name="일시정지",exact=True).count()==1, "pause accessible name preserved")
     page.locator("#v9Next").click()
     verify(page.evaluate("CardiaV9.selectedStage") == "atrial_systole", "Ready first stage through actual button")
     for hr in [30, 60, 80, 120, 180]:

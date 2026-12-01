@@ -112,3 +112,13 @@
 
 /* Preserve one compact educational-model boundary. */
 #v7App #v7Sim .v9-model-note{font-size:11px;line-height:1.5;color:#536b79;margin:8px 0 0;text-align:left}
+
+/* Native transport controls: center icon and Korean label as one non-wrapping group. */
+#v7App #v7Sim #v7Transport .controller-buttons button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  line-height:1.2!important;white-space:nowrap!important;text-align:center;
+}
+#v7App #v7Sim #v7Transport .v9-transport-icon{display:block;width:13px;height:13px;flex:0 0 13px}
+#v7App #v7Sim #v7Transport .v9-transport-label{display:block;white-space:nowrap;line-height:1.2}
+@media(max-width:420px){#v7App #v7Sim #v7Transport .controller-buttons button{gap:4px!important;padding-inline:9px!important}}

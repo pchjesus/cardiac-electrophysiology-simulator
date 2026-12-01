@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Standalone smoke test for the review branch. This does not certify physiology."""
 from pathlib import Path
+import os
 from playwright.sync_api import sync_playwright
 
 html = (Path(__file__).resolve().parents[1] / "prototypes/cardia-v8/index.html").read_text(encoding="utf-8")
@@ -14,7 +15,10 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors=[]
     page.on("pageerror", lambda e: errors.append(str(e)))
-    page.set_content(html, wait_until="load")
+    if os.environ.get("CARDIA_TEST_PRODUCTION") == "1":
+        page.goto((Path(__file__).resolve().parents[1] / "index.html").as_uri(), wait_until="load")
+    else:
+        page.set_content(html, wait_until="load")
     verify(page.evaluate("CardiaV7.ready && CardiaV8.ready"), "v7 engine adapter + v8 UI loaded")
     verify(page.locator("#v7Stage #heartSVG").count()==1, "native heart node preserved")
     verify(page.locator("#v7Wave #ecgCanvas").count()==1, "native ECG canvas preserved")
@@ -42,8 +46,14 @@ with sync_playwright() as p:
     page.locator('.v8-answer[data-answer="1"]').click()
     verify("정확해요" in page.locator(".v8-feedback").inner_text(), "correct answer feedback")
     verify(not page.evaluate("CardiacCourseV113.completedUnitIds.length"), "practice does not fake native completion")
+    verify(page.locator('.v8-answer[data-answer="1"]').evaluate("e=>document.activeElement===e"), "answer focus survives feedback")
+    page.locator('#v8LessonList [data-unit="unit-cardiac-cycle"]').click()
+    verify(page.evaluate("CardiaV8.phase==='check' && CardiaV8.practiceAnswer===1"), "same unit keeps activity and answer")
+    verify(page.locator('#v8LessonList [data-unit="unit-cardiac-cycle"]').evaluate("e=>document.activeElement===e"), "unit focus retained")
+    verify(page.locator("#v8Activity").get_attribute("aria-labelledby")=="v8StepCheck", "tabpanel identifies active tab")
     page.locator('#v8LessonList [data-unit="unit-mechanics"]').click()
     verify(page.evaluate("CardiacCourseV113.activeUnitId==='unit-mechanics'"), "native unit selection")
+    verify(page.locator('#v8LessonList [data-unit="unit-mechanics"]').evaluate("e=>document.activeElement===e"), "new unit focus survives native rendering")
     page.locator("#v8StepObserve").click()
     page.locator("#v8LaunchLab").click()
     page.wait_for_function("CardiacMainTabs.active==='simulator'")
