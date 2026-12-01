@@ -1,0 +1,37 @@
+name: CARDIA v9 Stage-Synchronized Review
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  v9-standalone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Rebuild standalone HTML from reviewed v8 and new adapters
+        run: |
+          python scripts/build-cardia-v9-preview.py
+          git diff --exit-code -- prototypes/cardia-v9/index.html
+      - name: Install browser test runner
+        run: |
+          python -m pip install 'playwright==1.56.0'
+          python -m playwright install chromium
+      - name: Verify native ECG and stage synchronization
+        run: python tests/test_cardia_v9_preview.py
+      - name: Upload click-through HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: CARDIA-v9-Interactive-HTML
+          path: prototypes/cardia-v9/index.html
+          if-no-files-found: error
+          retention-days: 30
