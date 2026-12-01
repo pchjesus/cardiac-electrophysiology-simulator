@@ -14,8 +14,17 @@
   bench.querySelector('b').innerHTML='SIMULATION <span style="font-weight:550;color:#718594">/ 동기화 관찰</span>';
   sim.querySelector('.v7-view-toolbar')?.remove();
   story.querySelector('.v7-story-index').textContent='지금 일어나는 변화';
-  $('v7NowDetails').querySelector('summary').firstChild.textContent='심화 설명 보기 ';
-  $('v7NowDetails').open=false;
+  const nowDetails=$('v7NowDetails');
+  nowDetails.querySelector('summary').firstChild.textContent='심화 설명 보기 ';
+  nowDetails.open=false;
+  // v7 used a viewport-dependent disclosure default. v9 owns the explicit
+  // reading preference; viewport changes must not open or close it.
+  let detailOpen=false;
+  nowDetails.querySelector('summary').addEventListener('click',event=>{
+    event.preventDefault();
+    detailOpen=!detailOpen;
+    nowDetails.open=detailOpen;
+  });
   const allStages=Array.from(native.stages);
   const short={
     atrial_systole:'P파로 표시되는 심방 탈분극 이후, 심방 수축이 심실의 충만을 돕습니다.',
@@ -111,7 +120,10 @@
   $('playBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
   $('pauseBtn').addEventListener('click',repaintReader);
   $('resetBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
-  $('v7NowDetails').addEventListener('toggle',()=>{if(mode==='study'&&selected>=0)copyDeep(selected);});
+  nowDetails.addEventListener('toggle',()=>{
+    if(nowDetails.open!==detailOpen){nowDetails.open=detailOpen;return;}
+    if(mode==='study'&&selected>=0)copyDeep(selected);
+  });
   // Event-based live status update; no new timer/RAF or independent physiology state.
   const phase=$('v7EventTitle');
   new MutationObserver(()=>{if(mode==='live')repaintReader();}).observe(phase,{childList:true,characterData:true,subtree:true});
@@ -121,6 +133,16 @@
   const speedWrap=document.createElement('div');speedWrap.className='v9-speed-group';speedWrap.setAttribute('role','group');speedWrap.setAttribute('aria-label','재생 속도');
   speedWrap.innerHTML='<span class="v9-speed-label">속도</span>'+[[.5,'0.5×'],[1,'1×'],[1.5,'1.5×']].map(([n,t])=>`<button type="button" class="v9-speed-btn" data-speed="${n}" aria-pressed="${n===1}">${t}</button>`).join('');
   $('v7Transport').append(speedWrap);
+  // Keep native listeners; use equal-size vector icons, not platform emoji glyphs.
+  const transportIcons=[
+    ['playBtn','재생','<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'],
+    ['pauseBtn','일시정지','<path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
+    ['resetBtn','초기화','<path d="M3 6a5.5 5.5 0 1 1-.25 4M3 2v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>']
+  ];
+  for(const [id,label,icon] of transportIcons){
+    const button=$(id);
+    button.innerHTML='<svg class="v9-transport-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">'+icon+'</svg><span class="v9-transport-label">'+label+'</span>';
+  }
   function applySpeed(){animationSpeed=heartRateToSpeed(heartRate)*rate;}
   for(const b of speedWrap.querySelectorAll('button'))b.addEventListener('click',()=>{
     rate=Number(b.dataset.speed);

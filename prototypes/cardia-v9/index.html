@@ -3474,6 +3474,16 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
 /* Preserve one compact educational-model boundary. */
 #v7App #v7Sim .v9-model-note{font-size:11px;line-height:1.5;color:#536b79;margin:8px 0 0;text-align:left}
 
+/* Native transport controls: center icon and Korean label as one non-wrapping group. */
+#v7App #v7Sim #v7Transport .controller-buttons button{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:6px!important;flex:0 0 auto!important;width:auto!important;min-width:0!important;
+  line-height:1.2!important;white-space:nowrap!important;text-align:center;
+}
+#v7App #v7Sim #v7Transport .v9-transport-icon{display:block;width:13px;height:13px;flex:0 0 13px}
+#v7App #v7Sim #v7Transport .v9-transport-label{display:block;white-space:nowrap;line-height:1.2}
+@media(max-width:420px){#v7App #v7Sim #v7Transport .controller-buttons button{gap:4px!important;padding-inline:9px!important}}
+
 </style>
 </head>
 <body>
@@ -10415,9 +10425,13 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
   const item = ()=>curriculum[activeIndex];
   const phaseSequence=['discover','observe','check'];
 
+  let navSignature='';
   function updateNav() {
-    const old=document.querySelector('#v8LessonList .v8-current');
     const current=item();
+    const signature=[current.id,available().map(x=>x.id).join('/'),[...course.completedUnitIds].sort().join('/')].join('|');
+    if(signature===navSignature)return;
+    navSignature=signature;
+    const focused=document.activeElement?.closest('#v8LessonList [data-unit]')?.dataset.unit;
     $('v8LessonList').innerHTML='';
     for (const chapter of available()) {
       const complete=(course.completedUnitIds||[]).includes(chapter.id);
@@ -10425,18 +10439,19 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
       b.type='button';b.className='v8-path-item'+(chapter.id===current.id?' v8-current':'');
       b.dataset.unit=chapter.id;b.setAttribute('aria-current',chapter.id===current.id?'step':'false');
       b.innerHTML=`<span class="v8-path-num">${chapter.number}</span><span class="v8-path-text"><strong>${safeText(chapter.name)}</strong><small>${safeText(chapter.question)}</small></span><span class="v8-path-status">${complete?'✓':chapter.id===current.id?'↗':'·'}</span>`;
-      b.addEventListener('click',()=>choose(chapter.id));
+      b.addEventListener('click',()=>{choose(chapter.id);$('v8LessonList').querySelector(`[data-unit="${chapter.id}"]`)?.focus({preventScroll:true});});
       $('v8LessonList').append(b);
     }
     const complete=(course.completedUnitIds||[]).filter(id=>available().some(x=>x.id===id)).length;
     const total=available().length;
     $('v8ProgressText').innerHTML=`${complete} <small>/ ${total}</small>`;
     $('v8ProgressFill').style.width=Math.round(100*complete/total)+'%';
+    if(focused)$('v8LessonList').querySelector(`[data-unit="${focused}"]`)?.focus({preventScroll:true});
   }
 
   function choose(id){
     const idx=curriculum.findIndex(x=>x.id===id);
-    if(idx<0||!enabled(curriculum[idx]))return;
+    if(idx<0||!enabled(curriculum[idx])||idx===activeIndex)return;
     activeIndex=idx;phase='discover';
     course.selectUnit(id); render(true);
   }
@@ -10453,10 +10468,12 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
   function renderActivity(animate=false){
     const c=item(), panel=$('v8Activity');
     for (const b of $('v8Learning').querySelectorAll('.v8-stepper [role=tab]')) {
+      b.setAttribute('aria-controls','v8Activity');
       b.setAttribute('aria-selected',String(b.dataset.phase===phase));
       b.tabIndex=b.dataset.phase===phase?0:-1;
     }
     $('v8StepDiscover').parentElement.dataset.active=phase;
+    panel.setAttribute('aria-labelledby',$('v8Learning').querySelector(`[data-phase="${phase}"]`).id);
     const nextIndex=phaseSequence.indexOf(phase);
     $('v8ActivityBack').hidden=nextIndex===0;
     $('v8ActivityNext').innerHTML=(nextIndex===2?'관찰실에서 확인하기':'다음 활동')+' <span aria-hidden="true">→</span>';
@@ -10472,7 +10489,7 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
     const previousHeight=panel.offsetHeight;
     panel.innerHTML=content;
     if(phase==='observe') $('v8LaunchLab').addEventListener('click',goLab);
-    if(phase==='check') for(const btn of panel.querySelectorAll('[data-answer]'))btn.addEventListener('click',()=>{answers[c.id]=Number(btn.dataset.answer);renderActivity(false)});
+    if(phase==='check') for(const btn of panel.querySelectorAll('[data-answer]'))btn.addEventListener('click',()=>{const selected=Number(btn.dataset.answer);answers[c.id]=selected;renderActivity(false);panel.querySelector(`[data-answer="${selected}"]`)?.focus({preventScroll:true});});
     if(animate&&!motionReduced()){
       panel.getAnimations().forEach(x=>x.cancel());
       panel.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
@@ -10560,8 +10577,17 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
   bench.querySelector('b').innerHTML='SIMULATION <span style="font-weight:550;color:#718594">/ 동기화 관찰</span>';
   sim.querySelector('.v7-view-toolbar')?.remove();
   story.querySelector('.v7-story-index').textContent='지금 일어나는 변화';
-  $('v7NowDetails').querySelector('summary').firstChild.textContent='심화 설명 보기 ';
-  $('v7NowDetails').open=false;
+  const nowDetails=$('v7NowDetails');
+  nowDetails.querySelector('summary').firstChild.textContent='심화 설명 보기 ';
+  nowDetails.open=false;
+  // v7 used a viewport-dependent disclosure default. v9 owns the explicit
+  // reading preference; viewport changes must not open or close it.
+  let detailOpen=false;
+  nowDetails.querySelector('summary').addEventListener('click',event=>{
+    event.preventDefault();
+    detailOpen=!detailOpen;
+    nowDetails.open=detailOpen;
+  });
   const allStages=Array.from(native.stages);
   const short={
     atrial_systole:'P파로 표시되는 심방 탈분극 이후, 심방 수축이 심실의 충만을 돕습니다.',
@@ -10657,7 +10683,10 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
   $('playBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
   $('pauseBtn').addEventListener('click',repaintReader);
   $('resetBtn').addEventListener('click',()=>{mode='live';selected=-1;repaintReader();});
-  $('v7NowDetails').addEventListener('toggle',()=>{if(mode==='study'&&selected>=0)copyDeep(selected);});
+  nowDetails.addEventListener('toggle',()=>{
+    if(nowDetails.open!==detailOpen){nowDetails.open=detailOpen;return;}
+    if(mode==='study'&&selected>=0)copyDeep(selected);
+  });
   // Event-based live status update; no new timer/RAF or independent physiology state.
   const phase=$('v7EventTitle');
   new MutationObserver(()=>{if(mode==='live')repaintReader();}).observe(phase,{childList:true,characterData:true,subtree:true});
@@ -10667,6 +10696,16 @@ root.CardiaV7=Object.freeze({ready:true,version:'new-canvas-design-review',refre
   const speedWrap=document.createElement('div');speedWrap.className='v9-speed-group';speedWrap.setAttribute('role','group');speedWrap.setAttribute('aria-label','재생 속도');
   speedWrap.innerHTML='<span class="v9-speed-label">속도</span>'+[[.5,'0.5×'],[1,'1×'],[1.5,'1.5×']].map(([n,t])=>`<button type="button" class="v9-speed-btn" data-speed="${n}" aria-pressed="${n===1}">${t}</button>`).join('');
   $('v7Transport').append(speedWrap);
+  // Keep native listeners; use equal-size vector icons, not platform emoji glyphs.
+  const transportIcons=[
+    ['playBtn','재생','<path d="M4 2.5v11l9-5.5z" fill="currentColor"/>'],
+    ['pauseBtn','일시정지','<path d="M4.5 3v10M11.5 3v10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>'],
+    ['resetBtn','초기화','<path d="M3 6a5.5 5.5 0 1 1-.25 4M3 2v4h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>']
+  ];
+  for(const [id,label,icon] of transportIcons){
+    const button=$(id);
+    button.innerHTML='<svg class="v9-transport-icon" aria-hidden="true" focusable="false" viewBox="0 0 16 16">'+icon+'</svg><span class="v9-transport-label">'+label+'</span>';
+  }
   function applySpeed(){animationSpeed=heartRateToSpeed(heartRate)*rate;}
   for(const b of speedWrap.querySelectorAll('button'))b.addEventListener('click',()=>{
     rate=Number(b.dataset.speed);

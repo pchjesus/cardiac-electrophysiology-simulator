@@ -100,9 +100,13 @@
   const item = ()=>curriculum[activeIndex];
   const phaseSequence=['discover','observe','check'];
 
+  let navSignature='';
   function updateNav() {
-    const old=document.querySelector('#v8LessonList .v8-current');
     const current=item();
+    const signature=[current.id,available().map(x=>x.id).join('/'),[...course.completedUnitIds].sort().join('/')].join('|');
+    if(signature===navSignature)return;
+    navSignature=signature;
+    const focused=document.activeElement?.closest('#v8LessonList [data-unit]')?.dataset.unit;
     $('v8LessonList').innerHTML='';
     for (const chapter of available()) {
       const complete=(course.completedUnitIds||[]).includes(chapter.id);
@@ -110,18 +114,19 @@
       b.type='button';b.className='v8-path-item'+(chapter.id===current.id?' v8-current':'');
       b.dataset.unit=chapter.id;b.setAttribute('aria-current',chapter.id===current.id?'step':'false');
       b.innerHTML=`<span class="v8-path-num">${chapter.number}</span><span class="v8-path-text"><strong>${safeText(chapter.name)}</strong><small>${safeText(chapter.question)}</small></span><span class="v8-path-status">${complete?'✓':chapter.id===current.id?'↗':'·'}</span>`;
-      b.addEventListener('click',()=>choose(chapter.id));
+      b.addEventListener('click',()=>{choose(chapter.id);$('v8LessonList').querySelector(`[data-unit="${chapter.id}"]`)?.focus({preventScroll:true});});
       $('v8LessonList').append(b);
     }
     const complete=(course.completedUnitIds||[]).filter(id=>available().some(x=>x.id===id)).length;
     const total=available().length;
     $('v8ProgressText').innerHTML=`${complete} <small>/ ${total}</small>`;
     $('v8ProgressFill').style.width=Math.round(100*complete/total)+'%';
+    if(focused)$('v8LessonList').querySelector(`[data-unit="${focused}"]`)?.focus({preventScroll:true});
   }
 
   function choose(id){
     const idx=curriculum.findIndex(x=>x.id===id);
-    if(idx<0||!enabled(curriculum[idx]))return;
+    if(idx<0||!enabled(curriculum[idx])||idx===activeIndex)return;
     activeIndex=idx;phase='discover';
     course.selectUnit(id); render(true);
   }
@@ -138,10 +143,12 @@
   function renderActivity(animate=false){
     const c=item(), panel=$('v8Activity');
     for (const b of $('v8Learning').querySelectorAll('.v8-stepper [role=tab]')) {
+      b.setAttribute('aria-controls','v8Activity');
       b.setAttribute('aria-selected',String(b.dataset.phase===phase));
       b.tabIndex=b.dataset.phase===phase?0:-1;
     }
     $('v8StepDiscover').parentElement.dataset.active=phase;
+    panel.setAttribute('aria-labelledby',$('v8Learning').querySelector(`[data-phase="${phase}"]`).id);
     const nextIndex=phaseSequence.indexOf(phase);
     $('v8ActivityBack').hidden=nextIndex===0;
     $('v8ActivityNext').innerHTML=(nextIndex===2?'관찰실에서 확인하기':'다음 활동')+' <span aria-hidden="true">→</span>';
@@ -157,7 +164,7 @@
     const previousHeight=panel.offsetHeight;
     panel.innerHTML=content;
     if(phase==='observe') $('v8LaunchLab').addEventListener('click',goLab);
-    if(phase==='check') for(const btn of panel.querySelectorAll('[data-answer]'))btn.addEventListener('click',()=>{answers[c.id]=Number(btn.dataset.answer);renderActivity(false)});
+    if(phase==='check') for(const btn of panel.querySelectorAll('[data-answer]'))btn.addEventListener('click',()=>{const selected=Number(btn.dataset.answer);answers[c.id]=selected;renderActivity(false);panel.querySelector(`[data-answer="${selected}"]`)?.focus({preventScroll:true});});
     if(animate&&!motionReduced()){
       panel.getAnimations().forEach(x=>x.cancel());
       panel.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});

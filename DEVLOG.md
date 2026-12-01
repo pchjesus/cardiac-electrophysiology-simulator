@@ -1,3 +1,9 @@
+## CARDIA v9 — UI integration and stabilization (2026-12-01)
+
+- PR #44 merged at 3692b992; Pages deployment and main CI confirmed successful. Preserved 17 native modules and original course/clinical gate; modular UI default; previous shell retained.
+- Follow-up candidate: matched SVG transport icons and centered labels, preserved activity/answer focus on same-unit re-selection, reduced redundant navigation DOM updates, tab ARIA linkage; v9 disclosure preference remains stable across viewport changes. Added geometry, disclosure and production learning checks. Follow-up verification recorded in PR CI, not assumed from implementation.
+- Proposed learning redesign for third-year nursing: [plan](docs/CARDIA_LEARNING_STUDIO_3RD_YEAR_PLAN.md); new curriculum not yet approved or implemented. Clinical and learner outcomes not certified.
+
 ## Documentation policy — Educational UI/UX Design Standard v1.1 (2026-10-15)
 
 - **Scope: documentation only; risk L.** User conditionally requested adoption after compatibility evaluation across Ventilator, RAAS and Cardiac. [v1.1](docs/EDUCATIONAL_UI_DESIGN_STANDARD_v1.1.md) becomes the active future-design standard; [v1.0](docs/EDUCATIONAL_UI_DESIGN_STANDARD_v1.0.md) remains intact as approved history.

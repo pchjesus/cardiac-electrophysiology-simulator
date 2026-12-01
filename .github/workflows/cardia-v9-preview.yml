@@ -33,6 +33,10 @@ jobs:
         env:
           CARDIA_TEST_PRODUCTION: '1'
         run: python tests/test_cardia_v9_preview.py
+      - name: Verify learning studio on actual production entry
+        env:
+          CARDIA_TEST_PRODUCTION: '1'
+        run: python tests/test_cardia_v8_preview.py
       - name: Upload click-through HTML
         if: always()
         uses: actions/upload-artifact@v4

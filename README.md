@@ -1,6 +1,6 @@
 # CARDIA — current UI (v9, educational preview release)
 
-CARDIA v9 is the default entry at `index.html`: the reviewed observation and inquiry-learning UI uses the existing v1.13 native modules, not a second physiology engine. `legacy-v113.html` retains the previous layout and historical test contract. The clinical tab remains gated; this is not clinically validated or for diagnosis. See [CARDIA integration and QA](docs/CARDIA_V9_INTEGRATION.md).
+CARDIA v9 is the default entry at `index.html`: the reviewed observation and inquiry-learning UI uses the existing v1.13 native modules, not a second physiology engine. `legacy-v113.html` retains the previous layout and historical test contract. The clinical tab remains gated; this is not clinically validated or for diagnosis. See [CARDIA integration and QA](docs/CARDIA_V9_INTEGRATION.md). The [third-year nursing Learning Studio plan](docs/CARDIA_LEARNING_STUDIO_3RD_YEAR_PLAN.md) is a proposal, not deployed curriculum.
 
 ---
 
