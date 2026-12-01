@@ -37,6 +37,7 @@
   const deep=document.createElement('div');deep.id='v9Deep';deep.className='v9-deep-group';
   $('v7NowDetails').querySelector('.v7-now-section').prepend(deep);
   let mode='live',selected=-1,rate=1;
+  const isReady=()=>!heartState.playing&&heartState.currentStep<0&&heartState.physiologicalTime===0&&heartState.visualizationTime===0;
   const finite=x=>Number.isFinite(x);
   function activeTiming(){return root.getActiveTiming?root.getActiveTiming():getActiveTiming();}
   function observation(index){
@@ -65,7 +66,8 @@
     const studying=mode==='study'&&selected>=0;
     story.classList.toggle('v9-study',studying);
     $('v9ReaderStatus').dataset.mode=studying?'study':'live';
-    $('v9ReaderStatus').textContent=studying?'일시정지 · 단계별 관찰':heartState.playing?'실시간 재생 중':'실시간 관찰 · 정지';
+    const status=studying?'일시정지 · 단계별 관찰':heartState.playing?'실시간 재생 중':isReady()?'관찰 준비':'실시간 관찰 · 정지';
+    if($('v9ReaderStatus').textContent!==status)$('v9ReaderStatus').textContent=status;
     if(studying){
       const st=allStages[selected];
       $('v9StageTitle').textContent=st.label.replace(' · 모델 RR 후반','');
@@ -82,9 +84,9 @@
       segment.classList.toggle('v9-done',studying&&i<selected);
       segment.classList.toggle('v9-current',studying&&i===selected);
     }
-    $('v9Previous').disabled=studying?selected===0:(!heartState.playing&&heartState.physiologicalTime===0);
+    $('v9Previous').disabled=studying?selected===0:(isReady()||liveIndex()<=0);
     $('v9Next').disabled=studying&&selected===allStages.length-1;
-    $('v9Next').textContent=studying?'다음 단계 →':heartState.physiologicalTime>0?'다음 단계 →':'첫 단계 보기 →';
+    $('v9Next').textContent=studying?'다음 단계 →':isReady()?'첫 단계 보기 →':'다음 단계 →';
   }
   function seekStage(index){
     if(index<0||index>=allStages.length)return false;
@@ -102,7 +104,7 @@
     return true;
   }
   let internalSeek=false;
-  $('v9Next').addEventListener('click',()=>seekStage(mode==='study'?selected+1:Math.min(allStages.length-1,liveIndex()+1)));
+  $('v9Next').addEventListener('click',()=>seekStage(mode==='study'?selected+1:isReady()?0:Math.min(allStages.length-1,liveIndex()+1)));
   $('v9Previous').addEventListener('click',()=>seekStage(mode==='study'?selected-1:Math.max(0,liveIndex()-1)));
   // A manually adjusted timeline is a freely chosen time, not a stage midpoint.
   timeline.addEventListener('input',()=>{if(!internalSeek){mode='live';selected=-1;repaintReader();}});
@@ -125,7 +127,18 @@
     for(const item of speedWrap.querySelectorAll('button'))item.setAttribute('aria-pressed',String(item===b));
     applySpeed();
   });
-  $('heartRateSlider').addEventListener('input',applySpeed);
+  $('heartRateSlider').addEventListener('input',()=>{
+    applySpeed();
+    // A deliberate rate change in paused stage study retains the selected representative point.
+    if(mode==='study'&&selected>=0&&!heartState.playing)seekStage(selected);
+    else repaintReader();
+  });
+  // Navigation can pause through the native route API, not just the pause button.
+  const screen=$('v113SimulatorScreen');
+  if(screen)new MutationObserver(repaintReader).observe(screen,{attributes:true,attributeFilter:['hidden']});
+  const signalNote=document.createElement('p');signalNote.className='v9-model-note';
+  signalNote.textContent='교육용 모형 · 실제 환자 데이터 또는 임상 진단용 아님';
+  sim.querySelector('.v7-signal').append(signalNote);
 
   // Keep drawing coordinates at the displayed size. In-flight ECG history is
   // reprojected without performing a seek, pausing, or changing A/B timestamps.

@@ -16,7 +16,10 @@ with sync_playwright() as p:
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     errors = []
     page.on("pageerror", lambda err: errors.append(str(err)))
-    page.set_content(html, wait_until="load")
+    if os.environ.get("CARDIA_TEST_PRODUCTION") == "1":
+        page.goto((Path(__file__).resolve().parents[1] / "index.html").as_uri(), wait_until="load")
+    else:
+        page.set_content(html, wait_until="load")
     page.wait_for_function("window.CardiaV9?.ready === true")
     verify(page.locator("#heartSVG").count() == 1, "original heart SVG retained")
     verify(page.locator("#ecgCanvas").count() == 1, "original ECG canvas retained")
@@ -27,6 +30,9 @@ with sync_playwright() as p:
     verify(page.evaluate("Math.abs(ecgCanvas.width - ecgCanvas.getBoundingClientRect().width)<2"), "ECG canvas physical width")
     verify(page.evaluate("ecgCanvas.getBoundingClientRect().height>=220"), "ECG expanded height")
     verify(page.locator("#v9Previous").is_disabled(), "previous disabled in Ready")
+    verify(page.locator(".v9-model-note").is_visible(), "educational boundary retained")
+    page.locator("#v9Next").click()
+    verify(page.evaluate("CardiaV9.selectedStage") == "atrial_systole", "Ready first stage through actual button")
     for hr in [30, 60, 80, 120, 180]:
         page.locator("#heartRateSlider").evaluate("(el,v) => {el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}", hr)
         for idx, id_ in enumerate(["atrial_systole", "isovolumetric_contraction", "ejection", "isovolumetric_relaxation", "filling"]):
@@ -38,7 +44,13 @@ with sync_playwright() as p:
     page.locator("[data-speed='0.5']").click()
     page.locator("#heartRateSlider").evaluate("el => {el.value=80;el.dispatchEvent(new Event('input',{bubbles:true}))}")
     verify(abs(page.evaluate("animationSpeed/heartRateToSpeed(heartRate)") - .5)<1e-8, "half-speed survives HR change")
-    page.locator("#v9Next").is_disabled()  # at last stage
+    verify(page.locator("#v9Next").is_disabled(), "last stage next disabled")
+    for idx in range(5):
+        page.evaluate("idx => CardiaV9.seekStage(idx)", idx)
+        for hr in [30, 180, 60, 120, 80]:
+            page.locator("#heartRateSlider").evaluate("(el,v) => {el.value=v;el.dispatchEvent(new Event('input',{bubbles:true}))}", hr)
+            verify(page.evaluate("""() => {const obs=CardiacGuidedContent.getObservation(CardiaV9.selectedStage,getActiveTiming(),CardiacMechanical,CardiacWiggersProfile);return !heartState.playing && Math.abs(getPhysiologicalCyclePhase()-obs.midpointMs)<obs.rrMs*.001 && Math.abs(animationSpeed/heartRateToSpeed(heartRate)-.5)<1e-8}"""), "stage and rate survive HR change")
+    verify(page.locator("#v9Next").is_disabled(), "last stage still disabled after HR changes")
     page.locator("#v9Previous").click()
     verify(page.evaluate("CardiaV9.selectedStage") == "isovolumetric_relaxation", "previous stage works")
     page.locator("#v7NowDetails summary").click()
@@ -77,6 +89,26 @@ with sync_playwright() as p:
         verify(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), f"no overflow at {width}px")
     page.emulate_media(reduced_motion="reduce")
     verify(page.evaluate("matchMedia('(prefers-reduced-motion:reduce)').matches"), "reduced-motion environment")
+    page.locator("#v113TabSimulator").evaluate("el => el.click()")
+    page.wait_for_function("CardiacMainTabs.active === 'simulator'")
+    verify(page.locator("#v9Next").evaluate("e => getComputedStyle(e).transitionDuration === '0s'"), "stage motion disabled")
+    for width in [320,390,768,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        verify(page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"), f"simulator no overflow at {width}px")
+    page.set_viewport_size({"width":1440,"height":900})
+    page.locator("#resetBtn").click()
+    verify(page.evaluate("CardiaV9.studyMode==='live' && CardiaV9.selectedStage===null && heartState.physiologicalTime===0 && heartState.visualizationTime===0"), "reset clears study without changing native Ready")
+    page.locator("#v9Next").click()
+    verify(page.evaluate("CardiaV9.selectedStage") == "atrial_systole", "first button after reset")
+    page.locator("#playBtn").click()
+    page.locator("#v113TabLearning").click()
+    page.wait_for_function("CardiacMainTabs.active === 'learning' && !heartState.playing")
+    frozen=page.evaluate("({a:heartState.physiologicalTime,b:heartState.visualizationTime})")
+    page.locator("#v113TabSimulator").click()
+    page.wait_for_function("CardiacMainTabs.active === 'simulator'")
+    verify(page.evaluate("({a:heartState.physiologicalTime,b:heartState.visualizationTime})")==frozen, "tab return preserves A/B")
+    verify(not page.evaluate("heartState.playing"), "tab return never resumes")
+    verify("정지" in page.locator("#v9ReaderStatus").inner_text(), "reader status follows route pause")
     verify(not errors, "zero uncaught JavaScript errors: "+str(errors))
     browser.close()
 print("CARDIA v9 standalone checks PASS:", checks)

@@ -109,3 +109,6 @@
 
 #v7App #v7Sim .v9-deep-group:empty{display:none}
 #v7App #v7Rail .v7-rail-note{display:none!important}
+
+/* Preserve one compact educational-model boundary. */
+#v7App #v7Sim .v9-model-note{font-size:11px;line-height:1.5;color:#536b79;margin:8px 0 0;text-align:left}
