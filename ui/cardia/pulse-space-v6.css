@@ -1,0 +1,453 @@
+/* PULSE SPACE v6 — White Atlas.
+   The core application remains the single authority for physiology, teaching and clinical gates.
+   Style: porcelain-white working canvas, indigo navigation, wine electrical signal,
+   ocean blue venous flow, rose arterial flow. All essential states are also named in text. */
+:root{
+ --ps6-paper:#fff;--ps6-ivory:#f5f6f8;--ps6-ink:#202838;--ps6-text:#334256;
+ --ps6-muted:#69788a;--ps6-line:#e1e7ec;--ps6-blue:#2b617e;--ps6-deep:#243955;
+ --ps6-wine:#a63d64;--ps6-rose:#bd6875;--ps6-ocean:#3f86a6;--ps6-amber:#ad814a;
+ --ps-motion-ease:cubic-bezier(.22,1,.36,1)
+}
+html{scroll-behavior:smooth}
+body{background:#f6f7f8!important;color:var(--ps6-ink)}
+.app.ps-mode.ps6-app{max-width:none!important;width:auto!important;margin:0!important;padding:0 36px 30px 284px!important;overflow-x:clip!important;transition:padding-left .44s var(--ps-motion-ease)}
+.app.ps6-app.ps6-collapsed{padding-left:112px!important}
+/* Layered workspace navigation. Collapsed icon identity is always preserved. */
+.ps6-sidebar{position:fixed;z-index:50;inset:0 auto 0 0;width:244px;background:#fff;box-shadow:5px 0 24px #21314708;border-right:1px solid #e5e9ed;display:flex;flex-direction:column;gap:0;padding:27px 14px 18px;color:#1e3449;transition:width .44s var(--ps-motion-ease),padding .44s var(--ps-motion-ease)}
+.ps6-sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:2px 7px 29px;min-height:65px}
+.ps6-brand{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap;overflow:hidden}
+.ps6-brand-mark{width:40px;height:40px;background:#243b56;color:#fff;border-radius:13px;display:grid;place-items:center;flex:0 0 auto}
+.ps6-brand-mark svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ps6-brand-text{display:flex;flex-direction:column;overflow:hidden;max-width:140px;transition:max-width .4s var(--ps-motion-ease),opacity .2s}
+.ps6-brand-text b{font-size:15px;font-weight:900;letter-spacing:-.045em}.ps6-brand-text small{font-size:8px;font-weight:800;letter-spacing:.15em;color:#99a1aa}
+.ps6-collapse{width:30px;height:34px;border:1px solid #e4e9ee;border-radius:9px;background:#f9fafb;color:#547081;display:grid;place-items:center;flex:0 0 30px;margin:0;padding:6px}
+.ps6-collapse svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ps6-nav-title{font-size:10px;letter-spacing:.12em;color:#98a3ac;font-weight:900;margin:0 16px 13px;white-space:nowrap;overflow:hidden}
+.ps6-menu .v113-main-nav{border:0!important;box-shadow:none!important;background:transparent!important;padding:0!important;margin:0!important;width:100%!important}
+.ps6-menu .v113-main-nav-buttons{display:flex!important;flex-direction:column!important;gap:5px!important;padding:0!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:100%!important}
+.ps6-menu .v113-main-tab,.ps6-side-action{width:100%!important;min-height:48px!important;border-radius:12px!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:13px!important;padding:10px 13px!important;border:0!important;box-shadow:none!important;background:transparent!important;color:#66768a!important;font-size:13px!important;font-weight:800!important;letter-spacing:-.02em;white-space:nowrap!important;margin:0!important;position:relative;min-width:0!important;transition:color .25s,background-color .26s,transform .26s var(--ps-motion-ease)!important;text-align:left}
+.ps6-menu .v113-main-tab svg,.ps6-side-action svg{width:21px;height:21px;flex:0 0 21px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.ps6-menu .v113-main-tab.v113-active{background:#edf1f7!important;color:#24415b!important}
+.ps6-menu .v113-main-tab.v113-active:before{content:'';position:absolute;left:0;top:13px;bottom:13px;width:3px;background:#3c647e;border-radius:0 3px 3px 0}
+.ps6-menu .v113-main-tab:not(:disabled):hover,.ps6-side-action:hover{background:#f1f4f7!important;color:#264a62!important;transform:translateX(2px)}
+.ps6-menu .v113-main-tab:disabled{opacity:.49!important}
+.ps6-locked{display:inline-block;font-size:9px;color:#8d9299;background:#f3f4f5;border:1px solid #e1e4e7;border-radius:5px;margin-left:5px;padding:2px 4px}
+.ps6-nav-label{overflow:hidden;text-overflow:clip;white-space:nowrap;opacity:1;transition:opacity .15s}
+.ps6-side-spacer{flex:1}
+.ps6-side-actions{padding:14px 0;border-top:1px solid #e8ecf0}
+.ps6-side-bottom{padding:22px 12px 2px;display:flex;align-items:center;gap:8px;border-top:1px solid #e8ecf0}
+.ps6-version-mark{display:grid;place-items:center;border:1px solid #dfe6ec;background:#f5f7fa;border-radius:8px;min-width:29px;height:27px;font-size:10px;font-weight:850;color:#415d74}
+.ps6-side-copyright{font-size:9px;line-height:1.55;color:#94a0aa;letter-spacing:.02em}
+.ps6-collapsed .ps6-sidebar{width:76px;padding:25px 9px 15px}
+.ps6-collapsed .ps6-sidebar-top{padding:4px 4px 23px;display:grid;justify-content:center;gap:12px}
+.ps6-collapsed .ps6-brand-text,.ps6-collapsed .ps6-nav-title,.ps6-collapsed .ps6-side-copyright,.ps6-collapsed .ps6-menu .ps6-nav-label,.ps6-collapsed .ps6-side-actions .ps6-nav-label{max-width:0!important;opacity:0!important;font-size:0!important;padding:0!important;margin:0!important;overflow:hidden!important}
+.ps6-collapsed .ps6-menu .v113-main-tab,.ps6-collapsed .ps6-side-action{width:56px!important;height:52px;padding:11px 17px!important;justify-content:center!important;gap:0!important}
+.ps6-collapsed .ps6-collapse{justify-self:center}
+.ps6-collapsed .ps6-side-bottom{justify-content:center;padding:14px 0}
+.ps6-collapsed .ps6-menu .v113-main-tab[title]:hover:after{content:attr(title);position:absolute;left:62px;top:50%;transform:translateY(-50%);z-index:60;background:#26374e;color:#fff;font-size:12px;padding:8px 12px;border-radius:8px;box-shadow:0 5px 20px #22314929;white-space:nowrap;pointer-events:none}
+.ps6-collapsed .ps6-side-action:hover:after{content:'학습 도구';position:absolute;left:62px;top:50%;transform:translateY(-50%);background:#26374e;color:white;padding:8px 12px;border-radius:8px;font-size:12px;white-space:nowrap}
+.ps6-mobile-shade[hidden]{display:none!important}
+.ps6-mobile-open{display:none}
+/* Header / status line: clear where we are. */
+.ps6-app .ps-topbar{min-height:76px!important;margin:0 0 0!important;border-bottom:1px solid #e6eaef!important;background:#f6f7f8!important;gap:10px!important;position:relative;display:flex!important;align-items:center!important;justify-content:flex-end!important;flex-wrap:nowrap!important}
+.ps6-app .ps-topbar>.ps-logo,.ps6-app .ps-topbar>#psMainNav{display:none!important}
+.ps6-top-label{display:flex;flex-direction:column;justify-content:center;gap:1px;margin-right:auto;line-height:1.2}
+.ps6-top-label small{font-weight:850;letter-spacing:.12em;color:#96a2ad;font-size:9px}.ps6-top-label strong{font-size:15px;letter-spacing:-.03em;color:#22344a}
+.ps6-top-tour,.ps6-app .ps-help-button,.ps6-top-settings{border:1px solid #dfe6eb!important;background:#fff!important;color:#405972!important;padding:10px 14px!important;border-radius:10px!important;min-height:40px!important;font-size:12px!important;font-weight:750!important;margin:0!important;transition:transform .2s var(--ps-motion-ease),box-shadow .2s ease!important;box-shadow:0 2px 4px #172b3e06}
+.ps6-top-settings{display:grid;place-items:center;padding:10px!important;width:41px}
+.ps6-top-settings svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ps6-top-tour:hover,.ps6-app .ps-help-button:hover,.ps6-top-settings:hover{transform:translateY(-1px)!important;box-shadow:0 6px 12px #13263f0e!important}
+.ps6-app .ps-help-button span{color:#63768a!important;margin-left:4px}
+/* White surfaces. The instrumentation is a teaching sheet, not a dark entertainment stage. */
+.ps6-app .ps-studio{padding:26px 0 0!important}
+.ps6-app .ps-intro{padding:7px 0 22px!important;align-items:center}
+.ps6-app .ps-pretitle{color:#a83d62!important;letter-spacing:.16em;font-size:10px}
+.ps6-app .ps-pretitle>span:first-child{background:#ac4a67!important}
+.ps6-app .ps-intro h1{color:#203147!important;font-size:clamp(29px,3.2vw,45px)!important;line-height:1.2;margin:0 0 8px}
+.ps6-app .ps-intro h1 em{color:#a74e68!important}
+.ps6-app .ps-intro p{color:#6d7b89!important;font-size:13px!important}
+.ps6-app .ps-session-tag{color:#637a8e!important}
+.ps6-app .ps-session-tag i{background:#458aad!important;box-shadow:0 0 0 4px #4388a512!important}
+.ps6-app .ps-theatre{background:#fff!important;border:1px solid #e4e9ed!important;border-radius:20px!important;box-shadow:0 16px 38px #2139530a!important;color:#21334b!important;overflow:hidden}
+.ps6-app .ps-theatre-heading{height:50px!important;background:#fff!important;border-bottom:1px solid #e8ecef!important;color:#435971!important;padding:0 27px!important}
+.ps6-app .ps-theatre-heading>span{letter-spacing:.11em;color:#445b72}
+.ps6-app .ps-theatre-heading i{background:#a14f70!important;box-shadow:0 0 0 4px #ac4b6716!important}
+.ps6-app .ps-theatre-heading small{color:#8796a4!important}
+.ps6-app .ps-theatre-body{background:#fff!important;grid-template-columns:minmax(0,1.5fr) minmax(245px,.64fr)!important}
+.ps6-app .ps-heart-section{background:radial-gradient(ellipse 70% 70% at 53% 49%,#fff 0%,#fcfcfd 61%,#f5f7f9 100%)!important;border-right:1px solid #e9edf0!important;padding:19px 22px 10px!important}
+.ps6-app .ps-control-context{color:#3d5369!important}
+.ps6-app .ps-control-context>span:first-child{font-weight:880;font-size:11px}
+.ps6-app .ps-control-context small{color:#8a9bab!important}
+.ps6-app .ps-view-switch{margin:12px 0 7px!important}
+.ps6-app .ps-view-switch .heart-mode-switch{background:#f2f5f7!important;border:1px solid #e1e7eb!important;box-shadow:none!important;border-radius:11px!important;padding:4px!important;gap:3px}
+.ps6-app .ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){font-size:12px!important;font-weight:800!important;min-height:38px!important;padding:8px 13px!important;border-radius:8px!important;color:#61788a!important;border:0!important;background:transparent!important;transition:background-color .16s,color .16s!important}
+.ps6-app .ps-view-switch .heart-mode-switch button.mode-active{background:#fff!important;color:#254761!important;box-shadow:0 2px 6px #1d3f521b!important}
+.ps6-app .ps-view-switch .heart-mode-switch button:not(.mode-active):hover{color:#2d536b!important;background:#e8eff3!important}
+.ps6-app[data-ps6-wiggers="off"] #dashboardWiggersBtn,
+.ps6-app[data-ps6-wiggers="off"] .v113-unit-list .v113-unit-button:nth-child(5),
+.ps6-app[data-ps6-wiggers="off"] .ps6-optional,
+.ps6-app[data-ps6-wiggers="off"] [data-term-help="wiggers"]{display:none!important}
+.ps6-app .ps-heart-well{background:transparent!important;min-height:338px;overflow:hidden;border:0!important;border-radius:0!important}
+.ps6-app .ps-heart-well:before{display:none!important}
+.ps6-app .ps-visual-orbit{opacity:.4;border:1px dashed #dfe6eb!important;box-shadow:0 0 0 52px #eaf0f30f,0 0 0 94px #eaf0f307!important}
+.ps6-app .ps-visual-caption{font-size:9px!important;color:#94a0aa!important;letter-spacing:.13em!important}
+.ps6-app .ps-heart-mount #heartSVG{width:min(100%,500px)!important;max-height:335px!important;filter:none!important;overflow:visible}
+.ps6-app .ps-heart-mount .heart-panel{max-width:none!important}
+.ps6-app .ps-heart-mount #heartShape{fill:url(#ps6-heart-tissue)!important;stroke:#b86079!important;stroke-width:3!important}
+.ps6-app .ps-heart-mount #atriaRegion{fill:url(#ps6-heart-atria)!important;stroke:#8db4c8!important;stroke-width:2.3!important;opacity:.96!important}
+.ps6-app .ps-heart-mount #ventricleRegion{fill:url(#ps6-heart-vent)!important;stroke:#c98287!important;stroke-width:2.3!important;opacity:.93!important}
+.ps6-app .ps-heart-mount #atriaRegion.atria-active{fill:#c0e4ec!important;stroke:#4287a5!important}
+.ps6-app .ps-heart-mount #ventricleRegion.ventricles-active{fill:#eeafb5!important;stroke:#af526d!important}
+.ps6-app .ps-heart-mount #ventricleRegion.ventricles-recovery{fill:#f5d2d7!important;stroke:#bf8594!important}
+.ps6-great-vessels path{fill:none;stroke-width:17;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #ffffff90)}
+.ps6-great-vessels .ps6-vessel-blue{stroke:#a0c6d7}.ps6-great-vessels .ps6-vessel-red{stroke:#dba0aa}
+.ps6-heart-septum{fill:none;stroke:#f7f3f1;stroke-width:9;opacity:.86}
+.ps6-chamber-edge{fill:none;stroke:#f6f8f9;stroke-width:5;opacity:.8}
+.ps6-conduction-fibres path{fill:none;stroke:#cf8c85;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:.55}
+.ps6-app .ps-heart-mount #heartSVG circle[id]{fill:#fffdf6!important;stroke:#9f6278!important;stroke-width:3!important}
+.ps6-app .ps-heart-mount #heartSVG line[id]{stroke:#9e607d!important;stroke-width:5!important;transition:stroke .1s!important}
+.ps6-app .ps-heart-mount #heartSVG .active-node{fill:#a43b62!important;stroke:#ffdfb4!important;stroke-width:5!important;filter:drop-shadow(0 0 7px #b8577570)}
+.ps6-app .ps-heart-mount #heartSVG line.active-path{stroke:#af315b!important;stroke-width:8!important;filter:drop-shadow(0 0 5px #b4435b43)}
+.ps6-app .ps-heart-mount #heartSVG .conduction-pulse,.ps6-app .ps-heart-mount #heartSVG .conduction-branch-pulse{fill:#ad3e63!important;stroke:#fff4e7!important;stroke-width:3!important;filter:drop-shadow(0 0 7px #ba48607d)}
+.ps6-app .ps-heart-mount #heartSVG>.ps6-organ-body ~ text,.ps6-app .ps-heart-mount #heartSVG>text{display:none!important}
+.ps6-app .ps-heart-mount #heartSVG .ps6-conduction-callouts path{fill:none;stroke:#a3abb4;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:3 3}
+.ps6-app .ps-heart-mount #heartSVG .ps6-conduction-callouts text{font-size:12px!important;fill:#33465a!important;stroke:none!important;font-weight:850!important;paint-order:normal!important}
+.ps6-app .ps-heart-mount #heartSVG .ps6-region-labels text{font-size:15px!important;fill:#637384!important;stroke:none!important;paint-order:normal!important;font-weight:850!important}
+.ps6-visual-guide{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:18px;padding:0 0 2px;font-size:10px;color:#82909c}
+.ps6-visual-guide>span{display:inline-flex;align-items:center;gap:6px}.ps6-visual-guide i{width:9px;height:9px;border-radius:99px;display:inline-block}
+.ps6-signal-marker{background:#a43b62}.ps6-tissue-marker{background:#e7b0b0}
+.ps6-app .ps-insight{background:#fcfcfd!important;color:#273c4e!important;padding:24px 24px 18px!important;border-left:0!important}
+.ps6-app .ps-insight>.ps-control-context{margin-bottom:30px!important}
+.ps6-app .ps-status-label{color:#a04c69!important;font-size:10px!important}
+.ps6-app .ps-phase{color:#26394d!important;font-size:clamp(23px,2.3vw,31px)!important}
+.ps6-app .ps-phase #dashboardMechanical{color:#26394d!important}
+.ps6-app .ps-physio #dashboardPhysiology{color:#68798b!important;font-size:13px!important;line-height:1.72!important}
+.ps6-app .ps-detail-pair,.ps6-app .ps-nursing{border-color:#e5e9ec!important}
+.ps6-app .ps-detail-pair small{color:#7c8c9b!important}
+.ps6-app .ps-detail-pair strong{color:#30465d!important;font-size:12px!important}
+.ps6-app .ps-nursing>summary{color:#365f79!important}
+.ps6-app .ps-nursing summary span{color:#7894a4!important}
+.ps6-app .ps-nursing #dashboardNursing{color:#40586f!important}
+.ps6-app .ps-nursing .dashboard-caution{color:#80909f!important}
+.ps6-app .ps-quick-start{background:#a44665!important;color:#fff!important;border:1px solid #a44665!important;box-shadow:0 6px 12px #9b476321!important}
+.ps6-app .ps-quick-start:hover{background:#8c3655!important}
+/* A small dark ECG inset retains the original bright-green renderer. No engine rendering colors changed. */
+.ps6-app .ps-operations.ps-control-bridge{background:#f8f9fb!important;border-top:1px solid #e5eaef!important;border-bottom:1px solid #e5eaef!important;padding:13px 26px!important}
+.ps6-app .ps-control-bridge .ps-operation-cue>span{color:#364e64!important}
+.ps6-app .ps-control-bridge .ps-operation-cue>span:before{background:#a54463!important;box-shadow:0 0 0 3px #ad4a691c!important}
+.ps6-app .ps-control-bridge .ps-operation-cue p{color:#7a8d9e!important}
+.ps6-app .ps-control-bridge .ps-transport #playBtn{background:#a44264!important;border-color:#a44264!important;color:#fff!important;box-shadow:0 3px 9px #a4426430!important}
+.ps6-app .ps-control-bridge .ps-transport #playBtn:hover{background:#903651!important}
+.ps6-app .ps-control-bridge .ps-transport #pauseBtn{background:#fff!important;color:#3d5266!important;border-color:#e0e6eb!important}
+.ps6-app .ps-control-bridge .ps-transport #resetBtn{background:#f0f3f7!important;color:#4d667e!important;border-color:#dee5eb!important}
+.ps6-app .ps-control-bridge .ps-dock{gap:14px!important}
+.ps6-app .ps-control-bridge .ps-time #timeSlider,.ps6-app #heartRateSlider{accent-color:#9f4665!important}
+.ps6-app .ps-control-bridge .ps-time .control-title{color:#3f556b!important}
+.ps6-app .ps-control-bridge .ps-time .timeline-labels{color:#7b8c9a!important}
+.ps6-app .ps-control-bridge .ps-hr>summary strong{color:#a34564!important}
+.ps6-app .ps-control-bridge .ps-hr>summary{color:#3e5970!important}
+.ps6-app .ps-control-bridge .ps-divider{background:#dfe6eb!important}
+.ps6-app .ps-ecg-section{background:#fff!important;border-top:0!important;padding:20px 25px 19px!important}
+.ps6-app .ps-ecg-header>span{color:#2d4e63!important}
+.ps6-app .ps-ecg-header>span i{background:#8aab9d!important;box-shadow:0 0 0 4px #8aab9d19!important}
+.ps6-app .ps-ecg-header>small{color:#8694a2!important}
+.ps6-app .ps-wave-mount .ecg-wrapper{border:1px solid #203a46!important;border-radius:10px!important;background:#10252e!important;overflow:hidden}
+.ps6-app .ps-wave-mount #ecgCanvas{background:#10252e!important;min-height:106px}
+.ps6-app .ps-wave-caption #heartRateDisplay{color:#3d536b!important}
+.ps6-app .ps-wave-caption #rhythmStatus{color:#337f71!important}
+.ps6-app .ps-next{border-color:#e5eaf0!important}
+.ps6-app .ps-next small{color:#a94b69!important}
+.ps6-app .ps-next h2{color:#233b54!important}
+.ps6-app .ps-next p{color:#708395!important}
+.ps6-app #psGoLearning{background:#2c4b69!important;color:#fff!important;border-color:#2c4b69!important}
+.ps6-app #psOpenLibrary{background:#fff!important;border-color:#dce5ec!important;color:#39566a!important}
+.ps6-app .ps-reference{background:#fff!important;border-color:#e0e8ee!important}
+.ps6-app .ps-reference h3{color:#263e53!important}
+.ps6-app .ps-foot{color:#8b9aa6!important}
+/* Mechanical anatomy: white teaching sheet + actual native state + separately legible four-valve atlas. */
+.ps6-app .ps-heart-mount .mechanical-view{max-width:650px!important;display:grid!important;grid-template-columns:minmax(0,1.2fr) minmax(192px,.8fr);align-items:start;gap:12px!important;margin:0 auto!important;width:100%!important}
+.ps6-app .ps-heart-mount .mechanical-view[hidden]{display:none!important}
+.ps6-app .ps-heart-mount #mechanicalSVG{grid-column:1;grid-row:1;width:100%!important;max-height:335px!important;filter:none!important}
+.ps6-mechanical-background>path:first-child{fill:#fffcfb;stroke:#e7d5d4;stroke-width:3;stroke-dasharray:5 5}
+.ps6-mechanical-background .ps6-m-septum{fill:none;stroke:#e5e8eb;stroke-width:8;stroke-linecap:round}
+.ps6-mechanical-background .ps6-m-vessel-blue{fill:none;stroke:#bed8e3;stroke-width:14;stroke-linecap:round}
+.ps6-mechanical-background .ps6-m-vessel-red{fill:none;stroke:#e5b9bb;stroke-width:14;stroke-linecap:round}
+.ps6-app .ps-heart-mount #mechanicalSVG .chamber-blue{fill:#e1f0f5!important;stroke:#6bacc8!important;stroke-width:2.5px!important;filter:drop-shadow(0 3px 5px #62899a20)}
+.ps6-app .ps-heart-mount #mechanicalSVG .chamber-red{fill:#f9e4e4!important;stroke:#cc8991!important;stroke-width:2.5px!important;filter:drop-shadow(0 3px 5px #b16a6a20)}
+.ps6-app .ps-heart-mount #mechanicalSVG .chamber text{font-size:16px!important;fill:#34586b!important;stroke:none!important;paint-order:normal!important;font-weight:900!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .chamber .ps6-chamber-en{font-size:11px!important;fill:#7490a0!important;font-weight:700!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .flow-deoxygenated path{stroke:#4a91b2!important;stroke-width:8px;opacity:.88}
+.ps6-app .ps-heart-mount #mechanicalSVG .flow-oxygenated path{stroke:#c87a83!important;stroke-width:8px;opacity:.88}
+.ps6-app .ps-heart-mount #mechanicalSVG .valve-segment{stroke:#758998!important;stroke-width:7px}
+.ps6-app .ps-heart-mount #mechanicalSVG .valve-segment.valve-open{stroke:#357c95!important;stroke-width:6!important;stroke-dasharray:5 8!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .valve-segment.valve-closed{stroke:#a74d68!important;stroke-width:9!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .model-caption{fill:#91a0aa!important;font-size:12px!important;stroke:none!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .flow-target{fill:#4c6d81!important;stroke:none!important;font-size:13px!important}
+.ps6-app .ps-heart-mount #mechanicalSVG .flow-dot{stroke:#fff!important;stroke-width:2!important}
+.ps6-valve-atlas{grid-column:2;grid-row:1/3;min-width:0;background:#fff;border:1px solid #e1e7ec;border-radius:14px;padding:12px;box-shadow:0 5px 14px #364a5b08}
+.ps6-valve-head{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:0 2px 10px;border-bottom:1px solid #e7ebef}
+.ps6-valve-head strong{font-size:12px;color:#324b60}.ps6-valve-head small{font-size:9px;color:#91a1ae}
+.ps6-valve-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding-top:10px}
+.ps6-valve-card{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 4px 9px;background:#f8fafb;border:1px solid #ebeff2;border-radius:10px;min-width:0;transition:background .26s ease,border-color .26s ease}
+.ps6-valve-card[data-status="open"]{background:#eff7fa;border-color:#bed7e3}
+.ps6-valve-card[data-status="closed"]{background:#fdf2f4;border-color:#ecd1d7}
+.ps6-valve-name{font-size:11px;color:#354e61;font-weight:850}
+.ps6-valve-anatomy{height:43px;width:57px;border:2px solid #a7b2bb;border-radius:50%;position:relative;display:block;overflow:hidden;background:radial-gradient(circle,#fff 0,#f4f6f9 85%)}
+.ps6-valve-anatomy:before,.ps6-valve-anatomy:after{content:'';position:absolute;top:19px;width:18px;height:2px;background:#adb8c1}
+.ps6-valve-anatomy:before{left:0}.ps6-valve-anatomy:after{right:0}
+.ps6-valve-leaf-l,.ps6-valve-leaf-r{display:block;width:23px;height:25px;border:2px solid #975666;background:#f0c3cc;position:absolute;top:7px;transition:transform .45s var(--ps-motion-ease),background .45s ease;z-index:1}
+.ps6-valve-leaf-l{left:5px;border-radius:7px 12px 12px 7px;transform-origin:left center;transform:rotate(0deg)}
+.ps6-valve-leaf-r{right:5px;border-radius:12px 7px 7px 12px;transform-origin:right center;transform:rotate(0deg)}
+.ps6-valve-card[data-status="open"] .ps6-valve-leaf-l{transform:rotate(-43deg);background:#d0e9f2;border-color:#4488a2}
+.ps6-valve-card[data-status="open"] .ps6-valve-leaf-r{transform:rotate(43deg);background:#d0e9f2;border-color:#4488a2}
+.ps6-valve-card[data-status="unknown"] .ps6-valve-leaf-l,.ps6-valve-card[data-status="unknown"] .ps6-valve-leaf-r{background:#e4e8ec;border-color:#abb8c2}
+.ps6-valve-status{font-size:12px;font-weight:900;color:#687985}.ps6-valve-card[data-status="open"] .ps6-valve-status{color:#2f6e8e}.ps6-valve-card[data-status="closed"] .ps6-valve-status{color:#a14863}
+.ps6-valve-card small{font-size:9px;color:#8d9aa6;text-align:center;line-height:1.5}
+.ps6-valve-note{color:#8f9eaa;font-size:9px;line-height:1.55;margin:11px 0 0}
+.ps6-app .ps-heart-mount .mechanical-readout{grid-column:1;grid-row:2;background:#f8fafb!important;border:1px solid #e7ecef!important;color:#36516a!important;padding:9px 12px!important;border-radius:11px!important;box-shadow:none!important}
+.ps6-app .ps-heart-mount .mechanical-readout strong,.ps6-app .ps-heart-mount .mechanical-readout p,.ps6-app .ps-heart-mount .mechanical-readout .mechanical-stats{color:#3d566e!important}
+.ps6-app .ps-heart-mount .mechanical-stats span{background:#edf3f7!important;color:#426279!important;font-size:10px!important}
+.ps6-app .mechanical-view .mechanical-model-info{color:#40657c!important}
+.ps6-app .mechanical-view .mechanical-model-info>summary{color:#40657c!important}
+.ps6-app .mechanical-view .mechanical-model-info-body{background:#fff!important;color:#3d586b!important;border-color:#dde5ed!important;z-index:7}
+.ps6-app .ps-visual-guide:has(+ .dashboard-stage){display:none}
+/* Distinct guided, interactive learning layout. Original 6 units stay authoritative. */
+.ps6-app .v113-learning{padding:24px 0 60px!important;background:transparent!important;border:0!important}
+.ps6-app .v113-course-shell{max-width:none!important}
+.ps6-app .v113-course-shell>h2,.ps6-app .v113-course-shell>.v113-course-intro,.ps6-app .v113-course-shell>.v113-progress{display:none!important}
+.ps6-learn-intro{position:relative;display:grid;grid-template-columns:minmax(0,1.8fr) minmax(190px,.7fr);gap:8px 34px;padding:32px 34px;background:linear-gradient(118deg,#fff 0%,#fcfbfa 64%,#f5f5f8 100%);border:1px solid #e5e9ee;border-radius:20px;box-shadow:0 14px 30px #22385409}
+.ps6-learn-kicker{grid-column:1/-1;color:#a44769;font-weight:950;letter-spacing:.16em;font-size:10px;margin:0 0 2px}
+.ps6-learn-intro h1{grid-column:1;grid-row:2;font-weight:900;color:#253952;letter-spacing:-.062em;font-size:clamp(29px,3.4vw,47px);line-height:1.2;margin:0}
+.ps6-learn-intro h1 em{color:#a54b68;font-style:normal}
+.ps6-learn-intro>p:not(.ps6-learn-kicker){grid-column:1;grid-row:3;color:#778798;font-size:13px;line-height:1.65;margin:0}
+.ps6-learn-progress{grid-column:2;grid-row:2/4;background:#f4f6f9;border-radius:14px;padding:23px;display:flex;flex-direction:column;gap:8px;justify-content:center;border:1px solid #e7ecf1;align-self:stretch}
+.ps6-learn-progress strong{font-size:34px;color:#2e536b;letter-spacing:-.06em}.ps6-learn-progress span{font-size:11px;color:#798a9a}
+.ps6-learn-track{height:6px;background:#e2e9ef;border-radius:99px;overflow:hidden;margin-top:8px}.ps6-learn-track i{height:100%;width:0;display:block;background:#a44968;border-radius:99px;transition:width .38s ease}
+.ps6-lesson-launch{margin:28px 0 28px}
+.ps6-lesson-heading{margin:0 0 14px}.ps6-lesson-heading>p{font-size:10px;font-weight:900;letter-spacing:.14em;color:#a64a67;margin:0 0 7px}.ps6-lesson-heading h2{margin:0 0 4px;font-size:21px;font-weight:900;color:#243a52;letter-spacing:-.045em}.ps6-lesson-heading>span{font-size:12px;color:#8797a5}
+.ps6-lesson-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.ps6-lesson-card{display:flex;flex-direction:column;gap:0;text-align:left;background:#fff;border:1px solid #e2e9ed;border-radius:16px;min-width:0;padding:19px 20px 16px;min-height:223px;box-shadow:0 6px 12px #21385306;transition:transform .32s var(--ps-motion-ease),box-shadow .32s,border-color .23s;cursor:pointer}
+.ps6-lesson-card:hover,.ps6-lesson-card.ps6-picked{border-color:#bdcad5;box-shadow:0 13px 24px #28445d14;transform:translateY(-3px)}
+.ps6-lesson-card.ps6-picked{background:#fafcfd;border-color:#8ba6b6}
+.ps6-lesson-number{font-size:10px;letter-spacing:.13em;color:#8a9aa8;font-weight:850;margin:0 0 12px}
+.ps6-lesson-glyph{display:grid;place-items:center;width:45px;height:45px;border-radius:14px;font-size:27px;margin-bottom:12px;background:#f1e7ee;color:#aa4f70;font-weight:500}
+.ps6-lesson-glyph-a{background:#f8eaf0;color:#a44567}.ps6-lesson-glyph-b{background:#e7f2f6;color:#367c9e}.ps6-lesson-glyph-c{background:#f2f0e5;color:#8a7443}.ps6-lesson-glyph-d{background:#e9e9f6;color:#6869a4}
+.ps6-lesson-glyph svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ps6-lesson-card>strong{font-size:19px;line-height:1.35;color:#25384b;font-weight:880;letter-spacing:-.04em;margin-bottom:8px}
+.ps6-lesson-card>small{font-size:11px;color:#8193a0;line-height:1.45}
+.ps6-lesson-arrow{font-size:11px;font-weight:900;color:#416c87;margin-top:auto;padding-top:16px;display:flex;justify-content:space-between;align-items:center}
+.ps6-lesson-arrow svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ps6-app .v113-course-modes{display:flex;gap:7px;align-items:center;margin:17px 0!important}
+.ps6-app .v113-course-modes .v113-action{font-size:12px!important;border-radius:9px!important;min-height:41px}
+.ps6-app .v113-course-modes [aria-pressed="true"]{background:#335875!important;color:#fff!important;border-color:#335875!important}
+.ps6-app .v113-course-layout{gap:18px!important;grid-template-columns:minmax(200px,270px) minmax(0,1fr)!important}
+.ps6-app .v113-unit-picker{background:#fff!important;border:1px solid #e4e9ed!important;border-radius:16px!important;padding:15px!important;box-shadow:none!important;align-self:start;position:sticky;top:15px}
+.ps6-app .v113-unit-picker-heading{font-size:12px!important;color:#35546e!important;font-weight:900!important;padding:12px 9px!important}
+.ps6-app .v113-unit-button{background:transparent!important;color:#667e92!important;border:0!important;border-left:3px solid transparent!important;border-radius:8px!important;padding:12px 10px!important;font-size:12px!important;font-weight:800!important;min-height:40px!important;line-height:1.5!important;text-align:left!important}
+.ps6-app .v113-unit-button[aria-pressed="true"]{background:#eef3f6!important;color:#2d526e!important;border-left:3px solid #a84e68!important}
+.ps6-app .v113-unit-button:hover:not([aria-pressed="true"]){background:#f5f7f9!important;color:#305b7b!important}
+.ps6-app .v113-unit-reading{border:1px solid #e3e9ee!important;background:#fff!important;border-radius:18px!important;box-shadow:0 10px 22px #21375209!important;padding:clamp(21px,3vw,38px)!important;min-width:0;scroll-margin-top:20px}
+.ps6-app .v113-eyebrow{color:#a04d6c!important;font-size:11px!important}
+.ps6-app .v113-unit-title{font-size:clamp(24px,3vw,35px)!important;letter-spacing:-.06em!important;color:#263f56!important}
+.ps6-app .v113-reading-block{border-color:#e8ecf0!important}
+.ps6-app .v113-reading-block h4{font-size:14px!important;color:#2c526c!important}
+.ps6-app .v113-reading-block p{color:#566c7b!important;line-height:1.8!important}
+.ps6-app .v113-key-idea{background:#f8f1f3!important;color:#893f5b!important;border-left:3px solid #ab5470!important;border-radius:0 10px 10px 0!important;padding:14px 19px!important;font-weight:760!important;line-height:1.7!important}
+.ps6-app .v113-model-caution{background:#f7f8f9!important;border-color:#e4eaef!important;color:#788b99!important}
+.ps6-app .v113-action.v113-primary{background:#335875!important;border-color:#335875!important;color:#fff!important}
+.ps6-app .v113-action{border-radius:9px!important;font-size:12px!important}
+.ps6-app .v113-course-content{max-width:none!important;min-width:0}
+.ps6-app .v113-guide-host{min-width:0}
+/* Dialog: the setting is a learner choice, not hidden in a hover tooltip. */
+.ps6-settings{border:1px solid #dfe5eb;border-radius:22px;padding:27px;width:min(490px,calc(100vw - 26px));max-height:min(88vh,800px);overflow-y:auto;background:#fff;color:#243951;box-shadow:0 28px 100px #0d2b4763}
+.ps6-settings::backdrop{background:#0b233b78;backdrop-filter:blur(4px)}
+.ps6-settings-header{display:flex;align-items:center;justify-content:space-between}
+.ps6-dialog-kicker{font-size:10px;color:#a94c67;font-weight:950;letter-spacing:.17em}
+.ps6-dialog-close{display:grid;place-items:center;border:1px solid #e4e9ee;border-radius:10px;background:#f8fafb;min-width:37px;min-height:37px;margin:0;padding:8px}
+.ps6-dialog-close svg{width:18px;height:18px;stroke:#536d80;stroke-width:2;fill:none;stroke-linecap:round}
+.ps6-settings>h2{font-size:26px;color:#263d56;margin:19px 0 9px;letter-spacing:-.05em}
+.ps6-dialog-lead{color:#7b8997;font-size:13px;line-height:1.7;margin:0 0 19px}
+.ps6-switch-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:18px 0;border-top:1px solid #e7ecf1;cursor:pointer;position:relative}
+.ps6-switch-row>span{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ps6-switch-row strong{color:#2f4d66;font-size:14px;font-weight:850}
+.ps6-switch-row small{color:#8496a5;font-size:12px;line-height:1.65}
+.ps6-switch-row input{position:absolute;right:0;top:50%;width:54px;height:32px;opacity:0;cursor:pointer;z-index:1;transform:translateY(-50%)}
+.ps6-switch-row>i{flex:0 0 54px;width:54px;height:32px;border-radius:99px;background:#dbe2e8;position:relative;transition:background .25s;box-shadow:inset 0 1px 2px #18344a12}
+.ps6-switch-row>i:before{content:'';position:absolute;width:24px;height:24px;left:4px;top:4px;background:#fff;border-radius:50%;box-shadow:0 2px 5px #16344820;transition:transform .32s var(--ps-motion-ease)}
+.ps6-switch-row input:checked+i{background:#3d7790}.ps6-switch-row input:checked+i:before{transform:translateX(22px)}
+.ps6-switch-row input:focus-visible+i{outline:3px solid #a64b66;outline-offset:3px}
+.ps6-setting-note{font-size:11px;line-height:1.6;color:#909ca8;margin:10px 0 23px}
+.ps6-settings-done{width:100%;background:#2c506f!important;color:#fff!important;border:0!important;border-radius:12px!important;min-height:47px!important;font-weight:850!important}
+/* Non-modal five-step coach marks. The highlighted real UI remains inspectable. */
+.ps6-tour{position:fixed;bottom:22px;right:22px;width:min(348px,calc(100vw - 30px));background:#fff;border:1px solid #dce5ec;border-radius:18px;box-shadow:0 18px 56px #21364c36;z-index:110;padding:22px;color:#284158;animation:ps6-tour-in .36s var(--ps-motion-ease) both}
+.ps6-tour[hidden]{display:none!important}
+.ps6-tour-upper{display:flex;justify-content:space-between;align-items:center}
+.ps6-tour-upper span{font-size:10px;letter-spacing:.15em;color:#ab516c;font-weight:950}
+.ps6-tour-upper button{width:31px;height:31px;border:0;background:#f3f6f8;border-radius:9px;font-size:20px;color:#62788b;margin:0}
+.ps6-tour h3{margin:11px 0 9px;font-size:21px;letter-spacing:-.04em;color:#264159}
+.ps6-tour p{font-size:13px;line-height:1.7;color:#687d8e;margin:0 0 18px}
+.ps6-tour-footer{display:flex;gap:8px;justify-content:space-between}
+.ps6-tour-footer button{min-height:42px;border-radius:10px;padding:9px 16px;font-size:12px;font-weight:850}
+#ps6TourPrev{border:1px solid #e1e7eb;background:#fff;color:#506b7c}
+#ps6TourPrev:disabled{opacity:.4}
+#ps6TourNext{border:1px solid #315a77;background:#315a77;color:#fff;margin-left:auto}
+.ps6-guide-focus{outline:3px solid #b15b78!important;outline-offset:5px;position:relative;z-index:53}
+@keyframes ps6-tour-in{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+/* Original view transition behavior remains soft and direction-aware. */
+.ps6-app #v113SimulatorScreen:not([hidden]),.ps6-app #v113LearningScreen:not([hidden]),.ps6-app #v113ClinicalScreen:not([hidden]){view-transition-name:ps-route}
+.ps6-app .ps-intro,.ps6-app .ps-theatre{animation:ps-arrive .55s var(--ps-motion-ease) both}
+.ps6-app[data-ps6-less-motion="true"] *, .ps6-app[data-ps6-less-motion="true"] *:before,.ps6-app[data-ps6-less-motion="true"] *:after{animation-duration:0.01ms!important;transition-duration:0.01ms!important}
+.ps6-app :is(button,a,input,summary,select):focus-visible{outline:3px solid #a14a69!important;outline-offset:3px!important}
+/* Responsive: keep all navigation, no floating clipped controls. */
+@media(max-width:1250px){
+ .ps6-app .ps-theatre-body{grid-template-columns:minmax(0,1.4fr) minmax(225px,.72fr)!important}
+ .ps6-app .ps-heart-section{padding:17px 16px 9px!important}
+ .ps6-app .ps-heart-mount .mechanical-view{grid-template-columns:minmax(0,1fr)}
+ .ps6-app .ps-heart-mount #mechanicalSVG{grid-column:1;grid-row:1;max-height:285px!important}
+ .ps6-valve-atlas{grid-column:1;grid-row:2}
+ .ps6-app .ps-heart-mount .mechanical-readout{grid-column:1;grid-row:3}
+ .ps6-valve-cards{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+ .app.ps-mode.ps6-app,.app.ps-mode.ps6-app.ps6-collapsed{padding:0 18px 24px!important}
+ .ps6-sidebar,.ps6-collapsed .ps6-sidebar{width:252px!important;padding:22px 13px!important;transform:translate3d(-102%,0,0);transition:transform .37s var(--ps-motion-ease)!important;box-shadow:20px 0 60px #14334f25;z-index:105}
+ .ps6-drawer-open .ps6-sidebar{transform:translate3d(0,0,0)}
+ .ps6-drawer-open .ps6-collapsed .ps6-sidebar{transform:translate3d(0,0,0)}
+ .ps6-collapsed .ps6-sidebar .ps6-nav-label,.ps6-collapsed .ps6-sidebar .ps6-brand-text,.ps6-collapsed .ps6-sidebar .ps6-side-copyright{opacity:1!important;max-width:200px!important;font-size:inherit!important}
+ .ps6-collapsed .ps6-sidebar .ps6-menu .v113-main-tab,.ps6-collapsed .ps6-sidebar .ps6-side-action{width:100%!important;justify-content:flex-start!important;padding:10px 13px!important;gap:13px!important}
+ .ps6-sidebar .ps6-collapse{display:none}
+ .ps6-mobile-shade:not([hidden]){display:block!important;position:fixed;z-index:104;inset:0;border:0;background:#142a41ad;cursor:pointer}
+ .ps6-mobile-open{display:grid!important;place-items:center;min-width:42px;height:42px;background:#fff;border:1px solid #dfe7ed;border-radius:11px;padding:9px;color:#3c5d75;margin:0 9px 0 0}
+ .ps6-mobile-open svg{width:20px;height:20px;stroke:currentColor;stroke-width:1.6;fill:none}
+ .ps6-app .ps-topbar{min-height:68px!important;padding:8px 0!important;gap:8px!important}
+ .ps6-top-label small{font-size:8px}.ps6-top-label strong{font-size:13px}
+ .ps6-app .ps-topbar>.ps-help-button{margin:0!important}
+ .ps6-app .ps-theatre-body{grid-template-columns:minmax(0,1fr)!important}
+ .ps6-app .ps-heart-section{border-right:0!important;border-bottom:1px solid #e5eaee!important}
+ .ps6-app .ps-insight{padding:17px 21px!important;display:block!important}
+ .ps6-app .ps-insight>.ps-control-context{margin-bottom:9px!important}
+ .ps6-app .ps-detail-pair{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+ .ps6-app .ps-detail-pair>div{display:block}
+ .ps6-app .ps-detail-pair strong{text-align:left;margin-top:4px}
+ .ps6-app .ps-heart-mount .mechanical-view{grid-template-columns:minmax(0,1.15fr) minmax(175px,.85fr)!important}
+ .ps6-app .ps-heart-mount #mechanicalSVG{grid-column:1;grid-row:1;max-height:320px!important}
+ .ps6-valve-atlas{grid-column:2;grid-row:1/3}
+ .ps6-app .ps-heart-mount .mechanical-readout{grid-column:1;grid-row:2}
+ .ps6-valve-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ps6-app .v113-course-layout{grid-template-columns:minmax(0,1fr)!important}
+ .ps6-app .v113-unit-picker{position:static!important}
+}
+@media(max-width:620px){
+ .app.ps-mode.ps6-app,.app.ps-mode.ps6-app.ps6-collapsed{padding:0 11px 22px!important}
+ .ps6-app .ps-topbar{min-height:64px!important}
+ .ps6-app .ps-topbar .ps6-top-tour{display:none}
+ .ps6-app .ps-help-button{padding:9px 10px!important;min-height:39px!important}
+ .ps6-app .ps-topbar .ps6-top-settings{min-width:39px;height:39px;padding:9px!important}
+ .ps6-app .ps-studio{padding-top:22px!important}
+ .ps6-app .ps-intro h1{font-size:clamp(28px,7.2vw,35px)!important}
+ .ps6-app .ps-intro p{font-size:12px!important}
+ .ps6-app .ps-session-tag{display:none!important}
+ .ps6-app .ps-theatre{border-radius:16px!important}
+ .ps6-app .ps-theatre-heading{padding:0 14px!important;height:47px!important}
+ .ps6-app .ps-theatre-heading>span{font-size:9px!important;letter-spacing:.06em}
+ .ps6-app .ps-theatre-heading>small{display:none}
+ .ps6-app .ps-heart-section{padding:15px 11px 11px!important}
+ .ps6-app .ps-control-context small{font-size:9px!important}
+ .ps6-app .ps-view-switch .heart-mode-switch{width:100%;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px!important}
+ .ps6-app[data-ps6-wiggers="on"] .ps-view-switch .heart-mode-switch{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .ps6-app .ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){padding:9px 4px!important;font-size:11px!important;white-space:normal}
+ .ps6-app .ps-heart-well{min-height:260px!important}
+ .ps6-app .ps-heart-mount #heartSVG{width:min(100%,345px)!important;max-height:280px!important}
+ .ps6-app .ps-heart-mount .mechanical-view{grid-template-columns:minmax(0,1fr)!important}
+ .ps6-app .ps-heart-mount #mechanicalSVG{grid-column:1;grid-row:1;max-height:310px!important}
+ .ps6-valve-atlas{grid-column:1;grid-row:2}
+ .ps6-app .ps-heart-mount .mechanical-readout{grid-column:1;grid-row:3}
+ .ps6-valve-cards{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .ps6-valve-card{padding:8px 2px}.ps6-valve-card small{font-size:8px}
+ .ps6-valve-anatomy{transform:scale(.82);margin:-3px 0}
+ .ps6-visual-guide{gap:11px;font-size:9px}
+ .ps6-app .ps-insight{padding:17px 16px!important}
+ .ps6-app .ps-phase{font-size:23px!important}
+ .ps6-app .ps-operations.ps-control-bridge{padding:12px 12px!important}
+ .ps6-app .ps-control-bridge .ps-operation-cue{display:flex;align-items:flex-start;gap:6px}
+ .ps6-app .ps-control-bridge .ps-operation-cue>span{font-size:10px}
+ .ps6-app .ps-control-bridge .ps-operation-cue p{font-size:10px}
+ .ps6-app .ps-ecg-section{padding:15px 12px 16px!important}
+ .ps6-app .ps-next{padding:26px 0!important}
+ .ps6-learn-intro{padding:23px 21px;grid-template-columns:minmax(0,1fr)}
+ .ps6-learn-intro h1{grid-column:1;grid-row:2;font-size:32px}
+ .ps6-learn-intro>p:not(.ps6-learn-kicker){grid-column:1;grid-row:3}
+ .ps6-learn-progress{grid-column:1;grid-row:4;margin-top:12px;padding:13px 17px}
+ .ps6-learn-progress strong{font-size:25px}
+ .ps6-lesson-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .ps6-lesson-card{padding:15px 13px;min-height:210px}
+ .ps6-lesson-card>strong{font-size:16px}.ps6-lesson-card>small{font-size:10px}
+ .ps6-lesson-number{font-size:8px}.ps6-lesson-glyph{width:39px;height:39px;font-size:24px}
+ .ps6-tour{bottom:12px;right:10px;left:10px;width:auto;padding:18px}
+}
+@media(max-width:360px){
+ .ps6-app .ps-view-switch .heart-mode-switch button:not(.v113-term-trigger){font-size:10px!important}
+ .ps6-lesson-card>strong{font-size:14px}
+ .ps6-app .ps-topbar .ps-help-button{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .ps6-sidebar,.ps6-app,.ps6-valve-leaf-l,.ps6-valve-leaf-r,.ps6-lesson-card,.ps6-tour{animation:none!important;transition:none!important}
+}
+/* Step sequence, coupled only to existing active classes — no new timing model. */
+.ps6-conduction-track{display:flex;align-items:center;justify-content:center;gap:5px;margin:4px auto 4px;flex-wrap:wrap;font-size:10px;color:#91a0ae}
+.ps6-conduction-track span{display:inline-flex;align-items:center;gap:5px;padding:6px 7px;border-radius:7px;background:#f4f6f8;color:#6b7c8e;font-weight:750;border:1px solid transparent;transition:background .22s,color .22s,border-color .22s}
+.ps6-conduction-track span b{font-size:9px;font-weight:900;color:#a4b0b9}
+.ps6-conduction-track i{font-style:normal;color:#b8c2c9}
+.ps6-conduction-track span.ps6-current{background:#f7ebef;color:#94425e;border-color:#e9c9d3}
+.ps6-conduction-track span.ps6-current b{color:#a84769}
+.ps6-heart-well:has(#mechanicalView:not([hidden])) .ps6-visual-guide,
+.ps6-heart-well:has(#mechanicalView:not([hidden])) .ps6-conduction-track{display:none!important}
+.ps6-app .ps-heart-well:has(#mechanicalView:not([hidden])) .ps6-visual-guide,
+.ps6-app .ps-heart-well:has(#mechanicalView:not([hidden])) .ps6-conduction-track,
+.ps6-app .ps-heart-well:has(.dashboard-stage[data-view="wiggers"]) .ps6-conduction-track{display:none!important}
+@media(max-width:620px){
+ .ps6-app .ps-theatre{display:flex;flex-direction:column}
+ .ps6-app .ps-theatre-heading{order:0;flex:0 0 auto}
+ .ps6-app .ps-operations.ps-control-bridge{order:1}
+ .ps6-app .ps-theatre-body{order:2}
+ .ps6-app .ps-ecg-section{order:3}
+ .ps6-conduction-track{gap:3px;font-size:9px}
+ .ps6-conduction-track span{padding:5px 4px}
+ .ps6-conduction-track span b{font-size:8px}
+}
+/* Leaflet counts are distinct: mitral 2; tricuspid/pulmonary/aortic 3.
+   These are schematic states, not an anatomic kinematic model. */
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-l,
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-r,
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-c{
+ position:absolute;display:block;top:12px;left:17px;right:auto;width:20px;height:23px;
+ background:#f0c3cc;border:1.6px solid #975666;
+ border-radius:12px 12px 6px 6px;
+ clip-path:polygon(4% 2%,96% 2%,53% 99%,47% 99%);
+ transform-origin:50% 76%;
+ transition:transform .45s var(--ps-motion-ease),background .3s ease;
+}
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-l{transform:rotate(0deg)}
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-r{transform:rotate(120deg)}
+.ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-c{transform:rotate(240deg)}
+.ps6-valve-card[data-status="open"] .ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-l{transform:rotate(0deg) translateY(-8px);background:#d4eaf3;border-color:#4689a2}
+.ps6-valve-card[data-status="open"] .ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-r{transform:rotate(120deg) translateY(-8px);background:#d4eaf3;border-color:#4689a2}
+.ps6-valve-card[data-status="open"] .ps6-valve-anatomy[data-cusps="3"] .ps6-valve-leaf-c{transform:rotate(240deg) translateY(-8px);background:#d4eaf3;border-color:#4689a2}
+.ps6-valve-card[data-status="unknown"] .ps6-valve-anatomy[data-cusps="3"] b{background:#e4e8ec;border-color:#aebbc6}
+/* Critical layout fix: the legend and five-step path are BELOW the visualization,
+   never siblings that squeeze the heart into a narrow flex column. */
+.ps6-app .ps-heart-well{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:center!important;gap:5px!important;height:auto!important}
+.ps6-app .ps-heart-mount{width:100%!important;flex:0 0 auto!important;align-self:stretch!important;min-width:0!important}
+.ps6-app .ps-heart-mount>.dashboard-stage{width:100%!important;max-width:100%!important;min-width:0!important}
+.ps6-app .ps-heart-mount .heart-panel{width:100%!important;max-width:100%!important}
+.ps6-app .ps-heart-mount #heartSVG{margin-inline:auto!important}
+.ps6-app .ps6-visual-guide,.ps6-app .ps6-conduction-track{width:100%!important;flex:0 0 auto!important}
+/* One primary Play control: avoid confusing duplicate calls to action. */
+.ps6-app #psQuickStart{display:none!important}
+/* Decorative footer label duplicated the educational path; remove visual noise. */
+.ps6-app .ps-visual-caption{display:none!important}
+@media(max-width:620px){
+ .ps6-app .ps6-conduction-track{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 0 0}
+ .ps6-app .ps6-conduction-track i{display:none}
+ .ps6-app .ps6-conduction-track span{display:flex;flex-direction:column;justify-content:center;min-width:0;gap:2px;padding:7px 2px;font-size:9px;text-align:center;white-space:normal}
+}

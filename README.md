@@ -1,3 +1,9 @@
+# CARDIA — current UI (v9, educational preview release)
+
+CARDIA v9 is the default entry at `index.html`: the reviewed observation and inquiry-learning UI uses the existing v1.13 native modules, not a second physiology engine. `legacy-v113.html` retains the previous layout and historical test contract. The clinical tab remains gated; this is not clinically validated or for diagnosis. See [CARDIA integration and QA](docs/CARDIA_V9_INTEGRATION.md).
+
+---
+
 > **Future UI/UX design baseline (2026-10-15):** [Educational UI Design Standard v1.1](docs/EDUCATIONAL_UI_DESIGN_STANDARD_v1.1.md) guides subsequent learner-first layouts and accessibility. Preserve the active v1.13 three-area design, A/B simulation clocks, original Guided state and clinical review gate. **Documentation only; no runtime redesign is implied.**
 
 # README.md

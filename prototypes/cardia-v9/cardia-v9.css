@@ -1,0 +1,114 @@
+/* CARDIA v9 · Focused observation, faithful ECG aspect, native-stage learning.
+   This is a presentation adapter; the original A/B engine owns all physiology. */
+#v7Sim>.v7-hero,
+#v7Sim>.v7-footer,
+#v7Mast .v7-educational,
+#v7Sim .v7-visual-note,
+#v7Sim .v7-after,
+#v8Learning .v8-lesson-fineprint,
+#v7Sim .v7-help-hint {display:none!important}
+#v7App #v7Sim.v7-page{padding-top:18px!important}
+#v7App #v7Sim .v7-workbench{border-radius:17px}
+#v7App #v7Sim .v7-bench-head{min-height:59px!important;padding:8px 23px;gap:15px;flex-wrap:wrap}
+#v7App #v7Sim .v7-bench-head b{font-size:12px;letter-spacing:.04em}
+#v7App #v7Sim .v7-bench-head .v7-live{display:none!important}
+#v7App #v7Sim .v7-view-toolbar{display:none!important}
+#v7App #v7Sim #v7Switch{margin-left:auto;min-width:0}
+#v7App #v7Sim #v7Switch .heart-mode-switch{margin:0!important;padding:3px!important;gap:3px!important;background:#f2f4f6!important;border:1px solid #e4e8ec!important;border-radius:11px!important}
+#v7App #v7Sim #v7Switch .heart-mode-switch button{min-height:34px!important;padding:7px 12px!important;font-size:11px!important;border-radius:8px!important}
+#v7App #v7Sim .v7-stage{min-height:402px;padding-top:3px;padding-bottom:6px}
+#v7App #v7Sim .v7-stage:after{content:none!important}
+#v7App #v7Sim .v7-story{padding:24px clamp(21px,2.35vw,36px) 20px;gap:0}
+#v7App #v7Sim .v7-story-index{color:#576d7e;letter-spacing:.08em;font-size:10px}
+#v7App #v7Sim .v7-event-title{font-size:clamp(25px,2.15vw,32px);margin:13px 0 11px;min-height:0;line-height:1.35}
+#v7App #v7Sim .v7-event-copy{min-height:0;max-width:48ch;font-size:13px;line-height:1.75}
+#v7App #v7Sim .v7-story:not(.v9-study) #v9StaticReading{display:none!important}
+#v7App #v7Sim .v7-story.v9-study #v7EventTitle,
+#v7App #v7Sim .v7-story.v9-study #v7EventCopy{display:none!important}
+.v9-reader-status{display:inline-flex;align-items:center;gap:7px;font-size:11px;color:#587484;font-weight:750;margin:10px 0 2px}
+.v9-reader-status:before{content:'';width:7px;height:7px;background:#a2556e;border-radius:50%;box-shadow:0 0 0 3px #a2556e19}
+.v9-reader-status[data-mode='live']:before{background:#3f887d;box-shadow:0 0 0 3px #3f887d1c}
+.v9-static-title{margin:15px 0 9px!important;font-size:clamp(25px,2vw,31px);color:#2e4252;font-weight:780;letter-spacing:-.06em;line-height:1.3}
+.v9-static-copy{font-size:13px;line-height:1.8;color:#5e7180;margin:0}
+.v9-lesson-timeline{border-top:1px solid #e8edf0;padding-top:17px;margin-top:18px}
+.v9-lesson-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;font-size:11px;color:#64798a}
+.v9-lesson-meta strong{font-size:12px;color:#38566d}
+.v9-progress-track{display:flex;gap:5px;margin-bottom:16px}
+.v9-progress-track i{height:4px;flex:1;border-radius:4px;background:#e1e8ed;transition:background .24s ease}
+.v9-progress-track i.v9-done{background:#89a6b5}
+.v9-progress-track i.v9-current{background:#a45570}
+.v9-stage-actions{display:flex;gap:9px;align-items:center}
+#v7App #v7Sim .v9-stage-btn{min-width:0!important;flex:1;min-height:41px!important;background:#f4f7f9!important;color:#37566b!important;border:1px solid #dce6eb!important;border-radius:10px!important;font-size:12px!important;font-weight:800!important;padding:0 10px!important;margin:0!important;box-shadow:none!important;transition:background .18s,transform .25s cubic-bezier(.22,1,.36,1)}
+#v7App #v7Sim .v9-stage-btn:hover:not(:disabled){background:#e7f0f5!important;transform:translateY(-1px)}
+#v7App #v7Sim .v9-stage-btn:disabled{opacity:.38;cursor:not-allowed}
+#v7App #v7Sim .v9-stage-btn.v9-primary{background:#344f63!important;color:#fff!important;border-color:#344f63!important}
+#v7App #v7Sim .v9-stage-btn.v9-primary:hover:not(:disabled){background:#456b80!important}
+#v7App #v7Sim .v7-now-details{margin-top:15px;border-top:1px solid #e8edef;padding-top:17px}
+#v7App #v7Sim .v7-now-details>summary{color:#405c6f;font-size:12px;min-height:33px}
+#v7App #v7Sim .v7-now-section{margin-top:12px;padding-top:16px;gap:12px}
+.v9-deep-group{margin-bottom:8px;padding:13px 14px 12px;background:#f6f8fa;border:1px solid #e8edf0;border-radius:11px}
+.v9-deep-group div+div{margin-top:13px}
+.v9-deep-group strong{font-size:11px;color:#31536a}
+.v9-deep-group p{font-size:12px;line-height:1.75;margin:5px 0 0;color:#5c7080}
+#v7App #v7Sim .v7-now-details:not([open]) .v7-now-section{display:none}
+#v7App #v7Sim .v7-controls{padding:15px 23px;gap:16px}
+#v7App #v7Sim .v7-control-actions .v7-controls-heading{margin-bottom:7px!important}
+.v9-speed-group{display:flex;align-items:center;gap:7px;justify-content:center}
+.v9-speed-label{font-size:11px;color:#6e808b;font-weight:700;white-space:nowrap}
+#v7App #v7Sim .v9-speed-btn{font-size:11px!important;min-width:36px!important;height:28px!important;padding:0 7px!important;color:#607584!important;border:1px solid #dde5e9!important;background:#fff!important;border-radius:8px!important;box-shadow:none!important;margin:0!important;font-weight:800!important}
+#v7App #v7Sim .v9-speed-btn[aria-pressed=true]{background:#334f64!important;border-color:#334f64!important;color:#fff!important}
+#v7App #v7Sim .v7-signal{padding:16px 22px 20px}
+#v7App #v7Sim .v7-signal-head{margin-bottom:9px}
+#v7App #v7Sim .v7-signal-head small{color:#71818b}
+#v7App #v7Sim .v7-signal-tag{display:none}
+#v7App #v7Sim .v7-signal-box{padding:0!important;background:#192e37!important;overflow:hidden;border:1px solid #c8d8da;border-radius:13px}
+#v7App #v7Sim .v7-signal-box .ecg-wrapper{padding:0!important;margin:0!important;background:#192e37!important;display:block!important;max-width:none!important;overflow:hidden!important;border-radius:12px!important}
+#v7App #v7Sim .v7-signal-box #ecgCanvas{display:block!important;width:100%!important;height:226px!important;max-height:none!important;aspect-ratio:auto!important;object-fit:fill!important;}
+#v7App #v7Sim .v7-signal-footer{margin-top:8px}
+#v7App #v7Sim .v7-references{margin-top:18px}
+#v7App #v7Sim .v7-references>summary{min-height:54px}
+@media(max-width:1150px){#v7App #v7Sim .v7-bench-head{padding:10px 16px}#v7App #v7Sim .v7-controls{grid-template-columns:1fr minmax(160px,1fr)!important}#v7App #v7Sim .v7-control-hr{grid-column:2}}
+@media(max-width:720px){
+ #v7App #v7Sim.v7-page{padding-top:12px!important}
+ #v7App #v7Sim .v7-bench-head{min-height:56px!important;gap:7px}
+ #v7App #v7Sim #v7Switch{width:100%;margin-left:0;order:1}
+ #v7App #v7Sim .v7-bench-head b{font-size:10px}
+ #v7App #v7Sim #v7Switch .heart-mode-switch{width:max-content;max-width:100%;flex-wrap:wrap}
+ #v7App #v7Sim .v7-stage{min-height:340px}
+ #v7App #v7Sim .v7-story{padding:20px 20px 19px}
+ #v7App #v7Sim .v7-controls{grid-template-columns:1fr!important;padding:15px!important}
+ #v7App #v7Sim .v7-control-hr{grid-column:1!important}
+ #v7App #v7Sim .v7-signal{padding:14px 13px 17px}
+ #v7App #v7Sim .v7-signal-box #ecgCanvas{height:205px!important}
+ #v7App #v7Sim .v7-event-title{font-size:26px}
+}
+@media(max-width:420px){#v7App #v7Sim .v7-signal-box #ecgCanvas{height:192px!important}#v7App #v7Sim .v7-story{padding:17px 15px}#v7App #v7Sim .v7-control-actions button{padding:0 9px!important}}
+@media(prefers-reduced-motion:reduce){#v7App #v7Sim .v9-stage-btn,#v7App #v7Sim .v9-progress-track i{transition:none!important}}
+.app[data-ps6-less-motion='true'] #v7App #v7Sim .v9-stage-btn{transition:none!important}
+
+/* Compact observation workspace: keep the ECG large and within easy reach. */
+#v7App #v7Mast{height:64px!important}
+#v7App #v7Sim .v7-bench-head{min-height:52px!important}
+#v7App #v7Sim .v7-stage{min-height:350px!important;padding:0 12px 2px!important}
+#v7App #v7Sim .v7-stage .v7-new-organ{max-height:364px!important}
+#v7App #v7Sim .v7-path{padding:8px 12px!important;gap:5px}
+#v7App #v7Sim .v7-path-step{padding:4px 6px!important}
+#v7App #v7Sim .v7-story{max-height:407px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#v7App #v7Sim .v7-controls{padding:11px 20px!important;gap:16px}
+#v7App #v7Sim .v7-controls-heading{display:none!important}
+#v7App #v7Sim #v7Transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#v7App #v7Sim .v7-control-actions .controller-buttons{gap:4px!important}
+#v7App #v7Sim .v7-control-actions button{height:38px!important}
+#v7App #v7Sim .v7-signal{padding-top:11px!important}
+#v7App #v7Sim .v7-signal-box,#v7App #v7Sim .v7-signal-box .ecg-wrapper{background:#152b34!important}
+#v7App #v7Sim .v7-signal-box #ecgCanvas{filter:none!important;background:#152b34!important}
+#v7App #v7Sim .v7-signal-head{margin-bottom:7px}
+@media(max-width:1150px){#v7App #v7Sim .v7-controls{grid-template-columns:1fr!important}#v7App #v7Sim .v7-control-hr{grid-column:1!important}#v7App #v7Sim .v7-control-timeline{min-width:0}}
+@media(max-width:720px){#v7App #v7Sim .v7-story{max-height:none;overflow:visible}#v7App #v7Sim .v7-stage{min-height:315px!important}#v7App #v7Sim .v7-stage .v7-new-organ{max-height:336px!important}#v7App #v7Sim .v7-controls{grid-template-columns:1fr!important}#v7App #v7Sim #v7Transport{gap:8px}}
+@media(max-width:420px){#v7App #v7Sim #v7Transport{flex-direction:column;align-items:flex-start}#v7App #v7Sim .v7-stage{min-height:300px!important}}
+
+#v7App #v7Sim .v9-deep-group:empty{display:none}
+#v7App #v7Rail .v7-rail-note{display:none!important}
+
+/* Preserve one compact educational-model boundary. */
+#v7App #v7Sim .v9-model-note{font-size:11px;line-height:1.5;color:#536b79;margin:8px 0 0;text-align:left}

@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   browser-regression:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +43,9 @@ jobs:
           test -n "$BROWSER"
           sudo ln -sf "$BROWSER" /usr/bin/chromium
           /usr/bin/chromium --version
+      - name: Select preserved v1.13 shell for historical contract tests
+        if: steps.scope.outputs.tier != 'docs'
+        run: cp legacy-v113.html index.html
       - name: v1.13 UX Patch 3 Korean terms, accessible labels and state regression
         if: steps.scope.outputs.tier != 'docs'
         run: python tests/test_v113_ux_patch3.py
