@@ -44,7 +44,7 @@ function create(panel,course,goLab){
  const route=root.CardiacMainTabs;
  const bar=document.createElement('section');bar.id='cycleLabReturn';bar.hidden=true;
  bar.className='cycle-lab-return';
- bar.innerHTML='<div><small>학습 과제 · 01 심장주기</small><strong id="cycleLabTitle"></strong></div><button id="cycleReturn" type="button">← 관찰 과제로 돌아가기</button>';
+ bar.innerHTML='<div><small>학습 과제 · 01 심장주기</small><strong id="cycleLabTitle"></strong><p id="cycleLabDescription"></p></div><button id="cycleReturn" type="button">← 관찰 과제로 돌아가기</button>';
  $('v7Sim').querySelector('.v7-workbench').before(bar);
  let context=null;
  const optIn=()=>document.querySelector('.ps6-app')?.dataset.ps6Wiggers==='on';
@@ -52,21 +52,24 @@ function create(panel,course,goLab){
  const app=document.querySelector('.ps6-app');
  new MutationObserver(()=>{if(context?.unit==='unit-wiggers'&&!optIn())resetContext();}).observe(app,{attributes:true,attributeFilter:['data-ps6-wiggers']});
  new MutationObserver(()=>{
-   if(route.active!=='simulator')resetContext();
+   if(route.active==='simulator')return;
+   const previous=context;
+   resetContext();
+   // Both the explicit return and ordinary nav restore the originating task.
+   // An unavailable or different unit must never inherit stale task context.
+   if(route.active==='learning'&&previous&&course.activeUnitId===previous.unit){
+     const target=$(previous.origin);
+     if(target&&panel.contains(target)&&!target.disabled)target.focus();
+   }
  }).observe($('v113SimulatorScreen'),{attributes:true,attributeFilter:['hidden']});
  $('cycleReturn').addEventListener('click',()=>{
    if(!context||route.active!=='simulator')return;
-   const {origin,unit:from}=context;
    document.documentElement.dataset.v8Direction='forward';
-   if(route.switchTo('learning')){
-     resetContext();
-     // Unit/activity/answers stay in the existing studio. No timeline restoration.
-     if(course.activeUnitId===from)document.getElementById(origin)?.focus();
-   }
+   route.switchTo('learning');
  });
  function launch(action,origin){
    if(route.active!=='learning'||course.activeUnitId!==active||d.view==='wiggers'&&!optIn())return;
-   if(!root.CardiaV9?.ready){goLab();return;}
+   if(action?.stage!=null&&!root.CardiaV9?.ready)return;
    const from=active, cfg=d;
    document.documentElement.dataset.v8Direction='reverse';
    if(!route.switchTo('simulator'))return;
@@ -76,7 +79,8 @@ function create(panel,course,goLab){
    if(action?.metrics)$('v7References').open=true;
    context={origin,unit:from};
    bar.querySelector('small').textContent='학습 과제 · '+cfg.name;
-   $('cycleLabTitle').textContent=action? action.label+' · '+action.desc:'현재 위치에서 자유롭게 관찰';
+   $('cycleLabTitle').textContent=action?action.label:'현재 위치에서 자유롭게 관찰';
+   $('cycleLabDescription').textContent=action?.desc||'기존 시간축과 현재 HR을 유지한다.';
    bar.hidden=false;$('cycleReturn').focus({preventScroll:true});root.scrollTo({top:0,behavior:'instant'});
  }
  function completion(){
@@ -112,7 +116,7 @@ function create(panel,course,goLab){
  }
  function check(){
    const state=m(),questions=d.questions,answers=state.answers;let questionIndex=state.questionIndex;const q=questions[questionIndex],a=answers[questionIndex];
-   panel.innerHTML='<div class="v8-activity-kicker">03 / 이해 확인 · 연습용</div><div class="cycle-quiz-nav" role="group" aria-label="문항 선택">'+questions.map((x,i)=>'<button type="button" data-cycle-question="'+i+'" aria-pressed="'+(i===questionIndex)+'">'+(i+1)+' · '+esc(x.kind)+(answers[i]!==null?' ✓':'')+'</button>').join('')+'</div><h3>'+esc(q.prompt)+'</h3><p class="cycle-sub">문항 '+(questionIndex+1)+'/3 · 답을 선택하고 근거를 확인한다.</p>'+
+   panel.innerHTML='<div class="v8-activity-kicker">03 / 이해 확인 · 연습용</div><div class="cycle-quiz-nav" role="group" aria-label="문항 선택">'+questions.map((x,i)=>'<button type="button" data-cycle-question="'+i+'" aria-pressed="'+(i===questionIndex)+'">'+(i+1)+' · '+esc(x.kind)+(answers[i]!==null?' <span class="studio-quiz-mark" aria-label="응답 완료">✓</span>':'')+'</button>').join('')+'</div><h3>'+esc(q.prompt)+'</h3><p class="cycle-sub">문항 '+(questionIndex+1)+'/3 · 답을 선택하고 근거를 확인한다.</p>'+
    '<div class="v8-answers">'+q.options.map((x,i)=>'<button type="button" class="v8-answer'+(a===i?' v8-answer-picked':'')+(a!==null&&i===q.correct?' v8-answer-correct':'')+'" data-answer="'+i+'" aria-pressed="'+(a===i)+'"><span>'+String.fromCharCode(65+i)+'</span><strong>'+esc(x)+'</strong><i>'+(a===i?(i===q.correct?'✓':'↺'):'↗')+'</i></button>').join('')+'</div>'+
    (a===null?'<div class="v8-answer-hint">답을 선택하기 전에는 해설이 표시되지 않는다.</div>':'<div class="v8-feedback" role="status"><b>'+(a===q.correct?'정확해요.':'다시 연결해볼까요?')+'</b><p>'+esc(q.why[a])+'</p>'+(a!==q.correct?'<p><strong>정답 근거:</strong> '+esc(q.why[q.correct])+'</p>':'')+'<details class="cycle-detail"><summary>다른 선택지의 근거</summary>'+q.why.map((why,i)=>'<p>'+String.fromCharCode(65+i)+'. '+esc(why)+'</p>').join('')+'</details></div>')+
    '<div class="cycle-quiz-controls"><button id="cycleRetry" type="button" class="cycle-secondary" '+(a===null?'disabled':'')+'>이 문항 다시 풀기</button><button id="cycleNextQuestion" type="button" class="cycle-secondary" '+(questionIndex===questions.length-1?'disabled':'')+'>다음 문항 →</button></div>'+

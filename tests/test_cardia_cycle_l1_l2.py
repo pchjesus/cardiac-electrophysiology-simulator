@@ -98,7 +98,7 @@ with sync_playwright() as p:
     ck(page.evaluate("!CardiacCourseV113.completedUnitIds.length"),"native completion cancel")
     ck(clock()==before,"completion never seeks")
     page.locator("#v8LessonList [data-unit='unit-conduction']").click()
-    ck(page.locator(".cycle-stage-row").count()==0,"other unit unchanged")
+    ck(page.locator(".cycle-stage-row").count()==0,"cycle-only rows do not leak to another unit")
     page.locator("#v8LessonList [data-unit='unit-cardiac-cycle']").click()
     page.locator("#v8StepCheck").click()
     ck(page.evaluate("CardiaV8.practiceAnswer===2"),"question state after unit roundtrip")
