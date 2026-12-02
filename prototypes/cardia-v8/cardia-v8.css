@@ -266,3 +266,12 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
 #v8Learning .cycle-task b{line-height:1.45}
 #v8Learning .cycle-stage-row b{line-height:1.4}
 @media(max-width:650px){#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v8Learning .cycle-stage-row>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}#v8Learning .cycle-table-head{display:none}#v8Learning .cycle-stage-row .cycle-sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;margin:0;display:block;font-size:11px;color:#627b89}}
+
+/* The source remains available, but its duplicate unit navigation is not a second route. */
+#v8NativeHost .v113-unit-picker,#v8NativeHost .v113-course-actions button:nth-child(3){display:none!important}
+#v7App .studio-lab-actions{display:flex;flex:0 0 auto;align-items:center;gap:6px;flex-wrap:wrap}
+#v7App .cycle-lab-return>.studio-lab-actions{flex:0 0 auto}
+#v7App #cycleJumpMetrics[hidden],#v7App #cycleReturnFromMetrics[hidden]{display:none!important}
+#v7App #cycleJumpMetrics,#v7App #cycleReturnFromMetrics{margin:0!important;min-height:38px;padding:8px 12px!important;border:1px solid #cad9e3!important;border-radius:8px!important;background:#fff!important;color:#365875!important;font-size:13px!important;font-weight:700;box-shadow:none!important;white-space:nowrap}
+#v7App #cycleReturnFromMetrics{margin-top:8px!important}
+@media(max-width:650px){#v7App .cycle-lab-return>.studio-lab-actions{flex-basis:100%;justify-content:flex-end}}

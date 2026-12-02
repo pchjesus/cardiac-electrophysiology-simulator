@@ -205,7 +205,7 @@
   const monitor=new MutationObserver(()=>{
     if(root.CardiaCycleLesson?.has(item().id))cycleStudio?.completion();
     const current=course.activeUnitId;
-    if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}}
+    if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}else if(idx>=0){course.selectUnit(item().id);}}
     const active=available().map(x=>x.id).join('/');
     if(rootEl.dataset.available!==active){rootEl.dataset.available=active;if(!enabled(item())){activeIndex=0;course.selectUnit(item().id);render();}else updateNav();}else updateNav();
   });
@@ -231,6 +231,7 @@
   // The learning route is a new studio, not the previous concept atlas.
   const learningNavLabel = $('v113TabLearning')?.querySelector('.ps6-nav-label');
   if (learningNavLabel?.firstChild) learningNavLabel.firstChild.textContent = '학습 스튜디오';
+  $('v113TabLearning').title='학습 스튜디오';$('v113TabLearning').setAttribute('aria-label','학습 스튜디오');
   const syncLearningBreadcrumb = () => {
     if (root.CardiacMainTabs.active === 'learning') $('v7CurrentPlace').textContent = '학습 스튜디오';
   };

@@ -3457,6 +3457,15 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
 #v8Learning .cycle-task b{line-height:1.45}
 #v8Learning .cycle-stage-row b{line-height:1.4}
 @media(max-width:650px){#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v8Learning .cycle-stage-row>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}#v8Learning .cycle-table-head{display:none}#v8Learning .cycle-stage-row .cycle-sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;margin:0;display:block;font-size:11px;color:#627b89}}
+
+/* The source remains available, but its duplicate unit navigation is not a second route. */
+#v8NativeHost .v113-unit-picker,#v8NativeHost .v113-course-actions button:nth-child(3){display:none!important}
+#v7App .studio-lab-actions{display:flex;flex:0 0 auto;align-items:center;gap:6px;flex-wrap:wrap}
+#v7App .cycle-lab-return>.studio-lab-actions{flex:0 0 auto}
+#v7App #cycleJumpMetrics[hidden],#v7App #cycleReturnFromMetrics[hidden]{display:none!important}
+#v7App #cycleJumpMetrics,#v7App #cycleReturnFromMetrics{margin:0!important;min-height:38px;padding:8px 12px!important;border:1px solid #cad9e3!important;border-radius:8px!important;background:#fff!important;color:#365875!important;font-size:13px!important;font-weight:700;box-shadow:none!important;white-space:nowrap}
+#v7App #cycleReturnFromMetrics{margin-top:8px!important}
+@media(max-width:650px){#v7App .cycle-lab-return>.studio-lab-actions{flex-basis:100%;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -10342,11 +10351,13 @@ function create(panel,course,goLab){
  const route=root.CardiacMainTabs;
  const bar=document.createElement('section');bar.id='cycleLabReturn';bar.hidden=true;
  bar.className='cycle-lab-return';
- bar.innerHTML='<div><small>학습 과제 · 01 심장주기</small><strong id="cycleLabTitle"></strong><p id="cycleLabDescription"></p></div><button id="cycleReturn" type="button">← 관찰 과제로 돌아가기</button>';
+ bar.innerHTML='<div><small>학습 과제 · 01 심장주기</small><strong id="cycleLabTitle"></strong><p id="cycleLabDescription"></p></div><div class="studio-lab-actions"><button id="cycleJumpMetrics" type="button" hidden>측정값 보기 ↓</button><button id="cycleReturn" type="button">← 관찰 과제로 돌아가기</button></div>';
  $('v7Sim').querySelector('.v7-workbench').before(bar);
+ const metricsReturn=document.createElement('button');metricsReturn.id='cycleReturnFromMetrics';metricsReturn.type='button';metricsReturn.textContent='← 학습 과제로 돌아가기';metricsReturn.hidden=true;
+ $('v7Metrics').after(metricsReturn);
  let context=null;
  const optIn=()=>document.querySelector('.ps6-app')?.dataset.ps6Wiggers==='on';
- const resetContext=()=>{context=null;bar.hidden=true;};
+ const resetContext=()=>{context=null;bar.hidden=true;$('cycleJumpMetrics').hidden=true;metricsReturn.hidden=true;};
  const app=document.querySelector('.ps6-app');
  new MutationObserver(()=>{if(context?.unit==='unit-wiggers'&&!optIn())resetContext();}).observe(app,{attributes:true,attributeFilter:['data-ps6-wiggers']});
  new MutationObserver(()=>{
@@ -10357,14 +10368,29 @@ function create(panel,course,goLab){
    // An unavailable or different unit must never inherit stale task context.
    if(route.active==='learning'&&previous&&course.activeUnitId===previous.unit){
      const target=$(previous.origin);
-     if(target&&panel.contains(target)&&!target.disabled)target.focus();
+     if(target&&(panel.contains(target)||$('v8NativeHost').contains(target))&&!target.disabled&&target.getClientRects().length)target.focus();
    }
  }).observe($('v113SimulatorScreen'),{attributes:true,attributeFilter:['hidden']});
- $('cycleReturn').addEventListener('click',()=>{
+ const returnToLesson=()=>{
    if(!context||route.active!=='simulator')return;
    document.documentElement.dataset.v8Direction='forward';
    route.switchTo('learning');
+ };
+ $('cycleReturn').addEventListener('click',returnToLesson);
+ metricsReturn.addEventListener('click',returnToLesson);
+ $('cycleJumpMetrics').addEventListener('click',()=>{
+   if(!context?.metrics||route.active!=='simulator')return;
+   $('v7References').open=true;
+   const target=$('v7Metrics');target.tabIndex=-1;target.focus();target.scrollIntoView({block:'start',behavior:'instant'});
  });
+ // Original source CTA uses the same return context rather than a parallel route.
+ $('v8NativeHost').addEventListener('click',event=>{
+   const btn=event.target.closest('.v113-course-actions .v113-primary');
+   if(!btn)return;
+   event.preventDefault();event.stopImmediatePropagation();
+   btn.id='studioNativeObserve';
+   launch(null,btn.id);
+ },true);
  function launch(action,origin){
    if(route.active!=='learning'||course.activeUnitId!==active||d.view==='wiggers'&&!optIn())return;
    if(action?.stage!=null&&!root.CardiaV9?.ready)return;
@@ -10375,7 +10401,8 @@ function create(panel,course,goLab){
    if(action?.stage!=null&&!root.CardiaV9.seekStage(action.stage)){resetContext();return;}
    if(action?.rate)$('v7RatePanel').open=true;
    if(action?.metrics)$('v7References').open=true;
-   context={origin,unit:from};
+   context={origin,unit:from,metrics:!!action?.metrics};
+   $('cycleJumpMetrics').hidden=!context.metrics;metricsReturn.hidden=!context.metrics;
    bar.querySelector('small').textContent='학습 과제 · '+cfg.name;
    $('cycleLabTitle').textContent=action?action.label:'현재 위치에서 자유롭게 관찰';
    $('cycleLabDescription').textContent=action?.desc||'기존 시간축과 현재 HR을 유지한다.';
@@ -10643,7 +10670,7 @@ root.CardiaCycleLesson=Object.freeze({unit,has:id=>Object.hasOwn(bank,id),create
   const monitor=new MutationObserver(()=>{
     if(root.CardiaCycleLesson?.has(item().id))cycleStudio?.completion();
     const current=course.activeUnitId;
-    if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}}
+    if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}else if(idx>=0){course.selectUnit(item().id);}}
     const active=available().map(x=>x.id).join('/');
     if(rootEl.dataset.available!==active){rootEl.dataset.available=active;if(!enabled(item())){activeIndex=0;course.selectUnit(item().id);render();}else updateNav();}else updateNav();
   });
@@ -10669,6 +10696,7 @@ root.CardiaCycleLesson=Object.freeze({unit,has:id=>Object.hasOwn(bank,id),create
   // The learning route is a new studio, not the previous concept atlas.
   const learningNavLabel = $('v113TabLearning')?.querySelector('.ps6-nav-label');
   if (learningNavLabel?.firstChild) learningNavLabel.firstChild.textContent = '학습 스튜디오';
+  $('v113TabLearning').title='학습 스튜디오';$('v113TabLearning').setAttribute('aria-label','학습 스튜디오');
   const syncLearningBreadcrumb = () => {
     if (root.CardiacMainTabs.active === 'learning') $('v7CurrentPlace').textContent = '학습 스튜디오';
   };
