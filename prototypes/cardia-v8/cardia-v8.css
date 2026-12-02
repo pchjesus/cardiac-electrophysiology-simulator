@@ -319,3 +319,19 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
  #v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
  #v8Learning .studio-goal-list{margin-top:3px}
 }
+
+
+/* CARDIA R1.2 · one representative course-level switch; no simulator controls. */
+#v8Learning .r1-cycle-levels{display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-width:0;padding:12px 16px;margin:10px 0 14px;border:1px solid #d9e3ea;border-radius:12px;background:#f6f9fb}
+#v8Learning .r1-cycle-levels[hidden]{display:none!important}
+#v8Learning .r1-cycle-levels>strong{flex:none;font-size:13px;color:#284961;white-space:nowrap}
+#v8Learning .r1-level-buttons{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+#v8Learning .r1-level-buttons button{min-height:38px;padding:7px 12px;border:1px solid #c9d8e2;border-radius:9px;background:#fff;color:#355368;font:inherit;font-size:13px;font-weight:700;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere;cursor:pointer}
+#v8Learning .r1-level-buttons button.r1-active{background:#174c6d;color:#fff;border-color:#174c6d}
+#v8Learning .r1-level-buttons button:focus-visible{outline:3px solid #e59e43;outline-offset:3px}
+#v8Learning #r1LevelHint{width:100%;margin:0;font-size:12px;line-height:1.65;color:#516d7b;word-break:keep-all;overflow-wrap:anywhere}
+@media(max-width:650px){
+ #v8Learning .r1-cycle-levels{padding:12px;gap:8px;margin:8px 0 12px}
+ #v8Learning .r1-level-buttons{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #v8Learning .r1-level-buttons button{white-space:normal;min-width:0;padding:8px 6px;font-size:12px}
+}
