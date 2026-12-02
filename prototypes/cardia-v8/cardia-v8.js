@@ -10,8 +10,8 @@
 
   const curriculum = [
     {
-      id:'unit-cardiac-cycle', number:'01', name:'심장주기', question:'한 번의 심장 박동에는 어떤 순서가 있을까?',
-      brief:'전기적 활성화와 기계적 사건은 같은 시계 위에서 서로 연결돼 있어요. 한 장면만 보지 말고 전후 관계를 살펴보세요.',
+      id:'unit-cardiac-cycle', number:'01', name:'심장주기', question:'전기적 흥분은 어떻게 혈액의 이동으로 이어지는가?',
+      brief:'전기적 활성화, 압력 차이, 판막과 심실 용적을 연결해 한 번의 심장 박동을 설명한다.',
       label:'한 박동의 시간적 연결', watch:'일시정지한 다음 시간축을 조금씩 움직여 심장의 단계와 ECG가 함께 바뀌는 순간을 찾아보세요.',
       steps:['전기적 활성화','압력과 수축 변화','판막·혈류 반응','ECG와 연결'], view:'electrical',
       quiz:'전기적 활성화와 실제 심장 수축을 어떻게 이해해야 할까요?',
@@ -140,8 +140,11 @@
     $('v7ObserveNow').click();
   };
 
+  const cycleStudio=root.CardiaCycleLesson?.create($('v8Activity'),course,goLab);
   function renderActivity(animate=false){
     const c=item(), panel=$('v8Activity');
+    const cycleActive=!!cycleStudio&&c.id===root.CardiaCycleLesson.unit;
+    $('v8StepDiscover').lastChild.textContent=cycleActive?' 핵심 기전':' 이해의 시작';
     for (const b of $('v8Learning').querySelectorAll('.v8-stepper [role=tab]')) {
       b.setAttribute('aria-controls','v8Activity');
       b.setAttribute('aria-selected',String(b.dataset.phase===phase));
@@ -151,9 +154,9 @@
     panel.setAttribute('aria-labelledby',$('v8Learning').querySelector(`[data-phase="${phase}"]`).id);
     const nextIndex=phaseSequence.indexOf(phase);
     $('v8ActivityBack').hidden=nextIndex===0;
-    $('v8ActivityNext').innerHTML=(nextIndex===2?'관찰실에서 확인하기':'다음 활동')+' <span aria-hidden="true">→</span>';
+    $('v8ActivityNext').innerHTML=(nextIndex===2?(cycleActive?'다음 주제':'관찰실에서 확인하기'):'다음 활동')+' <span aria-hidden="true">→</span>';
     let content='';
-    if(phase==='discover') {
+    if(cycleActive){cycleStudio.render(phase);} else if(phase==='discover') {
       content=`<div class="v8-activity-kicker">THINK FIRST / 생각해 보기</div><h3>${safeText(c.label)}</h3><p>먼저 다음 네 요소가 어떻게 연결될지 생각해봐요. 순서를 무조건 암기하기보다는 <b>사건 사이의 관계</b>를 살펴보는 게 목표예요.</p><div class="v8-sequence">${c.steps.map((s,i)=>`<div class="v8-seq-item"><span>${String(i+1).padStart(2,'0')}</span><strong>${safeText(s)}</strong></div>`).join('')}</div><div class="v8-insight"><span class="v8-insight-icon">✦</span><p><b>학습 포인트</b><br>${safeText(c.brief)}</p></div>`;
     } else if(phase==='observe') {
       content=`<div class="v8-activity-kicker">OBSERVE / 직접 실험하기</div><h3>직접 움직이며 확인해요.</h3><p>${safeText(c.watch)}</p><div class="v8-experiment"><div class="v8-experiment-glyph" aria-hidden="true"><span class="v8-circle a"></span><span class="v8-circle b"></span><span class="v8-circle c"></span><span class="v8-exp-line"></span></div><div><b>실험 도구로 이동</b><small>원본 엔진의 시간축 · ECG · 심장 도식 사용</small></div><button type="button" id="v8LaunchLab">심장 관찰실 열기 ↗</button></div><p class="v8-note">시뮬레이터에서 재생·일시정지·시간 이동을 자유롭게 해봐요. 학습 화면으로 돌아와도 선택했던 주제는 유지돼요.</p>`;
@@ -161,10 +164,11 @@
       const answer=answers[c.id];
       content=`<div class="v8-activity-kicker">RECALL / 이해 확인 · 연습용</div><h3>${safeText(c.quiz)}</h3><p>세 가지 중 하나를 골라봐요. 결과를 바로 확인할 수 있지만, 공식 학습 완료 기록은 자동 변경되지 않아요.</p><div class="v8-answers">${c.options.map((x,i)=>`<button type="button" class="v8-answer${answer===i?' v8-answer-picked':''}${answer!==undefined&&i===c.correct?' v8-answer-correct':''}" data-answer="${i}" aria-pressed="${answer===i}"><span>${String.fromCharCode(65+i)}</span><strong>${safeText(x)}</strong><i>${answer===i?(i===c.correct?'✓':'↺'):'↗'}</i></button>`).join('')}</div>${answer===undefined?'<div class="v8-answer-hint">정답을 선택하면 설명이 나타납니다.</div>':`<div class="v8-feedback" role="status"><b>${answer===c.correct?'정확해요.':'다시 연결해볼까요?'}</b><p>${safeText(c.why)}</p></div>`}`;
     }
-    const previousHeight=panel.offsetHeight;
+    if(!cycleActive){
     panel.innerHTML=content;
     if(phase==='observe') $('v8LaunchLab').addEventListener('click',goLab);
     if(phase==='check') for(const btn of panel.querySelectorAll('[data-answer]'))btn.addEventListener('click',()=>{const selected=Number(btn.dataset.answer);answers[c.id]=selected;renderActivity(false);panel.querySelector(`[data-answer="${selected}"]`)?.focus({preventScroll:true});});
+    }
     if(animate&&!motionReduced()){
       panel.getAnimations().forEach(x=>x.cancel());
       panel.animate([{opacity:.25,transform:'translateY(9px)'},{opacity:1,transform:'translateY(0)'}],{duration:350,easing:'cubic-bezier(.22,1,.36,1)'});
@@ -192,12 +196,13 @@
       switchPhase(phaseSequence[newIdx]);$('v8Learning').querySelector(`[data-phase="${phase}"]`).focus();
     });
   }
-  $('v8ActivityNext').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i===2)goLab();else switchPhase(phaseSequence[i+1]);});
+  $('v8ActivityNext').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i===2){if(cycleStudio&&item().id===root.CardiaCycleLesson.unit)navLesson(1);else goLab();}else switchPhase(phaseSequence[i+1]);});
   $('v8ActivityBack').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i>0)switchPhase(phaseSequence[i-1]);});
   const navLesson=direction=>{const list=available(),i=list.findIndex(x=>x.id===item().id);const next=list[i+direction];if(next)choose(next.id);};
   $('v8Previous').addEventListener('click',()=>navLesson(-1));$('v8Next').addEventListener('click',()=>navLesson(1));
   const nativeCourse=$('v8NativeHost');
   const monitor=new MutationObserver(()=>{
+    if(item().id===root.CardiaCycleLesson?.unit)cycleStudio?.completion();
     const current=course.activeUnitId;
     if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}}
     const active=available().map(x=>x.id).join('/');
@@ -232,5 +237,5 @@
   syncLearningBreadcrumb();
   rootEl.dataset.available=available().map(x=>x.id).join('/');
   render();
-  root.CardiaV8=Object.freeze({ready:true,version:'inquiry-studio-v8',get activeUnit(){return item().id},get phase(){return phase},get wiggersEnabled(){return available().some(x=>x.id==='unit-wiggers')},get practiceAnswer(){return answers[item().id]},selectUnit:choose,selectPhase:switchPhase});
+  root.CardiaV8=Object.freeze({ready:true,version:'inquiry-studio-v8',get activeUnit(){return item().id},get phase(){return phase},get wiggersEnabled(){return available().some(x=>x.id==='unit-wiggers')},get practiceAnswer(){return cycleStudio&&item().id===root.CardiaCycleLesson.unit?cycleStudio.answer:answers[item().id]},selectUnit:choose,selectPhase:switchPhase});
 })(window);
