@@ -53,6 +53,12 @@ jobs:
         env:
           CARDIA_TEST_PRODUCTION: '1'
         run: python tests/test_cardia_studio_six_units.py
+      - name: Verify R1 basic/advanced cycle levels standalone
+        run: python tests/test_cardia_r1_levels.py
+      - name: Verify R1 basic/advanced cycle levels actual root
+        env:
+          CARDIA_TEST_PRODUCTION: '1'
+        run: python tests/test_cardia_r1_levels.py
       - name: Upload click-through HTML
         if: always()
         uses: actions/upload-artifact@v4
