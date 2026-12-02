@@ -10,6 +10,9 @@ root = Path(__file__).resolve().parents[1]
 old = root / "prototypes" / "cardia-v8" / "index.html"
 folder = root / "prototypes" / "cardia-v9"
 base = old.read_text(encoding="utf-8")
+if base.count('data-cardia-target="v8"') != 1:
+    raise RuntimeError("Expected boot-gated v8 review HTML")
+base = base.replace('data-cardia-target="v8"', 'data-cardia-target="v9"', 1)
 css = (folder / "cardia-v9.css").read_text(encoding="utf-8")
 js = (folder / "cardia-v9.js").read_text(encoding="utf-8")
 if base.count("</head>") != 1 or base.count("</body>") != 1:

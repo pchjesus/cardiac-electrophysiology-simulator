@@ -9,6 +9,9 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 work = root / "prototypes" / "cardia-v8"
 base = (work / "base-v7.html").read_text(encoding="utf-8")
+if base.count('data-cardia-target="v7"') != 1:
+    raise RuntimeError("Expected a boot-gated v7 baseline")
+base = base.replace('data-cardia-target="v7"', 'data-cardia-target="v8"', 1)
 css = (work / "cardia-v8.css").read_text(encoding="utf-8")
 js = (work / "cardia-v8.js").read_text(encoding="utf-8")
 cycle = (work / "cardia-cycle-lesson.js").read_text(encoding="utf-8")
