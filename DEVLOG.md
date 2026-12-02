@@ -1,3 +1,10 @@
+## CARDIA startup first-paint stabilization (2026-12-02)
+
+- Added a first-paint guard to production and deterministic standalone previews; no previous Cardiac Lab/PULSE SPACE screen is painted before CARDIA assembly.
+- Preserved native SVG/canvas layout using visibility (not display:none); ready state is validated before reveal. Failure and JavaScript-disabled states provide guidance.
+- Added actual-browser first-paint/failure/recovery and Play/Pause/route checks. See [boot stabilization notes](docs/CARDIA_BOOT_STABILIZATION.md).
+- Subsequent development roadmap awaiting user approval.
+
 ## CARDIA L1–L5 — six-unit learning studio (2026-12-02)
 
 - Extended all six units, 18 formative questions, independent in-memory learning state, existing native completion and original Guided questions. Explicit native observation and return, optional Wiggers, measurement shortcut.

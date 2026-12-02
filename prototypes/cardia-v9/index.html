@@ -1,9 +1,59 @@
 <!DOCTYPE html>
 
-<html lang="ko">
+<html lang="ko" class="cardia-boot-pending" data-cardia-target="v9">
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<style data-cardia-boot-guard>
+/* First-paint guard: visibility retains native SVG/canvas layout dimensions. */
+html.cardia-boot-pending body>.app{visibility:hidden!important}
+#cardiaBoot{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:24px;background:#f8f8f5;color:#243947;font-family:Inter,"Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+#cardiaBoot .cardia-boot-card{max-width:390px;width:100%;text-align:center;padding:28px 22px;border:1px solid #e0e7e9;border-radius:16px;background:#fff;box-shadow:0 12px 35px #132c3e0c}
+#cardiaBoot .cardia-boot-mark{font-family:Georgia,serif;font-size:25px;font-weight:700;letter-spacing:.14em;margin:0 0 10px}
+#cardiaBoot p{font-size:14px;line-height:1.75;margin:8px 0;word-break:keep-all}
+#cardiaBoot .cardia-boot-sub{font-size:12px;color:#69808d}
+#cardiaBootRetry{font:inherit;font-size:14px;font-weight:700;color:#fff;background:#345f80;border:0;border-radius:8px;padding:11px 20px;margin:13px 0 0;cursor:pointer}
+#cardiaBootRetry[hidden]{display:none!important}
+html:not(.cardia-boot-pending) #cardiaBoot{display:none!important}
+</style>
+<script data-cardia-boot-check>
+(function(){
+ 'use strict';
+ const doc=document.documentElement;
+ let finished=false;
+ const fail=()=>{
+   if(finished)return;
+   doc.classList.add('cardia-boot-error');
+   const message=document.getElementById('cardiaBootMessage');
+   if(message)message.textContent='화면을 준비하지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.';
+   const retry=document.getElementById('cardiaBootRetry');
+   if(retry){retry.hidden=false;retry.onclick=()=>location.reload();}
+ };
+ const deadline=window.setTimeout(fail,12000);
+ document.addEventListener('DOMContentLoaded',()=>{
+   const target=doc.dataset.cardiaTarget;
+   const app=document.querySelector('body > .app');
+   const frame=app?.querySelector('#v7App');
+   const ready=(target==='v7'||target==='v8'||target==='v9') &&
+     window.CardiaV7?.ready && (target==='v7'||window.CardiaV8?.ready) &&
+     (target!=='v9'||window.CardiaV9?.ready) &&
+     frame?.querySelector('#v7Routes #v113SimulatorScreen') &&
+     frame?.querySelector('#v7Stage #heartSVG') &&
+     frame?.querySelector('#v7Wave #ecgCanvas') &&
+     (target==='v7'||frame?.querySelector('#v8Learning'));
+   if(!ready){fail();return;}
+   // Release at the first completed animation frame, after synchronous DOM assembly.
+   requestAnimationFrame(()=>{
+     finished=true;window.clearTimeout(deadline);
+     app.removeAttribute('inert');
+     doc.classList.remove('cardia-boot-pending','cardia-boot-error');
+     doc.classList.add('cardia-boot-ready');
+     document.getElementById('cardiaBoot')?.remove();
+   });
+ },{once:true});
+})();
+</script>
+
 <title>CARDIA v7 · New Canvas · Interactive Preview</title>
 <style data-original="style.css">
 
@@ -3640,7 +3690,16 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
 </style>
 </head>
 <body>
-<div class="app">
+<div id="cardiaBoot" role="status" aria-live="polite" aria-label="CARDIA 초기화 상태">
+  <div class="cardia-boot-card">
+    <div class="cardia-boot-mark">CARDIA</div>
+    <p id="cardiaBootMessage">심장 관찰실과 학습 스튜디오를 준비하고 있습니다.</p>
+    <p class="cardia-boot-sub">교육용 심장 전기생리학 시뮬레이터</p>
+    <button id="cardiaBootRetry" type="button" hidden>다시 시도</button>
+    <noscript><p>이 학습 도구를 이용하려면 브라우저에서 JavaScript를 활성화해야 합니다.</p></noscript>
+  </div>
+</div>
+<div class="app" inert>
 <header class="header">
 <h1>Cardiac Lab <span class="v113-engine-label">심장 생리학 학습 시뮬레이터 · v1.13 UX Patch 3 · v1.12 Patch 14 엔진 · 최종 검수 전(NOT FINAL)</span></h1>
 <p>동율동 심전도(ECG) 학습 엔진</p>
