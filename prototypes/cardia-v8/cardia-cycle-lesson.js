@@ -29,6 +29,37 @@ const tasks=['심박수를 동일하게 유지하고 5개 대표 단계를 순�
 const A='unit-cardiac-cycle';
 const cycleData={name:'심장주기',view:'mechanical',title:'전기 신호에서 혈액의 이동까지',lead:'전기적 흥분이 수축과 이완에 앞서고, 압력 차이가 판막 개폐와 혈류를 결정한다.',goals:['전기·기계적 사건의 순서 설명','판막·압력·용적 변화 비교','ECG와 환자 관류 구별'],chain:['전기적 흥분','수축·이완','압력 차 변화','판막·혈류'],rows:stages.map(s=>[s.name,s.ecg,s.valves,s.volume,s.mechanism]),nursing:'제1심음(S1)은 방실판막 폐쇄, 제2심음(S2)은 반월판막 폐쇄와 관련된다. ECG만으로 실제 박출이나 관류를 판단하지 않고 맥박·혈압·의식·말초관류를 사정한다.',note:'상대 압력·용적은 실제 mmHg·mL·EF가 아니다. 모형 RR 초반 충만은 상대 용적이 평탄하며 후반에서 증가한다.',prediction:['등용적 수축 중 압력이 상승할 때 용적은?',['증가','일정','감소'],'두 판막이 닫혀 유입·박출이 없으므로 용적은 일정하다.'],observeTitle:'등용적 수축과 박출 비교',observeLead:'같은 HR에서 대표 시점을 비교한다. 단계 선택 시에만 시간축이 이동한다.',actions:stages.map((s,i)=>({label:s.name,desc:s.observe,stage:i})),tasks,questions,refs:[2,3]};
 const q=(kind,prompt,options,correct,why)=>({kind,prompt,options,correct,why});
+/* R1.2: comparative learning, distinct from Guided and the original three-item bank. */
+const advancedCycleData={
+ ...cycleData,
+ title:'심장주기 · 전기와 기계적 지표 비교',
+ lead:'같은 심박수에서 ECG·압력·판막·상대 용적을 비교하고 모형의 해석 범위를 구별합니다.',
+ goals:['등용적 수축·박출·이완에서 둘 이상의 지표 비교','전기 사건과 기계 사건의 선후 관계 설명','상대값과 실제 환자 EF·관류를 구별'],
+ chain:['ECG 사건','압력 방향','판막 개폐','상대 용적과 한계'],
+ rows:[
+ ['등용적 수축','QRS 이후 수축','두 판막 닫힘','일정','심실 압력은 오르지만 유입·유출이 없어 상대 용적은 일정하다.'],
+ ['심실 박출','탈분극 뒤 기계적 반응','승모판 닫힘 · 대동맥판 열림','감소','좌심실 압력이 대동맥 압력을 넘어 박출이 시작된다.'],
+ ['등용적 이완','T파와 이완은 동시 아님','두 판막 닫힘','일정','심실 압력이 내려가지만 승모판 개방 이전에는 용적이 일정하다.']
+ ],
+ nursing:'모형의 ECG·판막·상대 용적을 이해해도 실제 환자의 맥박·혈압·일회박출량·관류는 별도로 사정해야 합니다.',
+ note:'정상 동율동의 교육용 모형이며 상대 압력·용적은 무단위 지표로 실제 mmHg·mL·EF가 아닙니다. RR 초반 filling의 평탄한 상대 용적은 실제 충만 양상의 재현이 아닙니다.',
+ prediction:['같은 HR에서 등용적 수축 다음 박출 단계가 시작되면 함께 일어나는 현상은?',
+ ['대동맥판이 열리고 상대 용적이 감소한다.','두 판막이 열린 상태로 용적이 일정하다.','QRS 크기로 실제 EF를 계산할 수 있다.'],
+ '박출에서는 대동맥판이 열리고 상대 용적이 감소합니다. 이는 모형의 방향 정보이지 환자 EF 측정이 아닙니다.'],
+ observeTitle:'QRS 이후 세 단계 비교',
+ observeLead:'현재 위치 관찰은 시간을 유지합니다. 특정 단계 버튼을 직접 누른 때에만 기존 시간축이 해당 관찰점으로 이동합니다.',
+ actions:[cycleData.actions[1],cycleData.actions[2],cycleData.actions[3]],
+ tasks:['같은 HR에서 등용적 수축의 압력 상승·용적 유지를 연결했다.','대동맥판 개방 전후에 상대 용적의 방향이 달라짐을 비교했다.','등용적 이완의 압력 하강·용적 유지와 실제 EF 추론의 한계를 설명했다.'],
+ questions:[
+ q('통합 관찰','같은 HR에서 ① QRS 이후 두 판막 닫힘·압력 상승·용적 일정, ② 이어서 대동맥판 개방·상대 용적 감소가 관찰된다. 가장 타당한 설명은?',
+ ['① 박출 → ② 충만','① 등용적 수축 → ② 박출','① 등용적 이완 → ② 충만','ECG만으로 판막·용적 직접 확정'],1,
+ ['①에는 대동맥판 개방이 없어 박출이 아니다.','압력 상승·용적 유지 후 대동맥판 개방·용적 감소로 이어진다.','①의 압력 상승은 이완과 맞지 않는다.','ECG만으로 기계적 사건을 직접 측정할 수 없다.']),
+ q('모형 한계','모형의 상대 용적이 박출 전 0.88, 박출 후 0.48이었다. 가장 적절한 해석은?',
+ ['실제 환자 EF가 확정된다.','실제 일회박출량은 0.40 mL이다.','상대 용적 감소는 확인되나 실제 EF·관류는 별도 평가해야 한다.','규칙적 QRS가 실제 혈압 정상임을 보장한다.'],2,
+ ['무단위 상대값으로 환자 EF를 확정할 수 없다.','상대 지표의 차이는 실제 mL가 아니다.','모형의 정성적 경향과 환자 측정값은 다르다.','ECG는 실제 혈압·관류의 직접 측정이 아니다.'])
+ ]
+};
+
 const bank={
 [A]:cycleData,
 'unit-conduction':{name:'전기전도',view:'electrical',title:'심방에서 심실로 이어지는 흥분',lead:'동방결절의 자동능으로 시작된 정상 흥분은 심방을 거쳐 방실결절에서 지연된 뒤 심실 전도계로 전달된다.',goals:['정상 전도 순서 설명','방실결절 지연의 기능 이해','전도와 실제 수축 구별'],chain:['동방결절·심방','방실결절','히스다발·좌우각','푸르키녜 섬유'],rows:[['동방결절 (SA)','자동능으로 정상 박동 시작'],['심방 전도','심방 탈분극 → P파'],['방실결절 (AV)','전도 지연 → 심실 수축 전 충만 시간 확보'],['히스–푸르키녜계','심실의 빠르고 조직적인 탈분극 → QRS군']],nursing:'P파와 QRS군의 관계와 리듬을 확인하되, 전도 신호만으로 실제 맥박과 관류를 추정하지 않는다.',note:'정상 동율동의 전도 모형이다. 방실차단이나 이소성 흥분, 세포 활동전위는 직접 재현하지 않는다.',prediction:['방실결절의 전도 지연은 무엇을 돕는가?',['심실 충만 시간 확보','대동맥판의 능동 수축','심실 재분극 제거'],'심방 수축에 이어 심실이 수축하도록 시간적 여유를 제공한다.'],observeTitle:'전도 경로와 ECG 연결',observeLead:'전기전도 보기에서 시간축을 천천히 이동하며 활성 구조와 파형을 비교한다.',actions:[{label:'전도 경로 관찰',desc:'재생 속도를 낮추거나 일시정지 후 시간축을 이동한다. P파·PR 간격·QRS군을 비교한다.',stage:null}],tasks:['동방결절에서 심실 전도계까지의 순서를 추적했다.','P파·PR 간격·QRS군의 의미를 설명할 수 있다.','전도와 수축이 동일 사건이 아님을 설명할 수 있다.'],questions:[q('기전 이해','방실결절의 전도 지연이 중요한 이유는?',['심방 수축으로 심실 충만을 보완한 뒤 심실 수축이 이어지도록 돕는다.','심실 재분극을 차단한다.','판막을 직접 열어 준다.','동방결절의 자동능을 없앤다.'],0,['심방과 심실의 순차적 활성화에 기여한다.','재분극은 별개의 전기적 과정이다.','판막은 압력 차로 열린다.','정상 박동은 동방결절에서 시작한다.']),q('관찰 해석','QRS군과 가장 직접적으로 연관되는 현상은?',['심방 탈분극','심실 탈분극','심실 박출 완료','대동맥판 폐쇄'],1,['P파에 해당한다.','심실 전기적 활성화를 반영한다.','기계적 사건이다.','판막 폐쇄는 ECG 한 점으로 확정할 수 없다.']),q('간호 적용','정상 전도처럼 보이는 파형을 확인한 후에는?',['관류가 충분하다고 확정한다.','QRS 크기로 혈압을 계산한다.','실제 맥박·혈압·증상을 함께 확인한다.','판막 상태를 확정한다.'],2,['전기적 리듬과 순환은 다르다.','혈압은 별도 측정한다.','전기적 정보와 환자 사정을 연결한다.','실제 판막 상태는 이 파형만으로 확정하지 못한다.'])],refs:[2]},
@@ -41,8 +72,22 @@ const refs={2:['OpenStax · 심근과 전기 활동','https://openstax.org/books
 
 function create(panel,course,goLab){
  const memory=Object.fromEntries(Object.keys(bank).map(id=>[id,{questionIndex:0,prediction:null,revealed:false,answers:[null,null,null],checked:[false,false,false]}]));
- let active=A, d=bank[A];
- const m=()=>memory[active];
+ const advancedMemory={questionIndex:0,prediction:null,revealed:false,answers:[null,null],checked:[false,false,false]};
+ let active=A,d=bank[A],level='basic',lastPhase='discover';
+ const m=()=>active===A&&level==='advanced'?advancedMemory:memory[active];
+ const levelRow=document.createElement('section');levelRow.id='r1CycleLevels';levelRow.className='r1-cycle-levels';
+ levelRow.hidden=true;levelRow.setAttribute('aria-label','심장주기 학습 수준');
+ const label=document.createElement('strong');label.textContent='학습 깊이';
+ const buttons=document.createElement('div');buttons.className='r1-level-buttons';
+ buttons.setAttribute('role','group');buttons.setAttribute('aria-label','심장주기 기본·심화 수준');
+ for(const [value,title] of [['basic','기본 · 기전 이해'],['advanced','심화 · 비교와 해석']]){
+  const b=document.createElement('button');b.type='button';b.dataset.r1Level=value;b.textContent=title;
+  b.addEventListener('click',()=>{if(active!==A||level===value)return;level=value;renderPhase(lastPhase,active);b.focus({preventScroll:true});});
+  buttons.append(b);
+ }
+ const hint=document.createElement('p');hint.id='r1LevelHint';
+ levelRow.append(label,buttons,hint);
+ document.querySelector('#v8Learning .v8-stepper')?.before(levelRow);
 
  const route=root.CardiacMainTabs;
  const bar=document.createElement('section');bar.id='cycleLabReturn';bar.hidden=true;
@@ -138,11 +183,11 @@ function create(panel,course,goLab){
  }
  function check(){
    const state=m(),questions=d.questions,answers=state.answers;let questionIndex=state.questionIndex;const q=questions[questionIndex],a=answers[questionIndex];
-   panel.innerHTML='<div class="v8-activity-kicker">03 / 이해 확인 · 연습용</div><div class="cycle-quiz-nav" role="group" aria-label="문항 선택">'+questions.map((x,i)=>'<button type="button" data-cycle-question="'+i+'" aria-pressed="'+(i===questionIndex)+'">'+(i+1)+' · '+esc(x.kind)+(answers[i]!==null?' <span class="studio-quiz-mark" aria-label="응답 완료">✓</span>':'')+'</button>').join('')+'</div><h3>'+esc(q.prompt)+'</h3><p class="cycle-sub">문항 '+(questionIndex+1)+'/3 · 답을 선택하고 근거를 확인한다.</p>'+
+   panel.innerHTML='<div class="v8-activity-kicker">03 / 이해 확인 · 연습용</div><div class="cycle-quiz-nav" role="group" aria-label="문항 선택">'+questions.map((x,i)=>'<button type="button" data-cycle-question="'+i+'" aria-pressed="'+(i===questionIndex)+'">'+(i+1)+' · '+esc(x.kind)+(answers[i]!==null?' <span class="studio-quiz-mark" aria-label="응답 완료">✓</span>':'')+'</button>').join('')+'</div><h3>'+esc(q.prompt)+'</h3><p class="cycle-sub">문항 '+(questionIndex+1)+'/'+questions.length+' · 답을 선택하고 근거를 확인한다.</p>'+
    '<div class="v8-answers">'+q.options.map((x,i)=>'<button type="button" class="v8-answer'+(a===i?' v8-answer-picked':'')+(a!==null&&i===q.correct?' v8-answer-correct':'')+'" data-answer="'+i+'" aria-pressed="'+(a===i)+'"><span>'+String.fromCharCode(65+i)+'</span><strong>'+esc(x)+'</strong><i>'+(a===i?(i===q.correct?'✓':'↺'):'↗')+'</i></button>').join('')+'</div>'+
    (a===null?'<div class="v8-answer-hint">답을 선택하기 전에는 해설이 표시되지 않는다.</div>':'<div class="v8-feedback" role="status"><b>'+(a===q.correct?'정확해요.':'다시 연결해볼까요?')+'</b><p>'+esc(q.why[a])+'</p>'+(a!==q.correct?'<p><strong>정답 근거:</strong> '+esc(q.why[q.correct])+'</p>':'')+'<details class="cycle-detail"><summary>다른 선택지의 근거</summary>'+q.why.map((why,i)=>'<p>'+String.fromCharCode(65+i)+'. '+esc(why)+'</p>').join('')+'</details></div>')+
    '<div class="cycle-quiz-controls"><button id="cycleRetry" type="button" class="cycle-secondary" '+(a===null?'disabled':'')+'>이 문항 다시 풀기</button><button id="cycleNextQuestion" type="button" class="cycle-secondary" '+(questionIndex===questions.length-1?'disabled':'')+'>다음 문항 →</button></div>'+
-   '<div class="cycle-completion"><div><b>학습 완료</b><small>풀이 '+answers.filter(x=>x!==null).length+'/3 · 정답 '+answers.filter((x,i)=>x===questions[i].correct).length+'/3 (연습)</small><p id="cycleCompletionStatus"></p></div><button id="cycleComplete" type="button" class="cycle-secondary" aria-pressed="false"></button></div>';
+   '<div class="cycle-completion"><div><b>학습 완료</b><small>풀이 '+answers.filter(x=>x!==null).length+'/'+questions.length+' · 정답 '+answers.filter((x,i)=>x===questions[i].correct).length+'/'+questions.length+' (연습)</small><p id="cycleCompletionStatus"></p></div><button id="cycleComplete" type="button" class="cycle-secondary" aria-pressed="false"></button></div>';
    for(const b of panel.querySelectorAll('[data-cycle-question]'))b.addEventListener('click',()=>{state.questionIndex=questionIndex=Number(b.dataset.cycleQuestion);check();panel.querySelector('[data-cycle-question="'+questionIndex+'"]').focus({preventScroll:true});});
    for(const b of panel.querySelectorAll('[data-answer]'))b.addEventListener('click',()=>{answers[questionIndex]=Number(b.dataset.answer);check();panel.querySelector('[data-answer="'+answers[questionIndex]+'"]').focus({preventScroll:true});});
    $('cycleRetry').addEventListener('click',()=>{answers[questionIndex]=null;check();panel.querySelector('[data-answer="0"]').focus({preventScroll:true});});
@@ -155,7 +200,21 @@ function create(panel,course,goLab){
    });
    completion();
  }
- return Object.freeze({render(phase,id){if(!bank[id])return;active=id;d=bank[id];if(phase==='discover')discover();else if(phase==='observe')observe();else check();},completion,get answer(){return m().answers[m().questionIndex]??undefined;}});
+ function renderPhase(phase,id){
+  if(!bank[id])return;
+  active=id;lastPhase=phase;d=id===A&&level==='advanced'?advancedCycleData:bank[id];
+  levelRow.hidden=id!==A;
+  for(const b of buttons.querySelectorAll('button')){
+   const chosen=b.dataset.r1Level===level;
+   b.setAttribute('aria-pressed',String(chosen));b.classList.toggle('r1-active',chosen);
+  }
+  hint.textContent=level==='advanced'
+   ?'둘 이상의 지표를 비교해 해석합니다. 기존 Guided 5단계·10문항 및 기본 답안과 별개입니다.'
+   :'기전과 단일 관찰부터 시작합니다. 기본 3문항과 심화 2문항의 답안은 독립적으로 유지됩니다.';
+  if(phase==='discover')discover();else if(phase==='observe')observe();else check();
+ }
+ return Object.freeze({render:renderPhase,completion,get answer(){return m().answers[m().questionIndex]??undefined;},get level(){return level;}});
+
 }
 root.CardiaCycleLesson=Object.freeze({unit,has:id=>Object.hasOwn(bank,id),create});
 })(window);

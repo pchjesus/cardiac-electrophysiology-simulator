@@ -1,0 +1,115 @@
+"""CARDIA R1.2: cycle two levels, state isolation and legacy regression."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+checks=0
+def ck(ok,msg):
+    global checks
+    assert ok,msg
+    checks+=1
+
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    errors=[]
+    page.on("pageerror",lambda err:errors.append(str(err)))
+    target="index.html" if os.environ.get("CARDIA_TEST_PRODUCTION")=="1" else "prototypes/cardia-v9/index.html"
+    page.goto((ROOT/target).as_uri())
+    page.wait_for_function("CardiaV9?.ready && CardiaV8?.ready")
+    def clock():
+        return page.evaluate("({a:heartState.physiologicalTime,b:heartState.visualizationTime,g:heartState.playbackGeneration,hr:heartRate,playing:heartState.playing})")
+    def route(name):
+        page.locator("#v113Tab"+name.capitalize()).evaluate("e=>e.click()")
+        page.wait_for_function("n=>CardiacMainTabs.active===n",arg=name)
+    def level(name):
+        page.locator("[data-r1-level='"+name+"']").click()
+        ck(page.locator("[data-r1-level='"+name+"']").get_attribute("aria-pressed")=="true","selected level "+name)
+    ck(page.locator("#v113TabClinical").is_disabled(),"clinical QA still locked")
+    ck(page.evaluate("CardiacGuidedContent.stages.length===5 && CardiacGuidedQuestions.levels.length===2 && Object.keys(CardiacGuidedQuestions.byStage).length===5"),"Guided original stages and ten items")
+    route("learning")
+    ck(page.locator("#r1CycleLevels").is_visible(),"representative levels visible")
+    ck(page.locator("[data-r1-level='basic']").get_attribute("aria-pressed")=="true","basic default")
+    ck(page.locator("#v8Activity .cycle-stage-row").count()==5,"basic five mechanical stages")
+    before=clock()
+    page.locator("#v8StepCheck").click()
+    ck(page.locator("[data-cycle-question]").count()==3,"original basic three")
+    page.locator("[data-answer='1']").click()
+    ck(page.locator(".v8-feedback").is_visible(),"basic answered")
+    ck(clock()==before,"basic answer does not seek")
+    level("advanced")
+    ck(clock()==before,"level switch keeps full clock")
+    ck(page.evaluate("CardiaV8.phase==='check' && CardiaV8.activeUnit==='unit-cardiac-cycle'"),"unit and activity retained")
+    ck(page.locator("[data-cycle-question]").count()==2,"advanced two distinct questions")
+    ck(page.locator(".v8-feedback").count()==0,"no basic answer leakage")
+    ck(page.locator(".cycle-sub").first.inner_text().find("/2")>=0,"advanced denominator")
+    page.locator("[data-answer='0']").click()
+    ck("다시 연결" in page.locator(".v8-feedback").inner_text(),"advanced wrong feedback")
+    page.locator("#cycleRetry").click()
+    ck(page.locator(".v8-feedback").count()==0,"advanced retry")
+    page.locator("[data-answer='1']").click()
+    page.locator("[data-cycle-question='1']").click()
+    page.locator("[data-answer='2']").click()
+    ck("2/2" in page.locator(".cycle-completion").inner_text(),"advanced score two")
+    ck(clock()==before,"advanced answers do not seek")
+    level("basic")
+    ck(page.locator("[data-cycle-question]").count()==3,"basic bank unchanged")
+    ck(page.locator(".v8-feedback").is_visible(),"basic saved answer restored")
+    ck(page.locator("[data-answer='1']").get_attribute("aria-pressed")=="true","basic answer independent")
+    level("advanced")
+    ck(page.locator("[data-cycle-question='1']").get_attribute("aria-pressed")=="true","advanced position restored")
+    ck(page.locator("[data-answer='2']").get_attribute("aria-pressed")=="true","advanced last answer restored")
+    ck(not page.evaluate("CardiacCourseV113.completedUnitIds.length"),"quiz does not mark completion")
+    page.locator("#v8StepObserve").click()
+    ck(page.locator("[data-cycle-stage]").count()==3,"advanced comparative three tasks")
+    page.locator("[data-predict='0']").click()
+    page.locator("[data-cycle-check='0']").check()
+    mark=clock()
+    level("basic")
+    ck(clock()==mark,"observe level toggle preserves clock")
+    ck(page.locator("[data-cycle-stage]").count()==5,"basic original five tasks")
+    ck(not page.locator("[data-cycle-check='0']").is_checked(),"advanced observation not copied to basic")
+    level("advanced")
+    ck(page.locator("[data-cycle-check='0']").is_checked(),"advanced observation restored")
+    ck(page.locator("[data-predict='0']").get_attribute("aria-pressed")=="true","advanced prediction restored")
+    for hr in [30,80,180]:
+        page.locator("#v113TabSimulator").evaluate("e=>e.click()")
+        page.wait_for_function("CardiacMainTabs.active==='simulator'")
+        page.locator("#heartRateSlider").evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",hr)
+        route("learning")
+        prev=clock()
+        page.locator("#cycleStage0").click()
+        page.wait_for_function("CardiacMainTabs.active==='simulator'")
+        cur=clock()
+        ck(cur["hr"]==hr and not cur["playing"] and cur["g"]==prev["g"]+1,"explicit native seek once at HR "+str(hr))
+        ck(page.evaluate("CardiaV9.selectedStage==='isovolumetric_contraction'"),"correct advanced stage "+str(hr))
+        ck(page.locator("#v7MechDiagram").is_visible(),"mechanical heart visible "+str(hr))
+        page.locator("#cycleReturn").click()
+        page.wait_for_function("CardiacMainTabs.active==='learning'")
+        ck(clock()==cur,"return preserves A/B "+str(hr))
+        ck(page.locator("#v8StepObserve").get_attribute("aria-selected")=="true","return keeps activity "+str(hr))
+        ck(page.evaluate("document.activeElement?.id==='cycleStage0'"),"return restores task focus "+str(hr))
+    current=clock()
+    page.locator("#v8LessonList [data-unit='unit-conduction']").click()
+    ck(page.locator("#r1CycleLevels").is_hidden(),"other five units remain legacy")
+    page.locator("#v8StepCheck").click()
+    ck(page.locator("[data-cycle-question]").count()==3,"other unit three original questions")
+    ck(clock()==current,"unit navigation no clock move")
+    page.locator("#v8LessonList [data-unit='unit-cardiac-cycle']").click()
+    ck(page.locator("#r1CycleLevels").is_visible(),"return cycle level control")
+    ck(page.locator("[data-r1-level='advanced']").get_attribute("aria-pressed")=="true","level remembered across units")
+    ck(page.locator("#v8StepDiscover").get_attribute("aria-selected")=="true","unit switch retains legacy discover behavior")
+    for width in [320,390,768,1024,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        for mode in ["basic","advanced"]:
+            level(mode)
+            for activity in ["Discover","Observe","Check"]:
+                page.locator("#v8Step"+activity).click()
+                ck(page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),"page width "+str(width)+mode+activity)
+                ck(page.locator("#v8Activity").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),"activity width "+str(width)+mode+activity)
+                ck(page.locator("#r1CycleLevels").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),"level switch width "+str(width)+mode+activity)
+    ck(page.locator("#v113TabClinical").is_disabled(),"clinical QA still gated")
+    ck(not errors,"no uncaught JS errors: "+str(errors))
+    browser.close()
+print("CARDIA R1 basic/advanced browser checks PASS:",checks)
