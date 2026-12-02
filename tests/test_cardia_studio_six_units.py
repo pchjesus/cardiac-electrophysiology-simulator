@@ -141,7 +141,7 @@ with sync_playwright() as p:
     ck(not page.evaluate("CardiaV8.wiggersEnabled"),"optional studio flag false")
     ck(page.locator('#v8Learning [data-unit="unit-wiggers"]:visible').count()==0,"no visible optional lesson")
     choose("unit-ecg-timing")
-    page.locator("#v8Source summary").click()
+    page.locator("#v8Source > summary").click()
     ck(page.locator("#v8NativeHost .v113-unit-picker").is_hidden(),"duplicate course picker hidden")
     before=clock()
     page.locator("#v8NativeHost .v113-course-actions .v113-primary").click()
@@ -153,7 +153,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.activeElement?.id==='studioNativeObserve'")
     ck(clock()==before,"source return preserves clock")
     ck(page.locator("#v8Source").evaluate("e=>e.open"),"source remains open on return")
-    page.locator("#v8Source summary").click()
+    page.locator("#v8Source > summary").click()
     # A real animated navigation uses the same context; ordinary route return
     # restores focus after the transition changes visibility.
     page.emulate_media(reduced_motion="no-preference")
