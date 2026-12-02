@@ -33,6 +33,18 @@ with sync_playwright() as p:
     def choose(uid):
         page.locator('#v8LessonList [data-unit="'+uid+'"]').click()
         page.wait_for_function("u=>CardiaV8.activeUnit===u && CardiacCourseV113.activeUnitId===u",arg=uid)
+    def visible_art(view):
+        selector={"electrical":"#v7ElecDiagram","mechanical":"#v7MechDiagram","wiggers":"#wiggersChart"}[view]
+        node=page.locator(selector)
+        ck(node.is_visible(),"actual drawing visible "+view)
+        ck(node.evaluate("""e=>{const r=e.getBoundingClientRect();return r.width>100&&r.height>50&&getComputedStyle(e).opacity!=='0'}"""),"nonempty drawing "+view)
+        if view!="wiggers":
+            ck(page.evaluate("CardiacMechanical.mode")==view,"native mechanics mode "+view)
+            other="#v7ElecDiagram" if view=="mechanical" else "#v7MechDiagram"
+            ck(page.locator(other).is_hidden(),"inactive drawing hidden "+view)
+            ck(page.locator("#mechanicalView").evaluate("e=>e.hidden")== (view=="electrical"),"native hidden flag "+view)
+        else:
+            ck(page.locator("#v7ElecDiagram").is_hidden() and page.locator("#v7MechDiagram").is_hidden(),"Wiggers replaces organ intentionally")
     def enable(on):
         page.locator("#v7HeaderSettings").click()
         page.locator("#ps6WiggersToggle").set_checked(on)
@@ -58,6 +70,9 @@ with sync_playwright() as p:
             page.wait_for_function("CardiacMainTabs.active==='simulator'")
             after=clock()
             ck(page.evaluate("CardiacDashboard.view")==view,"native view "+uid)
+            visible_art(view)
+            if view=="mechanical" and target is not None:
+                ck(page.evaluate("""()=>[...document.querySelectorAll('#v7MechDiagram [data-native-valve]')].every(e=>e.dataset.state===(CardiacMechanical.currentState.valves[e.dataset.nativeValve]?'open':'closed'))"""),"rendered valve state matches native stage")
             ck(after["hr"]==before["hr"] and not after["playing"],"HR preserved, paused "+uid)
             if target is None:
                 ck(after==before,"free task no seek "+uid)
@@ -92,6 +107,7 @@ with sync_playwright() as p:
         page.locator("#v8LaunchLab").click()
         page.wait_for_function("CardiacMainTabs.active==='simulator'")
         ck(clock()==before,"free observation no seek "+uid)
+        visible_art(view)
         route("learning")
         page.wait_for_function("document.activeElement?.id==='v8LaunchLab'")
         page.locator("#v8StepCheck").click()
@@ -165,6 +181,29 @@ with sync_playwright() as p:
     page.emulate_media(reduced_motion="reduce")
     route("simulator")
     ck(page.locator("#cycleLabReturn").is_hidden(),"no stale task on unrelated visit")
+    # Ready and paused programmatic paths as well as real view-button clicks.
+    page.locator("#resetBtn").click()
+    for width in [320,768,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        for v in ["mechanical","electrical","mechanical","electrical"]:
+            before=clock()
+            page.evaluate("v=>CardiacDashboard.setView(v)",v)
+            page.wait_for_function("v=>CardiacMechanical.mode===v",arg=v)
+            visible_art(v)
+            ck(clock()==before,"programmatic view never seeks "+v)
+        for v,button in [("mechanical","mechanicalModeBtn"),("electrical","electricalModeBtn")]:
+            page.locator("#"+button).click()
+            visible_art(v)
+    route("learning")
+    choose("unit-ecg-timing")
+    page.locator("#v8StepDiscover").click()
+    for width in [1024,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        ck(page.locator(".v8-course-layout").evaluate("""e=>{const p=e.querySelector('.v8-path').getBoundingClientRect(),m=e.querySelector('.v8-main').getBoundingClientRect();return p.width>=215&&p.width<=265&&m.width>p.width*1.6}"""),"right lesson prioritized "+str(width))
+        ck(page.locator(".cycle-lead").evaluate("e=>getComputedStyle(e).maxWidth==='none' && e.getBoundingClientRect().width>=e.parentElement.clientWidth-60"),"full-width lead "+str(width))
+        ck(page.locator(".cycle-lead").evaluate("e=>getComputedStyle(e).wordBreak==='keep-all'"),"Korean word wrapping")
+    ck(page.locator(".studio-goal-item").count()==3,"three independently wrapped learning goals")
+    ck(page.locator(".v8-main").evaluate("e=>e.scrollWidth<=e.clientWidth+2"),"no clipped reading panel")
     ck(page.locator("#heartSVG").count()==1 and page.locator("#ecgCanvas").count()==1,"single native nodes")
     ck(not errors,"JS errors "+str(errors))
     browser.close()
