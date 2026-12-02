@@ -92,6 +92,11 @@ for(const [key,id] of [['electrical','electricalModeBtn'],['mechanical','mechani
 let previousView='';
 function syncView(){
  const view=dashboard.view||'electrical';
+ // Dashboard.setView is also used programmatically by learning and settings.
+ // Unlike a manual mode-button click, it does not update CardiacMechanical.
+ // Keep the original mode/hidden flags and actual organ rendering consistent.
+ const mechanics=root.CardiacMechanical;
+ if(view!=='wiggers'&&mechanics?.mode!==view)mechanics?.selectMode(view);
  if(view===previousView)return;
  previousView=view;simRoot.dataset.view=view;
  $('v7Path').hidden=view!=='electrical';

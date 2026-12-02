@@ -1,3 +1,9 @@
+## CARDIA L1–L5 — six-unit learning studio (2026-12-02)
+
+- Extended all six units, 18 formative questions, independent in-memory learning state, existing native completion and original Guided questions. Explicit native observation and return, optional Wiggers, measurement shortcut.
+- L5: Korean word wrapping and full-width prose, narrower desktop path, native mechanical-mode synchronization for programmatic view changes. Source-based AI content audit, no independent clinical approval.
+- See [L5 integration review](docs/CARDIA_L5_INTEGRATION_REVIEW.md) and exact-head PR #46 checks.
+
 ## CARDIA v9 — UI integration and stabilization (2026-12-01)
 
 - PR #44 merged at 3692b992; Pages deployment and main CI confirmed successful. Preserved 17 native modules and original course/clinical gate; modular UI default; previous shell retained.

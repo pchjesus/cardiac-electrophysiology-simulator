@@ -166,3 +166,156 @@ html[data-v8-direction='reverse']::view-transition-new(v7-page){animation-name:v
   #v8Learning .v8-path-item{flex:0 0 min(72vw,232px);min-width:0;scroll-snap-align:start;min-height:68px!important;margin:0!important;padding:9px 10px!important}
   #v8Learning .v8-path-text small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;white-space:normal;overflow:hidden}
 }
+
+/* L1/L2 unit 01: scoped typography and compact, readable learning blocks. */
+#v8Learning .cycle-lead{font-size:15px!important;line-height:1.75;color:#455f6e!important;margin:0 0 18px}
+#v8Learning .cycle-sub{font-size:13px!important;line-height:1.65;color:#536d7b!important;margin:5px 0 12px}
+#v8Learning .cycle-objectives{padding:15px 18px;border:1px solid #dce6ec;border-radius:10px;background:#f7fafc;color:#304858;font-size:14px;line-height:1.7}
+#v8Learning .cycle-objectives ol{margin:7px 0 0;padding-left:19px}
+#v8Learning .cycle-chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:18px 0 23px}
+#v8Learning .cycle-chain span{padding:10px 5px;background:#eef3f7;border:1px solid #dce5ec;border-radius:8px;text-align:center;font-size:13px;font-weight:750;line-height:1.5;position:relative}
+#v8Learning .cycle-chain span:not(:last-child):after{content:'›';position:absolute;right:-7px;top:50%;transform:translateY(-50%);z-index:1;color:#456987}
+#v8Learning .cycle-table{border:1px solid #dce5eb;border-radius:11px;overflow:hidden;margin:12px 0 18px}
+#v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1.2fr) minmax(0,.65fr);gap:8px 12px;padding:11px 13px;align-items:start}
+#v8Learning .cycle-table-head{background:#eaf1f6;font-size:12px;font-weight:750;color:#405b70}
+#v8Learning .cycle-stage-row{border-top:1px solid #e3e9ed;font-size:13px;line-height:1.55;color:#345061}
+#v8Learning .cycle-stage-row small{display:block;font-size:12px;color:#57717e;margin-top:4px}
+#v8Learning .cycle-mechanism{grid-column:1/-1;font-size:14px;line-height:1.65;color:#455f6e}
+#v8Learning .cycle-nursing,#v8Learning .cycle-prediction,#v8Learning .cycle-checklist{padding:15px 17px;border:1px solid #dce6eb;border-radius:11px;margin:14px 0;background:#f7fafb}
+#v8Learning .cycle-nursing p,#v8Learning .cycle-prediction p{font-size:14px;line-height:1.7;margin-top:6px;color:#425e6c}
+#v8Learning .cycle-detail{font-size:13px;line-height:1.65;color:#486272;margin-top:12px}
+#v8Learning .cycle-detail summary{cursor:pointer;font-weight:750}
+#v8Learning .cycle-detail p{margin:7px 0}
+#v8Learning .cycle-detail a{color:#245d96;text-decoration:underline}
+#v8Learning .cycle-task-grid{display:grid;gap:7px;margin:12px 0}
+#v8Learning .cycle-task{display:flex!important;align-items:center;justify-content:space-between;gap:10px;text-align:left!important;width:100%;margin:0!important;min-height:54px;padding:11px 13px!important;border:1px solid #dce5eb!important;border-radius:9px!important;color:#304d65!important;background:#fff!important;box-shadow:none!important;white-space:normal}
+#v8Learning .cycle-task small{display:block;line-height:1.6;font-size:13px;color:#536e7c;margin-top:4px;font-weight:400}
+#v8Learning .cycle-task:hover{background:#edf3f9!important}
+#v8Learning .cycle-choice,#v8Learning .cycle-quiz-nav,#v8Learning .cycle-quiz-controls{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 15px}
+#v8Learning .cycle-choice button,#v8Learning .cycle-quiz-nav button,#v8Learning .cycle-secondary,#v8Learning .cycle-link,#v7App #cycleReturn{margin:0!important;min-height:38px;padding:8px 12px!important;border:1px solid #cad9e3!important;border-radius:8px!important;background:#fff!important;color:#365875!important;font-size:13px!important;font-weight:700;box-shadow:none!important;white-space:normal}
+#v8Learning .cycle-choice button[aria-pressed=true],#v8Learning .cycle-quiz-nav button[aria-pressed=true],#v8Learning #cycleComplete[aria-pressed=true]{background:#e4eef8!important;border-color:#7998b6!important;color:#244b76!important}
+#v8Learning .cycle-checklist h4,#v8Learning .cycle-completion b{margin:0;color:#304858}
+#v8Learning .cycle-checklist h4 small{font-size:13px;font-weight:500;margin-left:8px}
+#v8Learning .cycle-checklist label{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.65;margin:9px 0;cursor:pointer;color:#344f5e}
+#v8Learning .cycle-checklist input{width:18px;height:18px;flex:none;margin:3px 0 0;accent-color:#346395}
+#v8Learning .cycle-completion{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #e0e7eb;padding-top:16px;margin-top:20px}
+#v8Learning .cycle-completion small,#v8Learning .cycle-completion p{display:block;font-size:12px;color:#536d7b;line-height:1.6;margin-top:5px}
+#v7App .cycle-lab-return[hidden]{display:none!important}
+#v7App .cycle-lab-return{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px;padding:12px 16px;border:1px solid #dce5eb;border-radius:11px;background:#fff;color:#304858}
+#v7App .cycle-lab-return small{display:block;font-size:11px;color:#537086;margin-bottom:3px}
+#v7App .cycle-lab-return strong{font-size:14px}
+@media(max-width:650px){#v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.65fr);padding:9px 8px;gap:7px;font-size:12px}#v8Learning .cycle-chain{grid-template-columns:repeat(2,minmax(0,1fr))}#v8Learning .cycle-chain span:nth-child(2):after{display:none}#v8Learning .cycle-task small{font-size:12px}#v7App .cycle-lab-return{padding:10px 12px}}
+
+#v8Learning .cycle-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#v8Learning .cycle-model-note{font-size:13px;line-height:1.65;color:#4c6370;margin:12px 0}
+
+/* L3/L4: compact typography, align symbols as units and wrap Korean at word boundaries. */
+#v8Learning{padding-top:28px}
+#v8Learning .v8-learn-hero{margin-bottom:20px;gap:20px;align-items:center}
+#v8Learning .v8-learn-hero h1{font-size:clamp(25px,2.65vw,37px);line-height:1.25;margin:7px 0}
+#v8Learning .v8-progress-panel{padding:14px 18px;border-radius:13px}
+#v8Learning .v8-progress-panel>strong{font-size:30px;margin:2px 0 5px}
+#v8Learning .v8-progress-panel p{margin-top:6px}
+#v8Learning .v8-activity{padding:22px 25px 18px;min-height:0}
+#v8Learning .v8-activity-kicker{margin-bottom:9px}
+#v8Learning .v8-lesson-top{padding:18px 25px 6px}
+#v8Learning #v8Question{padding-top:5px}
+#v8Learning .v8-intro{padding-bottom:16px}
+#v8Learning .v8-activity :is(p,b,strong,small,span,h3,h4,button,label),#v8Learning :is(#v8Question,.v8-intro,.v8-path-text){word-break:keep-all;overflow-wrap:break-word}
+#v8Learning .v8-activity h3{font-size:clamp(18px,1.9vw,23px);margin-bottom:8px}
+#v8Learning .cycle-lead{margin-bottom:10px!important;font-size:14px!important}
+#v8Learning .studio-goals{display:flex;gap:10px;align-items:baseline;border-left:3px solid #b9cbd9;padding:6px 10px;color:#435e70;font-size:13px;line-height:1.65}
+#v8Learning .studio-goals b{flex:none;white-space:nowrap}
+#v8Learning .cycle-chain{margin:11px 0 15px;gap:7px}
+#v8Learning .cycle-chain span{padding:8px 5px;display:flex;align-items:center;justify-content:center;min-height:36px}
+#v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1.05fr) minmax(0,1.4fr) minmax(0,.7fr);gap:3px 9px;padding:7px 10px;align-items:center}
+#v8Learning .cycle-stage-row small{margin-top:2px;font-size:12px}
+#v8Learning .cycle-number{display:inline-block;color:#637e92;font-variant-numeric:tabular-nums;white-space:nowrap}
+#v8Learning .cycle-mechanism{font-size:13px;line-height:1.5}
+#v8Learning .cycle-table{margin:10px 0 12px}
+#v8Learning .studio-concepts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 12px}
+#v8Learning .studio-concept{padding:11px;border:1px solid #dce5eb;border-radius:9px;color:#345061;min-width:0}
+#v8Learning .studio-concept p{font-size:14px;line-height:1.65;margin:5px 0 0}
+#v8Learning .cycle-nursing,#v8Learning .cycle-prediction,#v8Learning .cycle-checklist{padding:11px 13px;margin:10px 0}
+#v8Learning .cycle-nursing p,#v8Learning .cycle-prediction p{margin-top:4px;font-size:14px}
+#v8Learning .cycle-task-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:8px 0}
+#v8Learning .cycle-task{padding:9px 10px!important;min-width:0}
+#v8Learning .cycle-task>span:first-child{min-width:0}
+#v8Learning .cycle-task>span:last-child{flex:none;white-space:nowrap}
+#v8Learning .studio-observe-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+#v8Learning .studio-observe-head h4{margin:0}
+#v8Learning .cycle-choice,#v8Learning .cycle-quiz-nav,#v8Learning .cycle-quiz-controls{gap:6px;margin:8px 0}
+#v8Learning .cycle-quiz-nav button{flex:1 1 100px;white-space:normal;line-height:1.35}
+#v8Learning .v8-answer{padding:9px 12px!important;gap:9px;grid-template-columns:26px minmax(0,1fr) 18px}
+#v8Learning .v8-answer strong{font-size:14px;line-height:1.55}
+#v8Learning .v8-answers{gap:6px;margin:10px 0}
+#v8Learning .cycle-checklist label{margin:6px 0}
+#v8Learning .cycle-completion{margin-top:12px;padding-top:10px}
+#v8Learning .cycle-detail{margin-top:8px}
+#v8Learning .v8-lesson-bottom{padding-bottom:16px}
+#v8Learning .v8-source>summary{min-height:60px}
+#v7App .cycle-lab-return>div{flex:1;min-width:0}
+#v7App .cycle-lab-return strong{word-break:keep-all;overflow-wrap:break-word;line-height:1.5}
+#v7App #cycleReturn{flex:none;white-space:nowrap}
+@media(max-width:650px){#v8Learning{padding-top:16px}#v8Learning .v8-learn-hero{gap:10px;margin-bottom:12px}#v8Learning .v8-learn-hero h1{font-size:25px}#v8Learning .v8-activity{padding:17px 14px}#v8Learning .v8-lesson-top{padding:16px 15px 5px}#v8Learning .cycle-task-grid,#v8Learning .studio-concepts{grid-template-columns:1fr}#v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.75fr);gap:4px;padding:8px 7px}#v8Learning .cycle-stage-row{font-size:12px}#v8Learning .cycle-stage-row b{display:block}#v8Learning .cycle-stage-row small{font-size:11px}#v8Learning .cycle-number{margin-right:2px}#v8Learning .cycle-mechanism{font-size:13px}#v8Learning .studio-goals{display:block}#v8Learning .studio-goals b{display:block}#v7App .cycle-lab-return{align-items:flex-start}#v7App .cycle-lab-return>div{flex-basis:100%}}
+@media(max-width:360px){#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v8Learning .cycle-stage-row>div:first-child{grid-column:1/-1}#v8Learning .cycle-table-head{display:none}#v8Learning .cycle-stage-row .cycle-sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;margin:0;display:block;font-size:11px;color:#627b89}}
+
+#v7App #cycleLabDescription{font-size:12px;line-height:1.5;margin:3px 0 0;color:#536d7b;word-break:keep-all;overflow-wrap:break-word}
+#v8Learning .cycle-quiz-nav button{display:flex;align-items:center;justify-content:center;gap:4px}
+#v8Learning .studio-quiz-mark{flex:none;white-space:nowrap}
+#v8Learning .cycle-task b{line-height:1.45}
+#v8Learning .cycle-stage-row b{line-height:1.4}
+@media(max-width:650px){#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#v8Learning .cycle-stage-row>div:first-child{grid-column:1/-1;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}#v8Learning .cycle-table-head{display:none}#v8Learning .cycle-stage-row .cycle-sr{position:static;width:auto;height:auto;clip:auto;white-space:normal;margin:0;display:block;font-size:11px;color:#627b89}}
+
+/* The source remains available, but its duplicate unit navigation is not a second route. */
+#v8NativeHost .v113-unit-picker,#v8NativeHost .v113-course-actions button:nth-child(3){display:none!important}
+#v7App .studio-lab-actions{display:flex;flex:0 0 auto;align-items:center;gap:6px;flex-wrap:wrap}
+#v7App .cycle-lab-return>.studio-lab-actions{flex:0 0 auto}
+#v7App #cycleJumpMetrics[hidden],#v7App #cycleReturnFromMetrics[hidden]{display:none!important}
+#v7App #cycleJumpMetrics,#v7App #cycleReturnFromMetrics{margin:0!important;min-height:38px;padding:8px 12px!important;border:1px solid #cad9e3!important;border-radius:8px!important;background:#fff!important;color:#365875!important;font-size:13px!important;font-weight:700;box-shadow:none!important;white-space:nowrap}
+#v7App #cycleReturnFromMetrics{margin-top:8px!important}
+@media(max-width:650px){#v7App .cycle-lab-return>.studio-lab-actions{flex-basis:100%;justify-content:flex-end}}
+
+/* L5: natural Korean typography; reduce path width without shrinking labels. */
+#v8Learning .v8-main :is(p,h2,h3,h4,summary,label,button,strong,small,b),
+#v8Learning .v8-path :is(p,h2,small,strong){word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+#v8Learning #v8Question,#v8Learning .v8-activity h3{text-wrap:balance}
+#v8Learning .v8-intro,#v8Learning .v8-activity>p,#v8Learning .cycle-lead{max-width:none!important;width:auto}
+#v8Learning .v8-main :is(p,.cycle-task small,.v8-answer strong,.studio-concept p,.cycle-mechanism,.cycle-model-note){text-wrap:pretty;hyphens:none}
+#v8Learning .v8-intro{color:#536d7b;font-size:14px}
+#v8Learning .v8-main .cycle-lead{font-size:15px!important;line-height:1.65}
+#v8Learning .v8-main .cycle-lead,#v8Learning .v8-main .cycle-sub{margin-right:0}
+#v8Learning .v8-path-text small{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;font-size:11px;color:#5c7482;line-height:1.5}
+#v8Learning .v8-path header{padding:18px 16px 15px}
+#v8Learning .v8-path h2{font-size:18px;margin:8px 0 5px}
+#v8Learning .v8-lesson-list{padding:8px}
+#v8Learning .v8-path-item{grid-template-columns:30px minmax(0,1fr) 15px;gap:8px;min-height:68px;padding:9px 8px}
+#v8Learning .v8-path-text{gap:4px}
+#v8Learning .v8-path-num{width:30px;height:30px}
+#v8Learning .v8-path-foot{padding:12px 16px}
+#v8Learning .studio-goal-list{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:2px;min-width:0}
+#v8Learning .studio-goal-item{display:inline-flex;align-items:baseline;gap:5px;min-width:0;max-width:100%}
+#v8Learning .studio-goal-item::before{content:'·';flex:none;color:#50738d;font-weight:800}
+#v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,.65fr)}
+#v8Learning .v8-source>summary>span:last-child{flex:none}
+#v8Learning .v8-lesson-tools button,#v8Learning .v8-stepper button,#v8Learning .v8-lesson-bottom button{white-space:nowrap}
+#v7App #cycleLabDescription{word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty}
+@media(min-width:951px){
+ #v8Learning .v8-course-layout{grid-template-columns:clamp(220px,20vw,264px) minmax(0,1fr);gap:18px}
+}
+@media(min-width:951px) and (max-width:1230px){
+ #v8Learning .v8-course-layout{grid-template-columns:220px minmax(0,1fr);gap:14px}
+ #v8Learning{padding-left:22px;padding-right:22px}
+}
+@media(max-width:950px){
+ #v8Learning .v8-course-layout{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+ #v8Learning .v8-path header{padding:13px 14px 9px}
+ #v8Learning .v8-path h2{font-size:17px}
+ #v8Learning .v8-lesson-list{padding:8px 10px 11px}
+ #v8Learning .v8-path-item{flex-basis:min(66vw,216px)}
+ #v8Learning .v8-intro{font-size:13px}
+ #v8Learning .cycle-table-head,#v8Learning .cycle-stage-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+ #v8Learning .studio-goal-list{margin-top:3px}
+}

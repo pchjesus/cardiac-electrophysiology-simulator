@@ -11,6 +11,7 @@ work = root / "prototypes" / "cardia-v8"
 base = (work / "base-v7.html").read_text(encoding="utf-8")
 css = (work / "cardia-v8.css").read_text(encoding="utf-8")
 js = (work / "cardia-v8.js").read_text(encoding="utf-8")
+cycle = (work / "cardia-cycle-lesson.js").read_text(encoding="utf-8")
 if base.count("</head>") != 1 or base.count("</body>") != 1:
     raise RuntimeError("Unexpected baseline document structure")
 if "CardiaV7" not in base or "CardiacCourseV113" not in base:
@@ -20,7 +21,7 @@ if "<style data-cardia-v8" in base or "<script data-cardia-v8" in base:
 html = base.replace(
     "</head>", '<style data-cardia-v8="true">' + css + "</style>\n</head>"
 ).replace(
-    "</body>", '<script data-cardia-v8="true">' + js.replace("</script", "<\\/script") + "</script>\n</body>"
+    "</body>", '<script data-cardia-cycle="true">' + cycle.replace("</script", "<\\/script") + '</script>\n<script data-cardia-v8="true">' + js.replace("</script", "<\\/script") + "</script>\n</body>"
 )
 out = work / "index.html"
 out.write_text(html, encoding="utf-8")

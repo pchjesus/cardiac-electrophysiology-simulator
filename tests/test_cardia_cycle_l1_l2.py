@@ -1,0 +1,116 @@
+"""L1/L2 cardiac-cycle learning candidate: actual browser, both entrypoints."""
+from pathlib import Path
+import os
+from playwright.sync_api import sync_playwright
+
+ROOT=Path(__file__).resolve().parents[1]
+CHECKS=0
+def ck(condition,label):
+    global CHECKS
+    assert condition,label
+    CHECKS+=1
+
+with sync_playwright() as p:
+    browser=p.chromium.launch()
+    page=browser.new_page(viewport={"width":1440,"height":900},reduced_motion="reduce")
+    errors=[]
+    page.on("pageerror",lambda err:errors.append(str(err)))
+    production=os.environ.get("CARDIA_TEST_PRODUCTION")=="1"
+    page.goto((ROOT/("index.html" if production else "prototypes/cardia-v9/index.html")).as_uri())
+    page.wait_for_function("CardiaV9?.ready && CardiaV8?.ready")
+    def clock():
+        return page.evaluate("({a:heartState.physiologicalTime,b:heartState.visualizationTime,g:heartState.playbackGeneration,hr:heartRate,playing:heartState.playing})")
+    def route(name):
+        page.locator("#v113Tab"+name.capitalize()).evaluate("el=>el.click()")
+        page.wait_for_function("name=>CardiacMainTabs.active===name",arg=name)
+    before=clock()
+    route("learning")
+    ck(clock()==before,"opening learning preserves Ready A/B")
+    ck(page.locator(".cycle-stage-row").count()==5,"five stages")
+    ck(page.locator(".cycle-model-note").is_visible(),"model limitations visible")
+    ck(page.locator("#v8StepDiscover").inner_text().find("핵심 기전")>=0,"core tab")
+    ck(page.evaluate("CardiacGuidedQuestions.levels.length===2 && Object.keys(CardiacGuidedQuestions.byStage).length===5"),"original ten questions retained")
+    ck(page.locator("#v8NativeHost").count()==1,"single native course host")
+    page.locator("#v8StepObserve").click()
+    ck(clock()==before,"switching activity never seeks")
+    ck(page.locator("[data-cycle-stage]").count()==5,"five direct stage tasks")
+    page.locator("[data-predict='0']").click()
+    ck(page.locator("#cyclePredictionFeedback").is_hidden(),"prediction does not disclose answer")
+    page.locator("[data-cycle-check='0']").check()
+    ck(page.locator("#cycleTaskCount").inner_text()=="1/3","self-reported task progress")
+    stages=["atrial_systole","isovolumetric_contraction","ejection","isovolumetric_relaxation","filling"]
+    for hr in [30,80,180]:
+        route("simulator")
+        page.locator("#heartRateSlider").evaluate("(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}))}",hr)
+        route("learning")
+        for i,sid in enumerate(stages):
+            b=clock()
+            page.locator("#cycleStage"+str(i)).click()
+            page.wait_for_function("CardiacMainTabs.active==='simulator'")
+            after=clock()
+            ck(after["hr"]==hr and not after["playing"],"explicit seek preserves HR, pauses")
+            ck(after["g"]==b["g"]+1,"one native timeline seek")
+            ck(page.evaluate("CardiaV9.selectedStage")==sid,"correct stage id")
+            ck(page.evaluate("CardiacDashboard.view")== "mechanical","mechanical view")
+            ck(page.evaluate("""()=>{const o=CardiacGuidedContent.getObservation(CardiaV9.selectedStage,getActiveTiming(),CardiacMechanical,CardiacWiggersProfile);return Math.abs(getPhysiologicalCyclePhase()-o.midpointMs)<o.rrMs*.001}"""),"native midpoint")
+            ck(page.locator("#cycleLabReturn").is_visible(),"task return bar")
+            page.locator("#cycleReturn").click()
+            page.wait_for_function("CardiacMainTabs.active==='learning'")
+            ck(clock()==after,"return never seeks or resumes")
+            ck(page.evaluate("CardiaV8.activeUnit==='unit-cardiac-cycle' && CardiaV8.phase==='observe'"),"same unit and activity")
+            ck(page.locator("#cycleStage"+str(i)).evaluate("e=>document.activeElement===e"),"return restores originating focus")
+            ck(page.locator("[data-cycle-check='0']").is_checked(),"task state retained")
+    ck(page.locator("[data-predict='0']").get_attribute("aria-pressed")=="true","prediction retained")
+    page.locator("#cycleReveal").click()
+    ck(page.locator("#cyclePredictionFeedback").is_visible(),"explicit explanation reveal")
+    before=clock()
+    page.locator("#v8LaunchLab").click()
+    page.wait_for_function("CardiacMainTabs.active==='simulator'")
+    ck(clock()==before,"free observation never seeks")
+    route("learning")
+    ck(page.locator("#cycleLabReturn").is_hidden(),"regular nav clears task context")
+    route("simulator")
+    ck(page.locator("#cycleLabReturn").is_hidden(),"unrelated lab visit has no stale return")
+    route("learning")
+    page.locator("#v8StepCheck").click()
+    before=clock()
+    ck(page.locator("[data-cycle-question]").count()==3,"three questions")
+    ck(page.locator(".v8-feedback").count()==0,"no initial answer leak")
+    page.locator("[data-answer='0']").click()
+    ck("무관" not in page.locator(".v8-feedback p").first.inner_text(),"feedback explanation")
+    ck(page.locator("[data-answer='0']").evaluate("e=>document.activeElement===e"),"answer focus")
+    page.locator("[data-answer='1']").click()
+    page.locator("#cycleNextQuestion").click()
+    ck(page.locator(".v8-feedback").count()==0,"second question initially unanswered")
+    page.locator("[data-answer='2']").click()
+    ck("압력이 감소" in page.locator(".v8-feedback").inner_text(),"option-specific rationale")
+    page.locator("#cycleRetry").click()
+    ck(page.locator(".v8-feedback").count()==0,"retry clears only current question")
+    page.locator("[data-answer='1']").click()
+    page.locator("#cycleNextQuestion").click()
+    page.locator("[data-answer='2']").click()
+    ck(page.evaluate("!CardiacCourseV113.completedUnitIds.length"),"practice not completion")
+    ck(clock()==before,"practice never seeks")
+    page.locator("#cycleComplete").click()
+    ck(page.evaluate("CardiacCourseV113.completedUnitIds.includes('unit-cardiac-cycle')"),"native completion")
+    ck(page.locator("#cycleComplete").get_attribute("aria-pressed")=="true","completion reflected")
+    page.locator("#cycleComplete").click()
+    ck(page.evaluate("!CardiacCourseV113.completedUnitIds.length"),"native completion cancel")
+    ck(clock()==before,"completion never seeks")
+    page.locator("#v8LessonList [data-unit='unit-conduction']").click()
+    ck(page.locator(".cycle-stage-row").count()==0,"cycle-only rows do not leak to another unit")
+    page.locator("#v8LessonList [data-unit='unit-cardiac-cycle']").click()
+    page.locator("#v8StepCheck").click()
+    ck(page.evaluate("CardiaV8.practiceAnswer===2"),"question state after unit roundtrip")
+    page.locator("[data-cycle-question='0']").click()
+    ck(page.evaluate("CardiaV8.practiceAnswer===1"),"prior answer preserved")
+    for width in [320,390,768,1440,1920]:
+        page.set_viewport_size({"width":width,"height":900})
+        for phase in ["Discover","Observe","Check"]:
+            page.locator("#v8Step"+phase).click()
+            ck(page.evaluate("document.documentElement.scrollWidth<=innerWidth+2"),f"{phase} no overflow {width}")
+    ck(page.locator("#v113TabClinical").is_disabled(),"clinical gate retained")
+    ck(page.locator("#heartSVG").count()==1 and page.locator("#ecgCanvas").count()==1,"single native canvas and heart")
+    ck(not errors,"uncaught JS errors: "+str(errors))
+    browser.close()
+print("CARDIA L1/L2 checks PASS:",CHECKS)
