@@ -22,7 +22,7 @@ const questions=[
 ];
 const tasks=['심박수를 동일하게 유지하고 5개 대표 단계를 순서대로 관찰했다.','등용적 수축과 박출에서 대동맥판 상태 및 용적 변화의 차이를 설명할 수 있다.','두 등용적 단계의 압력 변화 방향을 구분하고, 충만의 재개를 설명할 수 있다.'];
 function create(panel,course,goLab){
- let selected=0,questionIndex=0,prediction=null,revealed=false;
+ let questionIndex=0,prediction=null,revealed=false;
  const answers=Array(questions.length).fill(null),checked=tasks.map(()=>false);
  const route=root.CardiacMainTabs;
  const bar=document.createElement('section');bar.id='cycleLabReturn';bar.hidden=true;
@@ -68,16 +68,16 @@ function create(panel,course,goLab){
    '<div class="cycle-objectives"><strong>학습 목표</strong><ol><li>전기적 활성화와 기계적 반응의 순서를 설명한다.</li><li>각 단계의 판막 상태, 압력 변화와 용적 변화를 비교한다.</li><li>ECG 소견과 실제 환자의 맥박·관류를 구분한다.</li></ol></div>'+
    '<div class="cycle-chain" aria-label="전기-기계적 인과관계"><span>전기적 흥분</span><span>수축·이완</span><span>압력 차 변화</span><span>판막·혈류</span></div>'+
    '<h4>심장주기의 5개 대표 단계</h4><p class="cycle-sub">실제 심장주기는 연속적이다. 이 학습에서는 좌심계 판막을 중심으로 비교한다.</p>'+
-   '<div class="cycle-table" role="table" aria-label="심장주기 비교"><div role="row" class="cycle-table-head"><span role="columnheader">단계 / ECG 관계</span><span role="columnheader">좌심계 판막</span><span role="columnheader">용적</span></div>'+
-   stages.map((s,i)=>'<div role="row" class="cycle-stage-row"><div role="cell"><b>'+String(i+1).padStart(2,'0')+' · '+esc(s.name)+'</b><small>'+esc(s.ecg)+'</small></div><div role="cell">'+esc(s.valves)+'</div><div role="cell">'+esc(s.volume)+'</div><p role="cell" class="cycle-mechanism">'+esc(s.mechanism)+'</p></div>').join('')+'</div>'+
+   '<div class="cycle-table" role="list" aria-label="심장주기 비교"><div class="cycle-table-head" aria-hidden="true"><span>단계 / ECG 관계</span><span>좌심계 판막</span><span>용적</span></div>'+
+   stages.map((s,i)=>'<div role="listitem" class="cycle-stage-row"><div><b>'+String(i+1).padStart(2,'0')+' · '+esc(s.name)+'</b><small>'+esc(s.ecg)+'</small></div><div><span class="cycle-sr">판막: </span>'+esc(s.valves)+'</div><div><span class="cycle-sr">용적: </span>'+esc(s.volume)+'</div><p class="cycle-mechanism">'+esc(s.mechanism)+'</p></div>').join('')+'</div>'+
    '<div class="cycle-nursing"><b>간호학적 연결</b><p>S1은 방실판막 폐쇄와, S2는 반월판막 폐쇄와 관련된다. ECG 파형이 정상적으로 보이더라도 실제 박출과 관류는 맥박·혈압·의식 및 말초관류로 별도 사정한다.</p></div>'+
-   '<details class="cycle-detail"><summary>모형의 범위와 참고문헌</summary><p>이 모형의 압력과 용적은 상대 지표로 mmHg, mL, EF 또는 실제 박출량이 아니다. S1/S2는 좌심계 대표 사건이며 청진 음원이 아니다. RR 초반 filling은 용적 0.88로 평탄하고 후반 filling에서 증가하는 단순화가 적용된다.</p><p>OpenStax (2022), Anatomy and Physiology 2e: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity" target="_blank" rel="noopener">§19.2</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle" target="_blank" rel="noopener">§19.3</a>. OpenStax, Clinical Nursing Skills: <a href="https://openstax.org/books/clinical-nursing-skills/pages/24-3-nursing-assessment" target="_blank" rel="noopener">§24.3</a>.</p></details>';
+   '<p class="cycle-model-note">모형의 압력·용적은 상대 지표이며 실제 mmHg·mL·EF가 아니다. 후반 충만에서 용적이 증가하고 RR 초반 충만은 평탄하게 표시된다.</p><details class="cycle-detail"><summary>모형의 범위와 참고문헌</summary><p>이 모형의 압력과 용적은 상대 지표로 mmHg, mL, EF 또는 실제 박출량이 아니다. S1/S2는 좌심계 대표 사건이며 청진 음원이 아니다. RR 초반 filling은 용적 0.88로 평탄하고 후반 filling에서 증가하는 단순화가 적용된다.</p><p>OpenStax (2022), Anatomy and Physiology 2e: <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity" target="_blank" rel="noopener">§19.2</a> · <a href="https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle" target="_blank" rel="noopener">§19.3</a>. OpenStax, Clinical Nursing Skills: <a href="https://openstax.org/books/clinical-nursing-skills/pages/24-3-nursing-assessment" target="_blank" rel="noopener">§24.3</a>.</p></details>';
  }
  function observe(){
    const direct=!!root.CardiaV9?.ready;
    panel.innerHTML='<div class="v8-activity-kicker">02 / 직접 관찰</div><h3>등용적 수축과 박출을 비교한다</h3><p class="cycle-lead">같은 심박수(예: 80 bpm)에서 관찰해야 단계 차이를 비교하기 쉽다. 현재 HR은 자동 변경하지 않는다.</p>'+
    '<div class="cycle-prediction"><b>관찰 전 예측</b><p>등용적 수축에서 좌심실 압력이 증가할 때 용적은 어떻게 변할까?</p><div class="cycle-choice">'+['증가','일정','감소'].map((x,i)=>'<button type="button" data-predict="'+i+'" aria-pressed="'+(prediction===i)+'">'+x+'</button>').join('')+'</div><button type="button" id="cycleReveal" class="cycle-link" '+(prediction===null?'disabled':'')+'>관찰 후 해설 '+(revealed?'닫기':'확인')+'</button><p id="cyclePredictionFeedback" '+(!revealed?'hidden':'')+'>두 판막이 닫혀 혈액 유입·박출이 없으므로 용적은 일정하다.</p></div>'+
-   '<h4>대표 시점 관찰</h4><p class="cycle-sub">'+(direct?'단계 버튼은 관찰실을 열고 기존 시간축으로 해당 대표 시점을 한 번 선택한다. 일시정지 상태에서 판막과 ECG를 비교한다.':'관찰실에서 기존 시간축으로 단계별 현상을 찾는다.')+'</p>'+
+   '<h4>대표 시점 관찰</h4><p class="cycle-sub">'+(direct?'단계 버튼은 관찰실을 열고 기존 시간축으로 해당 대표 시점을 한 번 선택한다. 일시정지 상태에서 판막과 ECG를 비교한다.':'관찰실의 수축·판막 보기와 기존 시간축으로 단계별 현상을 찾는다.')+'</p>'+
    (direct?'<div class="cycle-task-grid">'+stages.map((s,i)=>'<button type="button" class="cycle-task" data-cycle-stage="'+i+'" id="cycleStage'+i+'"><span><b>'+String(i+1).padStart(2,'0')+' · '+esc(s.name)+'</b><small>'+esc(s.observe)+'</small></span><span aria-hidden="true">↗</span></button>').join('')+'</div>':'')+
    '<button id="v8LaunchLab" class="cycle-secondary" type="button">현재 위치에서 관찰실 열기 ↗</button>'+
    '<div class="cycle-checklist"><h4>관찰 기록 <small id="cycleTaskCount">'+checked.filter(Boolean).length+'/3</small></h4><p class="cycle-sub">직접 확인한 항목만 표시한다. 과제 체크는 공식 학습 완료와 별개다.</p>'+tasks.map((s,i)=>'<label><input type="checkbox" data-cycle-check="'+i+'" '+(checked[i]?'checked':'')+'><span>'+esc(s)+'</span></label>').join('')+'</div>';
