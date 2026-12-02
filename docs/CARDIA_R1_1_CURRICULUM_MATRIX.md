@@ -125,11 +125,11 @@
 
 ## 6. 참고문헌 (APA 7th)
 
-OpenStax. (n.d.). *19.2 Cardiac muscle and electrical activity*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity
+OpenStax. (2022). *19.2 Cardiac muscle and electrical activity*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-2-cardiac-muscle-and-electrical-activity
 
-OpenStax. (n.d.). *19.3 Cardiac cycle*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
+OpenStax. (2022). *19.3 Cardiac cycle*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-3-cardiac-cycle
 
-OpenStax. (n.d.). *19.4 Cardiac physiology*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology
+OpenStax. (2022). *19.4 Cardiac physiology*. In *Anatomy and physiology 2e*. https://openstax.org/books/anatomy-and-physiology-2e/pages/19-4-cardiac-physiology
 
 OpenStax. (n.d.). *24.3 Nursing assessment*. In *Clinical nursing skills*. https://openstax.org/books/clinical-nursing-skills/pages/24-3-nursing-assessment
 
