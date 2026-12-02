@@ -72,7 +72,7 @@
   const rootEl = document.createElement('section'); rootEl.id = 'v8Learning'; rootEl.className = 'v8-learning';
   rootEl.innerHTML = `
    <div class="v8-learn-hero">
-     <div><p class="v8-eyebrow">CARDIA / LEARNING STUDIO</p><h1>읽는 공부에서,<br><em>발견하는 공부로.</em></h1><p class="v8-hero-desc">질문 하나를 고르고, 직접 심장 박동을 관찰한 다음, 내 언어로 이해해보세요.</p></div>
+     <div><p class="v8-eyebrow">CARDIA / LEARNING STUDIO</p><h1>심장 전기생리학<br><em>학습 스튜디오</em></h1><p class="v8-hero-desc">핵심 기전 · 직접 관찰 · 이해 확인</p></div>
      <div class="v8-progress-panel"><span>YOUR JOURNEY / 실제 완료 기록</span><strong id="v8ProgressText">0 <small>/ 5</small></strong><div class="v8-progress-track"><i id="v8ProgressFill"></i></div><p>아래 이해 확인은 연습용이며 공식 완료 기록과 별개예요.</p></div>
    </div>
    <div class="v8-course-layout">
@@ -143,7 +143,7 @@
   const cycleStudio=root.CardiaCycleLesson?.create($('v8Activity'),course,goLab);
   function renderActivity(animate=false){
     const c=item(), panel=$('v8Activity');
-    const cycleActive=!!cycleStudio&&c.id===root.CardiaCycleLesson.unit;
+    const cycleActive=!!cycleStudio&&root.CardiaCycleLesson.has(c.id);
     $('v8StepDiscover').lastChild.textContent=cycleActive?' 핵심 기전':' 이해의 시작';
     for (const b of $('v8Learning').querySelectorAll('.v8-stepper [role=tab]')) {
       b.setAttribute('aria-controls','v8Activity');
@@ -154,9 +154,10 @@
     panel.setAttribute('aria-labelledby',$('v8Learning').querySelector(`[data-phase="${phase}"]`).id);
     const nextIndex=phaseSequence.indexOf(phase);
     $('v8ActivityBack').hidden=nextIndex===0;
+    $('v8ActivityNext').disabled=nextIndex===2&&cycleActive&&available().at(-1)?.id===c.id;
     $('v8ActivityNext').innerHTML=(nextIndex===2?(cycleActive?'다음 주제':'관찰실에서 확인하기'):'다음 활동')+' <span aria-hidden="true">→</span>';
     let content='';
-    if(cycleActive){cycleStudio.render(phase);} else if(phase==='discover') {
+    if(cycleActive){cycleStudio.render(phase,c.id);} else if(phase==='discover') {
       content=`<div class="v8-activity-kicker">THINK FIRST / 생각해 보기</div><h3>${safeText(c.label)}</h3><p>먼저 다음 네 요소가 어떻게 연결될지 생각해봐요. 순서를 무조건 암기하기보다는 <b>사건 사이의 관계</b>를 살펴보는 게 목표예요.</p><div class="v8-sequence">${c.steps.map((s,i)=>`<div class="v8-seq-item"><span>${String(i+1).padStart(2,'0')}</span><strong>${safeText(s)}</strong></div>`).join('')}</div><div class="v8-insight"><span class="v8-insight-icon">✦</span><p><b>학습 포인트</b><br>${safeText(c.brief)}</p></div>`;
     } else if(phase==='observe') {
       content=`<div class="v8-activity-kicker">OBSERVE / 직접 실험하기</div><h3>직접 움직이며 확인해요.</h3><p>${safeText(c.watch)}</p><div class="v8-experiment"><div class="v8-experiment-glyph" aria-hidden="true"><span class="v8-circle a"></span><span class="v8-circle b"></span><span class="v8-circle c"></span><span class="v8-exp-line"></span></div><div><b>실험 도구로 이동</b><small>원본 엔진의 시간축 · ECG · 심장 도식 사용</small></div><button type="button" id="v8LaunchLab">심장 관찰실 열기 ↗</button></div><p class="v8-note">시뮬레이터에서 재생·일시정지·시간 이동을 자유롭게 해봐요. 학습 화면으로 돌아와도 선택했던 주제는 유지돼요.</p>`;
@@ -196,13 +197,13 @@
       switchPhase(phaseSequence[newIdx]);$('v8Learning').querySelector(`[data-phase="${phase}"]`).focus();
     });
   }
-  $('v8ActivityNext').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i===2){if(cycleStudio&&item().id===root.CardiaCycleLesson.unit)navLesson(1);else goLab();}else switchPhase(phaseSequence[i+1]);});
+  $('v8ActivityNext').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i===2){if(cycleStudio&&root.CardiaCycleLesson.has(item().id))navLesson(1);else goLab();}else switchPhase(phaseSequence[i+1]);});
   $('v8ActivityBack').addEventListener('click',()=>{const i=phaseSequence.indexOf(phase);if(i>0)switchPhase(phaseSequence[i-1]);});
   const navLesson=direction=>{const list=available(),i=list.findIndex(x=>x.id===item().id);const next=list[i+direction];if(next)choose(next.id);};
   $('v8Previous').addEventListener('click',()=>navLesson(-1));$('v8Next').addEventListener('click',()=>navLesson(1));
   const nativeCourse=$('v8NativeHost');
   const monitor=new MutationObserver(()=>{
-    if(item().id===root.CardiaCycleLesson?.unit)cycleStudio?.completion();
+    if(root.CardiaCycleLesson?.has(item().id))cycleStudio?.completion();
     const current=course.activeUnitId;
     if(current&&current!==item().id){const idx=curriculum.findIndex(x=>x.id===current);if(idx>=0&&enabled(curriculum[idx])){activeIndex=idx;phase='discover';render();return;}}
     const active=available().map(x=>x.id).join('/');
@@ -237,5 +238,5 @@
   syncLearningBreadcrumb();
   rootEl.dataset.available=available().map(x=>x.id).join('/');
   render();
-  root.CardiaV8=Object.freeze({ready:true,version:'inquiry-studio-v8',get activeUnit(){return item().id},get phase(){return phase},get wiggersEnabled(){return available().some(x=>x.id==='unit-wiggers')},get practiceAnswer(){return cycleStudio&&item().id===root.CardiaCycleLesson.unit?cycleStudio.answer:answers[item().id]},selectUnit:choose,selectPhase:switchPhase});
+  root.CardiaV8=Object.freeze({ready:true,version:'inquiry-studio-v8',get activeUnit(){return item().id},get phase(){return phase},get wiggersEnabled(){return available().some(x=>x.id==='unit-wiggers')},get practiceAnswer(){return cycleStudio&&root.CardiaCycleLesson.has(item().id)?cycleStudio.answer:answers[item().id]},selectUnit:choose,selectPhase:switchPhase});
 })(window);
