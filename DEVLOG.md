@@ -1,3 +1,9 @@
+## CARDIA R0~R6 approved development roadmap — documentation only (2026-12-02)
+
+- Created canonical [ROADMAP.md](ROADMAP.md) with R1.1/1.2/1.3, R2.1/2.2, R3.1/3.2, R4.1/4.2, R5.1/5.2, R6.1–6.4, explicit dependencies, acceptance criteria, risk/clinical release gates and current implementation distinctions.
+- Added [next-chat handoff](docs/CARDIA_NEXT_CHAT_HANDOFF_20261202.md). No runtime/engine/UI changes, no clinical QA unlock, no persistent user data or new rhythm simulation.
+- Source code at planning baseline: `f2101ff6469447cc8a71bc9c6b28c7f33678d84b`. Next development starts with R1.1; historical documents remain preserved.
+
 ## CARDIA startup first-paint stabilization (2026-12-02)
 
 - Added a first-paint guard to production and deterministic standalone previews; no previous Cardiac Lab/PULSE SPACE screen is painted before CARDIA assembly.

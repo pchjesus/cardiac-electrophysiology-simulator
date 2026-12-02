@@ -15,4 +15,4 @@ Production `index.html` contains legacy Cardiac Lab / PULSE SPACE markup as sour
 Tested: pre-initialization state (legacy app not visible); successful app appearance and inert removal; failed v9 loading and recovery affordance; JavaScript-disabled state; normal route, Play/Pause and A/B/HR. Existing exact-head v9, L1–L5, history and responsive browser tests remain release gates. Human observation on very slow networks, CSP-restricted embedded browsers and physical devices is still pending.
 
 ## Follow-up roadmap
-Do not merge any new roadmap to main before user approval. Propose phase gates and priorities conversationally, then record a separate approved roadmap change.
+Approved 2026-12-02: the detailed plan is now tracked in [ROADMAP.md](../ROADMAP.md). This replaces the earlier pending-approval note; it does not approve automatic implementation of new models or clinical release.

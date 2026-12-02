@@ -13,6 +13,9 @@ The project prioritizes visual clarity, synchronization between the conduction m
 
 ## 2. Current Version
 
+**Approved future plan (documentation only, 2026-12-02):** [ROADMAP.md](ROADMAP.md), R0 (boot/UI stability) → R1 (basic/advanced six-unit learning) → R2 (normal sinus ECG systematic interpretation) → R3 (rhythm-model architecture) → R4 (reviewed dysrhythmia teaching) → R5 (independently reviewed clinical case release gate) → R6 (education QA/optional expansion). Existing clinical gate, native A/B engine and state contracts unchanged.
+
+
 **Current UI: CARDIA v9 (merged 2026-12-01; PR #44).** Production `index.html` uses existing v1.13 engine and presentation adapters; legacy-v113.html preserves earlier UI. Clinical remains gated, no clinical validation. Learning Studio L1–L5 implements six units, 18 formative questions, native observation and return, compact responsive layout and explicit completion. See [design](docs/CARDIA_LEARNING_STUDIO_3RD_YEAR_PLAN.md) and [L5 review](docs/CARDIA_L5_INTEGRATION_REVIEW.md). Prior version status below is historical engine/UI context.
 
 **Current implementation: v1.13 UX Patch 3 (2026-10-15; staged implementation and regression), NOT FINAL.** The original v1.12 Patch 14 engine, A/B clocks, ECG/Mechanical/Wiggers and original 5-stage/10-question Guided are retained. Six-unit Learning is public, while the unreviewed Clinical case remains internal QA preview only. Human device usability acceptance and independent medical/nursing content approval are pending. See [handoff verification](V1.13_HANDOFF_VERIFICATION_2026-10-15.md) and [UX Patch 3 implementation report](V1.13_UX_PATCH3_KOREAN_TERMINOLOGY_REPORT.md). Earlier version status paragraphs remain historical records.

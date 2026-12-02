@@ -1,6 +1,6 @@
 # CARDIA Learning Studio — 간호대 3학년 대상 고도화 설계안
 
-Status: proposal for user review (2026-12-01). Not approved curriculum, not a clinical release. Keep existing 6 unit IDs, original 5-stage/10-question Guided bank, single A/B engine, optional Wiggers and clinical gate. The v9 layout and approved motion are retained.
+Status: historical 2026-12-01 design proposal, **subsequently implemented in L1~L5 on 2026-12-02**. This document records original design intent; actual current implementation is described in [L5 integration review](CARDIA_L5_INTEGRATION_REVIEW.md). Future phases are governed by [approved ROADMAP.md](../ROADMAP.md). This is not a clinical validation or clinical release. Keep the six unit IDs, original Guided 5-stage/10-question bank, single A/B engine, optional Wiggers and clinical gate.
 
 ## Target learner and outcomes
 Assume foundational anatomy/physiology, introductory adult nursing, and vital-sign assessment; do not assume independent ECG interpretation or ACLS competence. The learner should be able to explain an event, predict an observation, use the simulator to verify it, and distinguish model output from bedside data. Main reading should use Korean medical terminology and standard abbreviations, with optional terminology explanations. Avoid infantilizing voice and generic prompts.
